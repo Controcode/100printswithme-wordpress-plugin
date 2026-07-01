@@ -1,0 +1,31 @@
+# Copyright (C) 2026 100Prints Document
+# This file is distributed under the same license as the 100Prints Document plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: 100Prints Document 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/100prints\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-01 02:30+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.9.0\n"
+"X-Domain: 100prints\n"
+
+#. Plugin Name of the plugin
+msgid "100Prints Document"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://100printswith.me"
+msgstr ""
+
+#. Description of the plugin
+msgid "Generate personalized certificates, ID cards, tickets and PDFs directly from your WordPress site."
+msgstr ""
+
+#. Author of the plugin
+msgid "100PrintsWithMe"
+msgstr ""

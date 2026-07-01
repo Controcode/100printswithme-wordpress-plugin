@@ -1,0 +1,67 @@
+/* Visitor block style rules */
+
+.wp-block-100prints-document {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  margin: 16px 0;
+  display: block;
+}
+
+.hundredp-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 150ms ease, transform 100ms ease;
+  line-height: 1;
+  font-family: inherit;
+}
+
+.hundredp-download-btn:hover {
+  background: #1E293B;
+}
+
+.hundredp-download-btn:active {
+  transform: scale(0.98);
+}
+
+.hundredp-download-btn:disabled {
+  background: #94A3B8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hundredp-preview-wrap {
+  border: 1px solid #EAEAEA;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: #F8FAFC;
+  width: 100%;
+  display: block;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.hundredp-preview-wrap canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 auto;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+@keyframes hundredp-spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: hundredp-spin 1s linear infinite;
+  display: inline-block;
+}

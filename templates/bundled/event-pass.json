@@ -1,0 +1,74 @@
+{
+  "id": "event-pass",
+  "name": "Event Pass",
+  "category": "ticket",
+  "dimensions": { "width": 400, "height": 600, "label": "Vertical Badge" },
+  "frontLayers": [
+    {
+      "id": "background",
+      "type": "shape",
+      "x": 0, "y": 0, "width": 400, "height": 600,
+      "color": "#0F172A", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "accent-header",
+      "type": "shape",
+      "x": 0, "y": 0, "width": 400, "height": 120,
+      "color": "#0369A1", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "title-text",
+      "type": "text",
+      "x": 20, "y": 40, "width": 360, "height": 40,
+      "content": "VIP EVENT ACCESS", "fontFamily": "Plus Jakarta Sans", "fontSize": 20, "fontWeight": "bold", "color": "#FFFFFF", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "event-name",
+      "type": "text",
+      "x": 20, "y": 180, "width": 360, "height": 36,
+      "content": "{{event}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 24, "fontWeight": "600", "color": "#FFFFFF", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "attendee-name",
+      "type": "text",
+      "x": 20, "y": 280, "width": 360, "height": 30,
+      "content": "{{name}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 22, "color": "#0369A1", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "ticket-type",
+      "type": "text",
+      "x": 100, "y": 340, "width": 200, "height": 30,
+      "content": "{{ticket_type}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "fontWeight": "bold", "color": "#16A34A", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "event-date",
+      "type": "text",
+      "x": 20, "y": 420, "width": 360, "height": 24,
+      "content": "DATE: {{date}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "color": "#94A3B8", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "barcode-mock",
+      "type": "shape",
+      "x": 100, "y": 500, "width": 200, "height": 50,
+      "color": "#FFFFFF", "borderWidth": 0, "opacity": 0.9, "rotation": 0, "locked": true, "visible": true
+    }
+  ],
+  "backLayers": [],
+  "sample_data": {
+    "headers": ["name", "event", "date", "ticket_type"],
+    "columnMetadata": {
+      "name": "text",
+      "event": "text",
+      "date": "text",
+      "ticket_type": "text"
+    },
+    "rows": [
+      {
+        "name": "Jordan Peterson",
+        "event": "TechCon 2026",
+        "date": "September 24, 2026",
+        "ticket_type": "All-Access Pass"
+      }
+    ]
+  }
+}

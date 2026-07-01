@@ -1,0 +1,62 @@
+{
+  "id": "participant-certificate",
+  "name": "Participant Certificate",
+  "category": "certificate",
+  "dimensions": { "width": 800, "height": 600, "label": "Landscape Certificate" },
+  "frontLayers": [
+    {
+      "id": "background",
+      "type": "shape",
+      "x": 0, "y": 0, "width": 800, "height": 600,
+      "color": "#FFFBF7", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "border",
+      "type": "shape",
+      "x": 20, "y": 20, "width": 760, "height": 560,
+      "color": "transparent", "borderWidth": 4, "borderColor": "#0F172A", "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "x": 100, "y": 100, "width": 600, "height": 60,
+      "content": "CERTIFICATE OF PARTICIPATION", "fontFamily": "Plus Jakarta Sans", "fontSize": 32, "fontWeight": "bold", "color": "#0F172A", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "text-name",
+      "type": "text",
+      "x": 100, "y": 240, "width": 600, "height": 40,
+      "content": "{{name}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 28, "color": "#0369A1", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "text-body",
+      "type": "text",
+      "x": 100, "y": 320, "width": 600, "height": 60,
+      "content": "For successfully participating in the {{event}} held on {{date}}.", "fontFamily": "Plus Jakarta Sans", "fontSize": 18, "color": "#334155", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "text-organizer",
+      "type": "text",
+      "x": 100, "y": 450, "width": 600, "height": 30,
+      "content": "Organized by: {{organizer}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 16, "color": "#475569", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    }
+  ],
+  "backLayers": [],
+  "sample_data": {
+    "headers": ["name", "event", "date", "organizer"],
+    "columnMetadata": {
+      "name": "text",
+      "event": "text",
+      "date": "text",
+      "organizer": "text"
+    },
+    "rows": [
+      {
+        "name": "Alex Mercer",
+        "event": "Global Design Summit",
+        "date": "July 12, 2026",
+        "organizer": "Creative Labs"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "100prints/document",
+  "version": "1.0.0",
+  "title": "100Prints Document",
+  "category": "widgets",
+  "icon": "media-document",
+  "description": "Generate personalized certificates, ID cards, tickets and PDFs directly from your WordPress site.",
+  "keywords": ["certificate", "id card", "ticket", "document", "generate", "download", "pdf"],
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "attributes": {
+    "templateId":       { "type": "string",  "default": "" },
+    "templateSource":   { "type": "string",  "default": "bundled" },
+    "templateSnapshot": { "type": "object",  "default": null },
+    "variableMap":      { "type": "object",  "default": {} },
+    "outputFormat":     { "type": "string",  "default": "pdf" },
+    "renderQuality":    { "type": "string",  "default": "high" },
+    "renderSide":       { "type": "string",  "default": "both" },
+    "buttonLabel":      { "type": "string",  "default": "Download Document" },
+    "showPreview":      { "type": "boolean", "default": false },
+    "requireLogin":     { "type": "boolean", "default": false }
+  },
+  "editorScript": "file:./document/edit.js",
+  "editorStyle":  "file:./document/edit.css"
+}

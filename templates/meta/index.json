@@ -1,0 +1,42 @@
+[
+  {
+    "id": "participant-certificate",
+    "name": "Participant Certificate",
+    "category": "certificate",
+    "thumbnail": "participant-certificate.png",
+    "variables": ["name", "event", "date", "organizer"],
+    "source": "bundled"
+  },
+  {
+    "id": "event-pass",
+    "name": "Event Pass",
+    "category": "ticket",
+    "thumbnail": "event-pass.png",
+    "variables": ["name", "event", "date", "ticket_type"],
+    "source": "bundled"
+  },
+  {
+    "id": "membership-card",
+    "name": "Membership Card",
+    "category": "card",
+    "thumbnail": "membership-card.png",
+    "variables": ["name", "member_id", "date", "tier"],
+    "source": "bundled"
+  },
+  {
+    "id": "course-completion",
+    "name": "Course Completion Certificate",
+    "category": "certificate",
+    "thumbnail": "course-completion.png",
+    "variables": ["name", "course", "date", "instructor"],
+    "source": "bundled"
+  },
+  {
+    "id": "admission-ticket",
+    "name": "Admission Ticket",
+    "category": "ticket",
+    "thumbnail": "admission-ticket.png",
+    "variables": ["name", "event", "date", "seat"],
+    "source": "bundled"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "id": "membership-card",
+  "name": "Membership Card",
+  "category": "card",
+  "dimensions": { "width": 500, "height": 300, "label": "Horizontal Card" },
+  "frontLayers": [
+    {
+      "id": "background",
+      "type": "shape",
+      "x": 0, "y": 0, "width": 500, "height": 300,
+      "color": "#1E293B", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "accent-stripe",
+      "type": "shape",
+      "x": 0, "y": 280, "width": 500, "height": 20,
+      "color": "#D97706", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "club-name",
+      "type": "text",
+      "x": 30, "y": 30, "width": 440, "height": 30,
+      "content": "APEX LEAGUE", "fontFamily": "Plus Jakarta Sans", "fontSize": 18, "fontWeight": "bold", "color": "#D97706", "align": "left", "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "member-name",
+      "type": "text",
+      "x": 30, "y": 110, "width": 440, "height": 36,
+      "content": "{{name}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 24, "fontWeight": "600", "color": "#FFFFFF", "align": "left", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "member-id",
+      "type": "text",
+      "x": 30, "y": 180, "width": 200, "height": 24,
+      "content": "ID: {{member_id}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 12, "color": "#94A3B8", "align": "left", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "member-tier",
+      "type": "text",
+      "x": 270, "y": 180, "width": 200, "height": 24,
+      "content": "TIER: {{tier}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 12, "fontWeight": "bold", "color": "#D97706", "align": "right", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "member-since",
+      "type": "text",
+      "x": 30, "y": 230, "width": 440, "height": 20,
+      "content": "Member Since: {{date}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 10, "color": "#64748B", "align": "left", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    }
+  ],
+  "backLayers": [],
+  "sample_data": {
+    "headers": ["name", "member_id", "date", "tier"],
+    "columnMetadata": {
+      "name": "text",
+      "member_id": "text",
+      "date": "text",
+      "tier": "text"
+    },
+    "rows": [
+      {
+        "name": "Sarah Jenkins",
+        "member_id": "AL-83742",
+        "date": "January 2026",
+        "tier": "GOLD MEMBER"
+      }
+    ]
+  }
+}

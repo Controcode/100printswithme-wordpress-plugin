@@ -1,0 +1,98 @@
+{
+  "id": "admission-ticket",
+  "name": "Admission Ticket",
+  "category": "ticket",
+  "dimensions": { "width": 600, "height": 240, "label": "Landscape Ticket" },
+  "frontLayers": [
+    {
+      "id": "background",
+      "type": "shape",
+      "x": 0, "y": 0, "width": 600, "height": 240,
+      "color": "#FAFAF9", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "stub-divider",
+      "type": "shape",
+      "x": 440, "y": 10, "width": 2, "height": 220,
+      "color": "#E7E5E4", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "accent-header",
+      "type": "shape",
+      "x": 0, "y": 0, "width": 600, "height": 40,
+      "color": "#DC2626", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "header-title",
+      "type": "text",
+      "x": 20, "y": 10, "width": 400, "height": 24,
+      "content": "ADMISSION TICKET", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "fontWeight": "bold", "color": "#FFFFFF", "align": "left", "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "stub-header",
+      "type": "text",
+      "x": 460, "y": 10, "width": 120, "height": 24,
+      "content": "STUB", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "fontWeight": "bold", "color": "#FFFFFF", "align": "center", "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "event-name",
+      "type": "text",
+      "x": 20, "y": 60, "width": 400, "height": 36,
+      "content": "{{event}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 20, "fontWeight": "600", "color": "#1C1917", "align": "left", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "holder-name",
+      "type": "text",
+      "x": 20, "y": 110, "width": 400, "height": 30,
+      "content": "NAME: {{name}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "color": "#44403C", "align": "left", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "ticket-date",
+      "type": "text",
+      "x": 20, "y": 150, "width": 400, "height": 30,
+      "content": "DATE: {{date}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "color": "#44403C", "align": "left", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "seat-info",
+      "type": "text",
+      "x": 20, "y": 190, "width": 400, "height": 30,
+      "content": "SEAT: {{seat}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "fontWeight": "bold", "color": "#DC2626", "align": "left", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "stub-event",
+      "type": "text",
+      "x": 450, "y": 60, "width": 140, "height": 30,
+      "content": "{{event}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 12, "fontWeight": "600", "color": "#78716C", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "stub-seat",
+      "type": "text",
+      "x": 450, "y": 100, "width": 140, "height": 30,
+      "content": "SEAT: {{seat}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 12, "fontWeight": "bold", "color": "#DC2626", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "qr-stub",
+      "type": "qr",
+      "x": 485, "y": 140, "width": 70, "height": 70,
+      "content": "ADMIT-ONE-{{seat}}", "color": "#1C1917", "backgroundColor": "#FAFAF9", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    }
+  ],
+  "backLayers": [],
+  "sample_data": {
+    "headers": ["name", "event", "date", "seat"],
+    "columnMetadata": {
+      "name": "text",
+      "event": "text",
+      "date": "text",
+      "seat": "text"
+    },
+    "rows": [
+      {
+        "name": "David Harris",
+        "event": "Beethoven Symphony No. 9",
+        "date": "November 14, 2026",
+        "seat": "ROW C SEAT 14"
+      }
+    ]
+  }
+}

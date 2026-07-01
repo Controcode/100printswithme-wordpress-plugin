@@ -1,0 +1,80 @@
+{
+  "id": "course-completion",
+  "name": "Course Completion Certificate",
+  "category": "certificate",
+  "dimensions": { "width": 800, "height": 500, "label": "Landscape Certificate" },
+  "frontLayers": [
+    {
+      "id": "background",
+      "type": "shape",
+      "x": 0, "y": 0, "width": 800, "height": 500,
+      "color": "#FAFAF9", "borderWidth": 0, "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "gold-line-top",
+      "type": "shape",
+      "x": 40, "y": 40, "width": 720, "height": 2,
+      "color": "#D97706", "borderWidth": 0, "opacity": 0.8, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "gold-line-bottom",
+      "type": "shape",
+      "x": 40, "y": 460, "width": 720, "height": 2,
+      "color": "#D97706", "borderWidth": 0, "opacity": 0.8, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "cert-title",
+      "type": "text",
+      "x": 100, "y": 80, "width": 600, "height": 40,
+      "content": "CERTIFICATE OF ACHIEVEMENT", "fontFamily": "Plus Jakarta Sans", "fontSize": 26, "fontWeight": "bold", "color": "#1C1917", "align": "center", "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "sub-title",
+      "type": "text",
+      "x": 100, "y": 140, "width": 600, "height": 30,
+      "content": "This is proudly presented to", "fontFamily": "Plus Jakarta Sans", "fontSize": 14, "color": "#78716C", "align": "center", "opacity": 1, "rotation": 0, "locked": true, "visible": true
+    },
+    {
+      "id": "student-name",
+      "type": "text",
+      "x": 100, "y": 200, "width": 600, "height": 44,
+      "content": "{{name}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 32, "fontWeight": "600", "color": "#D97706", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "body-text",
+      "type": "text",
+      "x": 100, "y": 270, "width": 600, "height": 50,
+      "content": "for successfully completing all requirements for the course\n\"{{course}}\"", "fontFamily": "Plus Jakarta Sans", "fontSize": 16, "color": "#44403C", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "completion-date",
+      "type": "text",
+      "x": 150, "y": 380, "width": 200, "height": 30,
+      "content": "Completed on: {{date}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 12, "color": "#78716C", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    },
+    {
+      "id": "instructor-name",
+      "type": "text",
+      "x": 450, "y": 380, "width": 200, "height": 30,
+      "content": "Instructor: {{instructor}}", "fontFamily": "Plus Jakarta Sans", "fontSize": 12, "color": "#78716C", "align": "center", "opacity": 1, "rotation": 0, "locked": false, "visible": true
+    }
+  ],
+  "backLayers": [],
+  "sample_data": {
+    "headers": ["name", "course", "date", "instructor"],
+    "columnMetadata": {
+      "name": "text",
+      "course": "text",
+      "date": "text",
+      "instructor": "text"
+    },
+    "rows": [
+      {
+        "name": "Michael Chang",
+        "course": "Advanced WordPress Development",
+        "date": "June 18, 2026",
+        "instructor": "Prof. David Miller"
+      }
+    ]
+  }
+}

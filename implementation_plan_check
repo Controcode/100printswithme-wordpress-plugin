@@ -1,0 +1,1926 @@
+# 100PrintsWithMe WordPress Plugin
+## Phase-Wise Implementation Plan
+
+> **Design Read:** Plugin admin UI for WordPress power users (site owners, developers, educators). Trust-first B2B SaaS aesthetic. Warm monochrome editorial minimalism. NOT a marketing page — this is a product admin surface.
+>
+> **Dials:** `DESIGN_VARIANCE: 5` · `MOTION_INTENSITY: 3` · `VISUAL_DENSITY: 4`
+>
+> **Design System:** Minimalist-UI + Trust & Authority pattern. Plus Jakarta Sans throughout. Palette: `#0F172A` primary, `#0369A1` CTA, `#F8FAFC` background, `#EAEAEA` borders. Zero gradients. Zero pills on large containers. Phosphor Icons (Bold weight). 8px / 12px radius only.
+>
+> **Stack:** PHP 8.1+ (admin, REST, services), Vanilla JS (frontend runtime), React + `@wordpress/scripts` (Gutenberg block editor only). No React in the admin panel — native WP admin HTML + CSS for plugin pages.
+
+---
+
+## Phase 1 — Foundation (Weeks 1–3)
+**Goal:** Working plugin skeleton with 5 bundled templates, a functional Gutenberg block, and a styled admin dashboard. No cloud connectivity yet.
+
+---
+
+### 1.1 Plugin Bootstrap & Activation
+
+#### Files to create:
+```
+100prints/
+├── 100prints.php
+├── uninstall.php
+├── includes/
+│   ├── class-plugin.php
+│   ├── class-activator.php
+│   └── class-deactivator.php
+```
+
+**`100prints.php` — Plugin Header**
+```php
+/**
+ * Plugin Name: 100PrintsWithMe
+ * Plugin URI:  https://100prints.com/wordpress
+ * Description: Personalized document generation for WordPress.
+ * Version:     1.0.0
+ * Author:      100PrintsWithMe
+ * Text Domain: 100prints
+ * Domain Path: /languages
+ * Requires at least: 6.3
+ * Requires PHP: 8.1
+ */
+```
+
+**`class-activator.php`** creates:
+- `{prefix}100p_generation_log` table (schema from spec)
+- Default settings in `wp_options` (`100p_settings`)
+- Redirect flag for welcome screen
+
+**`class-deactivator.php`:** Flushes rewrite rules only. Does NOT delete data.
+
+**`uninstall.php`:** Drops table, deletes all `100p_*` options. Runs only on explicit "Delete" action in WP.
+
+---
+
+### 1.2 Admin Menu & Navigation
+
+#### File: `admin/class-admin-loader.php`
+
+Registers top-level menu with:
+```php
+add_menu_page(
+    '100PrintsWithMe',
+    '100Prints',
+    'manage_options',
+    '100prints',
+    [$this, 'render_dashboard'],
+    'data:image/svg+xml;base64,...' // Base64 SVG logomark
+);
+```
+
+Sub-menu pages registered:
+- Dashboard (`100prints`)
+- Templates (`100prints-templates`)
+- Analytics (`100prints-analytics`)
+- Connections (`100prints-connections`)
+- Settings (`100prints-settings`)
+- Help (`100prints-help`)
+
+**Admin asset enqueue strategy:**
+- Only enqueue `admin.css` and `admin.js` on plugin pages (check `$screen->id` starts with `100prints`)
+- Never enqueue on front-end or other admin pages
+
+---
+
+### 1.3 Admin Design System
+
+#### File: `assets/admin/admin.css`
+
+This is the single source of truth for all admin page styling. Native WP admin does not use Tailwind. We write a lean custom CSS file following the minimalist-ui protocol:
+
+```css
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --100p-bg:         #F8FAFC;
+  --100p-surface:    #FFFFFF;
+  --100p-border:     #EAEAEA;
+  --100p-text:       #0F172A;
+  --100p-muted:      #64748B;
+  --100p-accent:     #0369A1;
+  --100p-accent-hover: #0284C7;
+  --100p-success:    #16A34A;
+  --100p-warning:    #D97706;
+  --100p-danger:     #DC2626;
+  --100p-radius:     8px;
+  --100p-radius-lg:  12px;
+  --100p-font:       'Plus Jakarta Sans', -apple-system, sans-serif;
+  --100p-mono:       'Geist Mono', 'SF Mono', monospace;
+  --100p-shadow:     0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* ── Base layout ─────────────────────────────────────────────── */
+.wrap.100p-wrap {
+  background: var(--100p-bg);
+  min-height: 100vh;
+  padding: 0;
+  margin-top: 0;
+  font-family: var(--100p-font);
+  color: var(--100p-text);
+}
+
+/* ── Page header ─────────────────────────────────────────────── */
+.100p-page-header {
+  background: var(--100p-surface);
+  border-bottom: 1px solid var(--100p-border);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Status bar ──────────────────────────────────────────────── */
+.100p-status-bar { ... }  /* connected/disconnected states */
+
+/* ── Stat cards ──────────────────────────────────────────────── */
+.100p-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 24px 28px;
+}
+.100p-stat-card {
+  background: var(--100p-surface);
+  border: 1px solid var(--100p-border);
+  border-radius: var(--100p-radius);
+  padding: 20px 24px;
+  box-shadow: var(--100p-shadow);
+}
+
+/* ── Template card grid ──────────────────────────────────────── */
+.100p-template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.100p-template-card {
+  background: var(--100p-surface);
+  border: 1px solid var(--100p-border);
+  border-radius: var(--100p-radius-lg);
+  overflow: hidden;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+  cursor: pointer;
+}
+.100p-template-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.100p-btn {
+  font-family: var(--100p-font);
+  font-weight: 500;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 7px 14px;
+  border: none;
+  cursor: pointer;
+  transition: background 150ms ease, transform 100ms ease;
+  line-height: 1;
+}
+.100p-btn:active { transform: scale(0.98); }
+.100p-btn-primary { background: var(--100p-accent); color: #fff; }
+.100p-btn-primary:hover { background: var(--100p-accent-hover); }
+.100p-btn-ghost {
+  background: transparent;
+  border: 1px solid var(--100p-border);
+  color: var(--100p-text);
+}
+
+/* ── Status badges ───────────────────────────────────────────── */
+.100p-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 9999px; /* pill ONLY for small badges */
+}
+.100p-badge-success { background: #EDF3EC; color: #346538; }
+.100p-badge-warning { background: #FBF3DB; color: #956400; }
+.100p-badge-error   { background: #FDEBEC; color: #9F2F2D; }
+.100p-badge-neutral { background: #F1F5F9; color: #475569; }
+```
+
+**Typography rules (admin):**
+- All admin headings: Plus Jakarta Sans, 600 weight, `#0F172A`
+- Page title: `font-size: 20px`
+- Section title: `font-size: 15px`
+- Body / labels: `13–14px`, `#64748B` muted
+- Monospace elements (API keys, template IDs): `Geist Mono`, 12px, `#475569`
+- **No Inter. No Roboto. No emoji.**
+
+**Motion (admin):** Minimal. Only hover lifts on cards (`200ms ease`), button press (`100ms scale`), toast slide-in (`300ms cubic-bezier(0.16,1,0.3,1)`). No scroll animations in admin panels — they are task-oriented, not marketing surfaces.
+
+---
+
+### 1.4 Dashboard Page
+
+#### File: `admin/pages/page-dashboard.php`
+
+**Layout structure (top to bottom):**
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  [logo] 100PrintsWithMe          [● Free Mode] [Connect →]  │  ← Page header
+├─────────────────────────────────────────────────────────────┤
+│  Templates Available │ Documents Generated │ Active Blocks │ Last Sync │  ← 4-col stat grid
+├─────────────────────────────────────────────────────────────┤
+│  Recent Activity                          │  Quick Actions  │  ← 2-col layout
+│  [table: date / template / format / status]│  [3 buttons]   │
+├─────────────────────────────────────────────────────────────┤
+│  Plugin info footer: v1.0.0 · SDK v1.0.0 · WP 6.5 · PHP 8.2│
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Status bar — 3 visual states:**
+- `Free Mode`: Muted gray dot + "Running in Free Mode. Connect your 100Prints account to unlock cloud templates." + blue "Connect Account" link
+- `Connected`: Green dot + workspace name + plan badge
+- `Error`: Red dot + "Connection error — please reconnect"
+
+**Stat cards — exact specification:**
+- `Templates Available`: Number (large, 28px, 700), subtitle "Available to use" (12px muted)
+- `Documents Generated`: Total from `100p_generation_log`
+- `Active Blocks`: Count of posts with `100prints/document` block
+- `Last Sync`: Timestamp or "Never" in connected mode
+
+**Quick Actions (right column):**
+- "Add Block to Page" → Opens WP page selector
+- "View All Templates" → Links to templates page
+- "Sync Templates" (disabled/hidden in free mode, enabled when connected)
+
+**Recent Activity table:**
+
+| Date | Page | Template | Format | Status |
+|---|---|---|---|---|
+| Jun 30, 2026 | /download-cert | Eco Certificate | PDF | ✓ Success |
+
+Table rows: `border-bottom: 1px solid #EAEAEA`. No card wrapper. Status uses `.100p-badge`. Max 10 rows on dashboard; "View all in Analytics" link.
+
+---
+
+### 1.5 Templates Page
+
+#### File: `admin/pages/page-templates.php`
+
+**Free mode layout:**
+
+Page title: "Templates" (20px, 700)
+Subtitle: "5 bundled templates ready to use. Connect your account to sync your own." (14px, `#64748B`)
+
+Template card spec:
+```
+┌───────────────────────────────────┐
+│  [thumbnail image 280x175px]      │
+│  ──────────────────────────────── │
+│  Agriculture Eco Certificate      │  ← 14px 600
+│  [certificate] [achievement]      │  ← muted badges
+│                                   │
+│  Variables: {{name}} {{date}}...  │  ← 11px mono chips
+│                                   │
+│  [Use This Template]              │  ← primary btn full-width
+└───────────────────────────────────┘
+```
+
+Thumbnail: Pre-generated PNG (720x450). Stored in `assets/images/thumbnails/`. Generated via the SDK itself at build time. No placeholder divs.
+
+**Variable chips** (each `{{variable}}`):
+```css
+.100p-var-chip {
+  font-family: var(--100p-mono);
+  font-size: 11px;
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid var(--100p-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+```
+
+---
+
+### 1.6 Gutenberg Block — Phase 1 (Basic)
+
+#### Files:
+```
+blocks/
+├── block.json
+├── class-block-loader.php
+└── document/
+    ├── edit.js       (React — block editor UI)
+    ├── edit.css      (editor-only styles)
+    ├── frontend.js   (vanilla JS — visitor runtime)
+    └── frontend.css  (visitor-facing button/preview styles)
+```
+
+**`block.json`:**
+```json
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "100prints/document",
+  "version": "1.0.0",
+  "title": "100Prints Document",
+  "category": "widgets",
+  "icon": "media-document",
+  "description": "Add a personalized document download block — certificates, ID cards, event tickets, and more.",
+  "keywords": ["certificate", "id card", "ticket", "document", "generate", "download", "pdf"],
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "attributes": {
+    "templateId":       { "type": "string",  "default": "" },
+    "templateSource":   { "type": "string",  "default": "bundled" },
+    "templateSnapshot": { "type": "object",  "default": null },
+    "variableMap":      { "type": "object",  "default": {} },
+    "outputFormat":     { "type": "string",  "default": "pdf" },
+    "renderQuality":    { "type": "string",  "default": "high" },
+    "renderSide":       { "type": "string",  "default": "both" },
+    "buttonLabel":      { "type": "string",  "default": "Download Document" },
+    "showPreview":      { "type": "boolean", "default": false },
+    "requireLogin":     { "type": "boolean", "default": false }
+  },
+  "editorScript":   "file:./edit.js",
+  "editorStyle":    "file:./edit.css",
+  "script":         "file:./frontend.js",
+  "style":          "file:./frontend.css",
+  "viewScript":     "file:./frontend.js"
+}
+```
+
+**Block Editor UX (`edit.js`) — Phase 1 empty-state:**
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│              [document icon — 32px Phosphor]               │
+│                                                             │
+│           100Prints Document                                │
+│           Choose a template to get started                  │
+│                                                             │
+│              [Browse Templates]                             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+```
+
+Styling for the empty placeholder:
+- Background: `#F8FAFC`, border: `1px dashed #CBD5E1`, border-radius: `12px`
+- Text: Plus Jakarta Sans, 14px, `#64748B`
+- Button: `.100p-btn-primary` style mirrored in editor CSS
+
+**Frontend block output (`save()`):**
+Minimal HTML. All rendering is runtime JS.
+
+```html
+<div class="wp-block-100prints-document" data-100p-config="...">
+  <button class="100p-download-btn" type="button">
+    Download Document
+  </button>
+</div>
+```
+
+**Frontend styles (`frontend.css`):**
+
+```css
+.wp-block-100prints-document {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+.100p-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 150ms ease, transform 100ms ease;
+  line-height: 1;
+}
+.100p-download-btn:hover { background: #1E293B; }
+.100p-download-btn:active { transform: scale(0.98); }
+.100p-download-btn:disabled {
+  background: #94A3B8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading state */
+.100p-download-btn.is-loading::before {
+  content: '';
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: 100p-spin 0.7s linear infinite;
+}
+@keyframes 100p-spin { to { transform: rotate(360deg); } }
+
+/* Preview container */
+.100p-preview-wrap {
+  border: 1px solid #EAEAEA;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: #F8FAFC;
+}
+```
+
+---
+
+### 1.7 Bundled Templates — Phase 1
+
+#### Files: `templates/bundled/*.json` + `templates/meta/index.json`
+
+5 bundled templates. Each is the full `DocumentTemplate` JSON schema matching the rendering engine exactly (same structure as `agriculture-eco-cert.json`):
+
+1. `participant-certificate.json`
+2. `event-pass.json`
+3. `membership-card.json`
+4. `course-completion.json`
+5. `admission-ticket.json`
+
+**`templates/meta/index.json`** (manifest used by admin UI and block editor):
+```json
+[
+  {
+    "id": "participant-certificate",
+    "name": "Participant Certificate",
+    "category": "certificate",
+    "thumbnail": "participant-certificate.png",
+    "variables": ["name", "event", "date", "organizer"],
+    "source": "bundled"
+  },
+  ...
+]
+```
+
+**Thumbnail generation:** At build time, run the wordpress-sdk against each template with sample data to produce a PNG. Store in `assets/images/thumbnails/`. This is a one-time build step, not runtime.
+
+---
+
+### 1.8 Basic REST Routes — Phase 1
+
+#### File: `api/class-api-loader.php`
+
+Phase 1 routes only:
+```
+GET  /wp-json/100prints/v1/templates           → list bundled templates
+GET  /wp-json/100prints/v1/template/{id}       → fetch specific template JSON
+POST /wp-json/100prints/v1/resolve-payload     → resolve variable map (basic sources only)
+POST /wp-json/100prints/v1/log-generation      → record generation event
+```
+
+All routes use `register_rest_route()`. All routes verify `check_ajax_referer()` or `WP_REST_Request::verify_nonce()`.
+
+---
+
+### 1.9 Frontend Runtime — Phase 1
+
+#### File: `blocks/document/frontend.js`
+
+Phase 1 runtime sequence:
+1. Find all `.wp-block-100prints-document` elements on page load
+2. Read `data-100p-config` attribute (JSON)
+3. Attach click listener to `.100p-download-btn`
+4. On click:
+   - Disable button, add `.is-loading` class (shows spinner)
+   - POST to `/wp-json/100prints/v1/resolve-payload` with variableMap
+   - GET `/wp-json/100prints/v1/template/{id}` for template JSON
+   - Call `window.WordPressSDK.generate({ template, payload, options })`
+   - On success: re-enable button, trigger download
+   - On error: show inline error message below button
+
+**SDK script enqueue strategy:**
+- Enqueue `wordpress-sdk.umd.js` only when the current page contains `100prints/document` block
+- Use `wp_enqueue_script()` with `defer` strategy
+- Add nonce via `wp_localize_script()`
+
+---
+
+### Phase 1 Checklist
+- [ ] Plugin activates/deactivates cleanly
+- [ ] Admin menu appears with all 6 pages
+- [ ] Dashboard stat cards show real counts
+- [ ] Templates page shows 5 bundled template cards with thumbnails
+- [ ] Gutenberg block inserts into editor
+- [ ] Block shows template picker
+- [ ] Block generates PDF from bundled template on frontend click
+- [ ] Download triggers in browser
+- [ ] Generation is logged to DB
+- [ ] SDK is NOT enqueued on pages without the block
+- [ ] No JS errors in browser console
+- [ ] All admin CSS uses design tokens (no inline styles)
+
+---
+
+## Phase 2 — Connected Mode (Weeks 4–6)
+**Goal:** Connections page + API key management + cloud template sync + plan awareness.
+
+---
+
+### 2.1 ConnectionService
+
+#### File: `services/class-connection-service.php`
+
+Responsibilities:
+- `store_key(string $raw_key): bool` — encrypts, stores in `wp_options`
+- `get_key(): string|null` — decrypts and returns raw key
+- `verify_key(string $raw_key): array|false` — calls 100Prints API to validate, returns workspace info
+- `get_workspace_info(): array|null` — cached workspace/plan data
+- `disconnect(): void` — deletes key + cached workspace data
+
+**Encryption implementation:**
+```php
+private function encrypt(string $value): string {
+    $iv = random_bytes(16);
+    $encrypted = openssl_encrypt($value, 'aes-256-cbc', AUTH_KEY, 0, $iv);
+    return base64_encode($iv . '::' . $encrypted);
+}
+
+private function decrypt(string $stored): string {
+    [$iv, $encrypted] = explode('::', base64_decode($stored), 2);
+    return openssl_decrypt($encrypted, 'aes-256-cbc', AUTH_KEY, 0, $iv);
+}
+```
+
+API call to verify key calls `GET https://api.100prints.com/api/v1/auth/verify` with `Authorization: Bearer {key}`. Returns plan tier, workspace name, template count.
+
+---
+
+### 2.2 Connections Page
+
+#### File: `admin/pages/page-connections.php`
+
+**Disconnected state:**
+```
+┌──────────────────────────────────────────────────────────────┐
+│                                                              │
+│  [link-icon 24px]                                           │
+│  Connect Your 100Prints Account                             │  ← 18px 600
+│  Access your cloud templates, sync updates, and view        │
+│  analytics from one place.                                  │  ← 14px muted
+│                                                             │
+│  ┌─────────────────────────────────────────────────┐        │
+│  │  API Secret Key                                 │        │
+│  │  [●●●●●●●●●●●●●●●●●●●●●●●●●●●●●  [Show] ]     │        │
+│  └─────────────────────────────────────────────────┘        │
+│  Find your key at 100prints.com → Settings → API Keys       │  ← 12px muted link
+│                                                              │
+│  [Connect Account]                                           │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+```
+
+Input field: `type="password"` with show/hide toggle. No label-as-placeholder. Label sits above the input.
+
+**Connected state:**
+```
+┌──────────────────────────────────────────────────────────────┐
+│  [check-circle icon]  Connected                 [● Pro]     │
+│  ─────────────────────────────────────────────────────────  │
+│  Workspace    Rahul's School                                 │
+│  Email        rahul@school.com                              │
+│  Plan         Pro                                           │
+│  Templates    12 cloud templates                            │
+│  API Quota    47 / 500 this month                           │
+│  ─────────────────────────────────────────────────────────  │
+│  [Sync Templates Now]    [Test Connection]                  │
+│                                                              │
+│  ─────────────────────────────────────────────────────────  │
+│  Danger Zone                                                 │
+│  [Disconnect Account]  ← ghost button, red on hover         │
+└──────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### 2.3 Template Sync Service
+
+#### File: `services/class-template-service.php`
+
+`sync_cloud_templates(): array` flow:
+1. Call 100Prints API: `GET /api/v1/templates/` with stored key
+2. For each template in response, store template JSON in WP transient
+3. Store lightweight meta (id, name, category, variables list) in `wp_options` as `100p_template_index`
+4. Return count of synced templates
+
+`get_template(string $id): array|false`:
+1. Check transient `100p_template_{$id}` — return if found
+2. If no transient, check option `100p_template_cache_{$id}` (stale fallback)
+3. If neither, call API + refresh both stores
+4. If no API key, check bundled files
+
+`get_all_templates(): array`:
+1. Returns merged array: bundled templates (always) + cloud templates (if connected)
+2. Cloud templates take precedence if same ID exists in both (unlikely but safe)
+
+---
+
+### 2.4 Templates Page — Connected Mode
+
+**Additional UI elements when connected:**
+
+Search field + Category filter row:
+```css
+.100p-filter-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--100p-border);
+  margin-bottom: 20px;
+}
+.100p-search-input {
+  font-family: var(--100p-font);
+  font-size: 13px;
+  border: 1px solid var(--100p-border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  outline: none;
+  color: var(--100p-text);
+  background: var(--100p-surface);
+  width: 240px;
+}
+.100p-search-input:focus {
+  border-color: var(--100p-accent);
+  box-shadow: 0 0 0 2px rgba(3,105,161,0.12);
+}
+```
+
+**Source badge on template cards:**
+- Cloud templates: `[Cloud]` badge in pale-blue (`#E1F3FE` / `#1F6C9F`)
+- Bundled templates: `[Bundled]` badge in pale-green (`#EDF3EC` / `#346538`)
+
+**Template Detail Drawer:**
+Slides in from right on "Preview" click. Implemented as a native `<dialog>` element positioned at right edge:
+```css
+.100p-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 480px;
+  background: var(--100p-surface);
+  border-left: 1px solid var(--100p-border);
+  z-index: 100000;
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 280ms cubic-bezier(0.16,1,0.3,1);
+}
+.100p-drawer.is-open { transform: translateX(0); }
+```
+
+Drawer content:
+- Preview canvas (SDK renders template with sample data at 50% scale)
+- Template name, category, dimension
+- Variables list (mono chips)
+- "Use in Block Editor" CTA
+
+---
+
+### 2.5 REST Routes — Phase 2 Additions
+
+```
+POST /wp-json/100prints/v1/connect           → verify + store API key (admin only)
+DELETE /wp-json/100prints/v1/connect         → remove API key
+GET  /wp-json/100prints/v1/status            → connection status + plan info
+POST /wp-json/100prints/v1/sync-templates    → trigger manual sync (admin only)
+```
+
+All admin-only routes check `current_user_can('manage_options')`.
+
+---
+
+### Phase 2 Checklist
+- [ ] API key stored encrypted in `wp_options`
+- [ ] Key never appears in any REST response or script output
+- [ ] Connection verified against live 100Prints API
+- [ ] Plan tier shown in dashboard + connection page
+- [ ] Cloud templates appear in template grid after sync
+- [ ] Cloud + bundled templates render identically in the block picker
+- [ ] "Sync Now" updates `100p_template_index`
+- [ ] Drawer preview renders correctly from sample_data
+- [ ] Disconnect removes key cleanly
+
+---
+
+## Phase 3 — Full Variable Mapping (Weeks 7–9)
+**Goal:** Complete Inspector Controls UX, all 6 data sources, runtime payload resolver, preview canvas in block.
+
+---
+
+### 3.1 Data Source Registry
+
+#### Files: `data-sources/`
+
+Each source class has:
+```php
+interface DataSourceInterface {
+    public function get_label(): string;
+    public function get_sub_options(): array;  // ['key' => 'Human Label']
+    public function resolve(string $sub_key, array $context): mixed;
+}
+```
+
+**Sources and sub-options:**
+
+| Source Class | Sub-options |
+|---|---|
+| `CurrentUserSource` | display_name, email, first_name, last_name, username, avatar_url, user_id |
+| `UserMetaSource` | Dynamic: admin types meta key |
+| `ManualSource` | Static value stored in block attribute |
+| `SiteSettingsSource` | site_name, site_url, admin_email, tagline |
+| `SystemSource` | current_date, current_date_long, current_year, current_time, unique_id |
+| `CustomFieldsSource` | ACF fields if active; falls back to `get_post_meta()` |
+
+**`PayloadResolverService`:**
+```php
+public function resolve(array $variable_map, int $post_id = 0): array {
+    $context = ['post_id' => $post_id, 'user_id' => get_current_user_id()];
+    $payload = [];
+    foreach ($variable_map as $var_name => $rule) {
+        $source = $this->get_source($rule['source']);
+        $payload[$var_name] = $source->resolve($rule['sub_key'] ?? '', $context);
+    }
+    return $payload;
+}
+```
+
+---
+
+### 3.2 Block Inspector Controls — Full Variable Mapping UI
+
+#### File: `blocks/document/edit.js`
+
+The right sidebar uses `@wordpress/components` `TabPanel` with 4 tabs:
+
+**Tab: Content**
+- `TextControl`: Block Title
+- `TextControl`: Block Description  
+- `TextControl`: Button Label (validates: no wrapping at desktop, max ~30 chars)
+- `RadioControl`: Button Style (Primary / Outline / Ghost) — with visual preview swatches
+
+**Tab: Variables**
+
+This is the most critical UI. For each variable from `template.sample_data.headers`:
+
+```jsx
+{variables.map(varName => (
+  <div className="100p-var-row" key={varName}>
+    <div className="100p-var-label">
+      <code>{`{{${varName}}}`}</code>
+    </div>
+    
+    <SelectControl
+      value={variableMap[varName]?.source || 'manual'}
+      options={DATA_SOURCE_OPTIONS}
+      onChange={source => updateVarSource(varName, source)}
+    />
+    
+    {/* Conditional sub-selector based on source */}
+    {getSubSelector(varName, variableMap[varName]?.source)}
+  </div>
+))}
+```
+
+**Variable row visual design:**
+```css
+.100p-var-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--100p-border);
+}
+.100p-var-row:last-child { border-bottom: none; }
+.100p-var-label code {
+  font-family: var(--100p-mono);
+  font-size: 11px;
+  background: #F1F5F9;
+  border: 1px solid var(--100p-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: #475569;
+  white-space: nowrap;
+}
+```
+
+**Smart pre-fill heuristic:** On template selection, run heuristic mapping:
+- variable `name` → pre-map to `current_user → display_name`
+- variable `email` → pre-map to `current_user → email`
+- variable `photo` or `avatar` → pre-map to `current_user → avatar_url`
+- variable `date` → pre-map to `system → current_date_long`
+- All others → `manual` with empty value
+
+This reduces the admin's configuration burden significantly.
+
+**Tab: Output**
+- `ToggleGroupControl`: Format (PDF / PNG)
+- `RadioControl`: Quality with file size estimate — "High (~450 KB)", "Ultra (~1.8 MB)"
+- `SelectControl`: Render Side (Front / Both) — "Back" shown only if template has `backLayers`
+- `TextControl`: Filename pattern with placeholder tokens shown
+
+**Tab: Visibility**
+- `ToggleControl`: Require login (default off)
+- Conditional `TextControl`: Redirect URL if not logged in
+- `ToggleControl`: Show preview canvas (default off)
+
+---
+
+### 3.3 Live Preview Canvas in Block Editor
+
+When `showPreview` is toggled on AND template + sample data are available:
+
+```jsx
+useEffect(() => {
+  if (!showPreview || !templateSnapshot) return;
+
+  const samplePayload = buildSamplePayload(variableMap, templateSnapshot.sample_data);
+  
+  window.WordPressSDK.preview({
+    template: templateData,
+    payload: samplePayload,
+    container: previewContainerRef.current,
+    scale: 0.5
+  });
+}, [showPreview, templateId, variableMap]);
+```
+
+The preview container in the block canvas:
+```css
+.100p-block-preview {
+  background: #F8FAFC;
+  border: 1px solid var(--100p-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  /* Maintain aspect ratio from template dimensions */
+  aspect-ratio: var(--100p-preview-ratio, 856/540);
+}
+```
+
+---
+
+### 3.4 Resolve-Payload REST Route — Full Implementation
+
+#### File: `api/class-route-resolve.php`
+
+```
+POST /wp-json/100prints/v1/resolve-payload
+Body: { variableMap: {...}, postId: 42 }
+Headers: X-WP-Nonce: {nonce}
+Response: { payload: { name: "Rahul", date: "July 1, 2026", ... } }
+```
+
+Security:
+- Nonce check: `wp_verify_nonce($request->get_header('X-WP-Nonce'), 'wp_rest')`
+- User must be logged in (or block `requireLogin` is false — checked server-side)
+- Rate limit: max 30 requests/minute per IP (transient-based counter)
+- No payload snapshot stored — resolver reads and returns only
+
+---
+
+### 3.5 Frontend Runtime — Full Implementation
+
+#### File: `blocks/document/frontend.js`
+
+Full sequence (from spec):
+
+```javascript
+class HundredPrintsBlock {
+  constructor(el) {
+    this.el = el;
+    this.config = JSON.parse(el.dataset['100pConfig']);
+    this.btn = el.querySelector('.100p-download-btn');
+    this.previewWrap = el.querySelector('.100p-preview-wrap');
+    this.init();
+  }
+
+  init() {
+    // Render preview if configured
+    if (this.config.showPreview) this.renderPreview();
+    
+    // Bind download button
+    this.btn.addEventListener('click', () => this.handleDownload());
+  }
+
+  async renderPreview() {
+    const [template, payload] = await this.fetchTemplateAndPayload();
+    window.WordPressSDK.preview({
+      template,
+      payload,
+      container: this.previewWrap,
+      scale: this.getPreviewScale()
+    });
+  }
+
+  async handleDownload() {
+    this.setLoading(true);
+    try {
+      const [template, payload] = await this.fetchTemplateAndPayload();
+      const result = await window.WordPressSDK.generate({
+        template,
+        payload,
+        options: {
+          format: this.config.outputFormat,
+          quality: this.config.renderQuality,
+          side: this.config.renderSide,
+          download: true
+        }
+      });
+      this.logGeneration('success');
+    } catch (err) {
+      this.showError(err.message);
+      this.logGeneration('error');
+    } finally {
+      this.setLoading(false);
+    }
+  }
+
+  async fetchTemplateAndPayload() {
+    const [templateRes, payloadRes] = await Promise.all([
+      fetch(`${hundredPrintsData.restUrl}template/${this.config.templateId}`, {
+        headers: { 'X-WP-Nonce': hundredPrintsData.nonce }
+      }),
+      fetch(`${hundredPrintsData.restUrl}resolve-payload`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-WP-Nonce': hundredPrintsData.nonce
+        },
+        body: JSON.stringify({
+          variableMap: this.config.variableMap,
+          postId: hundredPrintsData.postId
+        })
+      })
+    ]);
+
+    const template = await templateRes.json();
+    const { payload } = await payloadRes.json();
+    return [template, payload];
+  }
+
+  setLoading(loading) {
+    this.btn.disabled = loading;
+    this.btn.classList.toggle('is-loading', loading);
+    this.btn.textContent = loading ? '' : this.config.buttonLabel;
+  }
+
+  showError(msg) {
+    // Inline error below button — NOT a toast
+    let errEl = this.el.querySelector('.100p-error');
+    if (!errEl) {
+      errEl = document.createElement('p');
+      errEl.className = '100p-error';
+      this.btn.insertAdjacentElement('afterend', errEl);
+    }
+    errEl.textContent = 'Generation failed. Please try again.';
+  }
+
+  logGeneration(status) {
+    navigator.sendBeacon(
+      `${hundredPrintsData.restUrl}log-generation`,
+      JSON.stringify({ templateId: this.config.templateId, status })
+    );
+  }
+}
+
+document.querySelectorAll('.wp-block-100prints-document').forEach(
+  el => new HundredPrintsBlock(el)
+);
+```
+
+---
+
+### Phase 3 Checklist
+- [ ] All 6 data sources resolve correctly
+- [ ] `current_user` source handles logged-out state gracefully (empty string, not error)
+- [ ] Smart pre-fill heuristics run on template selection
+- [ ] Variable row UI renders for each template variable
+- [ ] Manual input saves to block attributes (not session)
+- [ ] Preview canvas renders in block editor with sample payload
+- [ ] Runtime fetches template + payload in parallel (Promise.all)
+- [ ] Download works end-to-end with all 6 data sources
+- [ ] Require login toggle gates the entire JS flow
+- [ ] Error state shows inline (not toast) in frontend
+- [ ] Rate limit on resolve-payload endpoint (30 req/min/IP)
+- [ ] `sendBeacon` fires generation log asynchronously (non-blocking)
+
+---
+
+## Phase 4 — Polish & Launch (Weeks 10–12)
+**Goal:** Analytics page, settings page, help page, shortcode, i18n, security audit, WP.org readiness.
+
+---
+
+### 4.1 Analytics Page
+
+#### File: `admin/pages/page-analytics.php`
+
+**Top stats strip (4 metrics):**
+
+```
+┌──────────┬──────────────┬──────────────┬──────────┐
+│ 247 total│ 47 this month│ 99.2% success│ 3.1/day  │
+│ generated│              │ rate         │ avg      │
+└──────────┴──────────────┴──────────────┴──────────┘
+```
+
+**30-day bar chart:**
+- Pure CSS + `<canvas>` via a minimal charting approach (no external chart library in v1 — Canvas API or simple SVG bars)
+- X-axis: last 30 days (abbreviated dates)
+- Y-axis: generation count
+- Bar color: `#0369A1` (accent)
+- Hover: tooltip shows date + count using a `<div>` positioned absolutely
+
+**Chart implementation choice:** Use a simple SVG bar chart rendered server-side from `AnalyticsService::get_daily_counts()`. No JS chart library dependency. Example SVG bar chart template in `admin/partials/chart-bars.php`.
+
+**Template breakdown table:**
+
+| Template | Generations | Last Used |
+|---|---|---|
+| Agriculture Eco Certificate | 47 | Today |
+| Event Pass | 23 | Yesterday |
+
+Sortable client-side via `admin.js`.
+
+**Export button:** `GET /wp-json/100prints/v1/analytics?format=csv` — PHP streams CSV with headers: Date, Page, Template, Format, Status.
+
+---
+
+### 4.2 Settings Page
+
+#### File: `admin/pages/page-settings.php`
+
+Tab navigation: Pure CSS tabs (no JS library). Active tab state via URL hash.
+
+```html
+<div class="100p-tabs">
+  <nav class="100p-tab-nav">
+    <a href="#general" class="100p-tab active">General</a>
+    <a href="#performance" class="100p-tab">Performance</a>
+    <a href="#privacy" class="100p-tab">Privacy</a>
+    <a href="#advanced" class="100p-tab">Advanced</a>
+  </nav>
+  <div class="100p-tab-content">
+    <section id="general">...</section>
+    ...
+  </div>
+</div>
+```
+
+All settings use `<form method="post">` with nonce verification. No AJAX save on settings — standard WP admin form pattern. On submit: `update_option('100p_settings', $validated_data)`.
+
+Settings form fields use WP admin form structure:
+```php
+<table class="form-table" role="presentation">
+  <tr>
+    <th scope="row"><label for="default_quality">Default Quality</label></th>
+    <td>
+      <select name="100p_settings[default_quality]" id="default_quality">
+        <option value="draft">Draft — 72 DPI (fastest)</option>
+        <option value="standard">Standard — 150 DPI</option>
+        <option value="high" selected>High — 300 DPI (recommended)</option>
+        <option value="ultra">Ultra — 600 DPI (largest file)</option>
+      </select>
+    </td>
+  </tr>
+</table>
+```
+
+---
+
+### 4.3 Help Page
+
+#### File: `admin/pages/page-help.php`
+
+**System Status section:**
+
+Each status check is a row:
+- PHP version ≥ 8.1: ✓ / ✗
+- WordPress version ≥ 6.3: ✓ / ✗
+- REST API reachable: ✓ / ✗ (async ping via JS)
+- SDK file present: ✓ / ✗ (`file_exists()`)
+- Generation log table present: ✓ / ✗
+- OpenSSL available: ✓ / ✗
+
+Status icon: Phosphor `CheckCircle` (green) or `XCircle` (red). 16px. Weight: Bold.
+
+**Diagnostic info dump:**
+```
+Plugin Version: 1.0.0
+SDK Version: 1.0.0
+WordPress: 6.5.3
+PHP: 8.2.10
+Server: Apache/nginx
+Active Theme: Twenty Twenty-Four
+Connection: Connected (Pro)
+Templates Synced: 12
+Log entries: 247
+```
+
+Copyable via "Copy System Info" button (uses `navigator.clipboard.writeText()`).
+
+---
+
+### 4.4 Shortcode (Classic Editor Fallback)
+
+#### File: `includes/class-shortcode.php`
+
+```
+[100prints template="participant-certificate" button_label="Download Certificate"]
+```
+
+Registered via `add_shortcode('100prints', [$this, 'render'])`.
+
+Renders the same `.wp-block-100prints-document` HTML as the block's `save()` — identical frontend runtime. Variable mapping defaults to smart-map heuristics for shortcode usage.
+
+---
+
+### 4.5 Internationalization
+
+#### File: `includes/class-i18n.php`
+
+```php
+load_plugin_textdomain('100prints', false, dirname(plugin_basename(__FILE__)) . '/languages/');
+```
+
+All admin strings use `__('...', '100prints')` or `_e('...', '100prints')`.
+
+Generate `languages/100prints.pot` using WP-CLI:
+```
+wp i18n make-pot . languages/100prints.pot
+```
+
+---
+
+### 4.6 Security Audit Checklist
+
+Before launch, verify:
+
+**Input validation:**
+- [ ] All `$_POST`/`$_GET` data sanitized via `sanitize_text_field()`, `absint()`, etc.
+- [ ] Settings saved through `sanitize_*` callbacks in `register_setting()`
+- [ ] Template ID validated as alphanumeric-dash only (regex) before DB/API use
+- [ ] Variable map keys validated (no `__php__eval` injection)
+
+**Output escaping:**
+- [ ] All admin HTML output uses `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`
+- [ ] REST responses use `rest_ensure_response()` (auto-sanitizes)
+- [ ] JSON encoded data for `data-` attributes uses `wp_json_encode()` + `esc_attr()`
+
+**Nonces:**
+- [ ] Every form has `wp_nonce_field()`
+- [ ] Every REST endpoint verifies nonce
+- [ ] AJAX handlers use `check_ajax_referer()`
+
+**Capability checks:**
+- [ ] Every admin-only REST route: `current_user_can('manage_options')`
+- [ ] Every user-facing REST route: `is_user_logged_in()` (when block requires login)
+
+**API key:**
+- [ ] Never output in any `wp_localize_script()`
+- [ ] Never logged in WP debug log
+- [ ] Decryption failure caught gracefully (reconnect prompt)
+
+---
+
+### 4.7 Performance Validation
+
+- [ ] SDK (`wordpress-sdk.umd.js`, 1.6MB raw) loaded with `defer` attribute
+- [ ] SDK only enqueued when page has `100prints/document` block
+- [ ] Block checks: `has_block('100prints/document')` before enqueue
+- [ ] No external HTTP requests on page load (SDK is local)
+- [ ] Template fetch parallel with payload resolve (Promise.all)
+- [ ] Template cached in WP transient (cold-start is API call; warm is instantaneous)
+- [ ] `sendBeacon` for logging (fire-and-forget, 0ms blocking)
+
+---
+
+### 4.8 Responsive Admin Validation
+
+While the WP admin is desktop-first, the plugin pages should not break on tablets:
+- Stat grid: 4-col → 2-col at `< 1024px` → 1-col at `< 600px`
+- Template grid: `auto-fill, minmax(280px, 1fr)` — already responsive
+- Settings tabs: stack vertically at `< 768px`
+
+---
+
+### 4.9 WordPress.org Submission Checklist
+
+- [ ] `readme.txt` follows WP.org format (Description, Installation, FAQ, Changelog sections)
+- [ ] `Tested up to: 6.6` in plugin header
+- [ ] `Stable tag: 1.0.0` in readme
+- [ ] Plugin does not call `eval()`, `base64_decode()` on user input, or `exec()`
+- [ ] No direct database access outside `$wpdb` or activation hooks
+- [ ] All assets minified for production (Vite build for block JS, manual minification for admin CSS)
+- [ ] Plugin ZIP does not include `node_modules/`, `.git/`, dev config files
+
+---
+
+### Phase 4 Checklist
+- [ ] Analytics page renders 30-day chart from real log data
+- [ ] CSV export works
+- [ ] Settings save + restore correctly
+- [ ] All 4 settings tabs render correctly
+- [ ] Help page system status shows accurate checks
+- [ ] `[100prints]` shortcode renders block output
+- [ ] All strings use translation functions
+- [ ] .pot file generated
+- [ ] Security audit passed (all 4 categories above)
+- [ ] SDK loads deferred and only on relevant pages
+- [ ] Plugin activates/deactivates/uninstalls cleanly on WP 6.3, 6.4, 6.5, 6.6
+- [ ] PHP 8.1 and 8.2 compatibility confirmed (no deprecated functions)
+- [ ] readme.txt complete
+
+---
+
+## Cross-Phase Design Standards
+
+### Typography Scale (Admin)
+| Element | Size | Weight | Color |
+|---|---|---|---|
+| Page title | 20px | 700 | `#0F172A` |
+| Section title | 15px | 600 | `#0F172A` |
+| Card title | 14px | 600 | `#0F172A` |
+| Body / labels | 13px | 400 | `#334155` |
+| Muted / meta | 12px | 400 | `#64748B` |
+| Monospace | 11px | 400 | `#475569` |
+
+### Icon System (Admin)
+Phosphor Icons Bold weight, 16px default, 20px for page headers, 14px inline.
+Import via CDN in admin: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css">` or ship as local vendor file.
+
+Used icons: `CheckCircle`, `XCircle`, `Warning`, `Link`, `LinkBreak`, `MagicWand`, `FileArrowDown`, `ChartBar`, `Gear`, `Question`, `ArrowsClockwise`, `Plus`, `Eye`, `Pencil`.
+
+### Motion Contract (Admin)
+| Element | Motion | Duration | Easing |
+|---|---|---|---|
+| Card hover | `translateY(-1px)` + shadow | 200ms | `ease` |
+| Button press | `scale(0.98)` | 100ms | `ease` |
+| Drawer open/close | `translateX(0/100%)` | 280ms | `cubic-bezier(0.16,1,0.3,1)` |
+| Toast notification | slide in from top-right | 300ms | `cubic-bezier(0.16,1,0.3,1)` |
+| Badge pulse (status) | opacity 1→0.6→1 | 2s | `ease-in-out`, infinite |
+
+**All animations disabled if `prefers-reduced-motion: reduce`.**
+
+### Accessibility Baseline
+- All interactive elements have `cursor: pointer`
+- All icon-only buttons have `aria-label`
+- All form inputs have associated `<label>` (not placeholder-as-label)
+- Focus rings: `box-shadow: 0 0 0 2px rgba(3,105,161,0.3)` on focus
+- Contrast minimum: 4.5:1 for all text against background
+- No color as the only status indicator (badge icons + color)
+
+---
+
+## File Count Summary
+
+| Directory | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Total |
+|---|---|---|---|---|---|
+| `admin/` | 4 | +1 | +1 | +3 | 9 |
+| `api/` | 3 | +3 | +1 | +1 | 8 |
+| `blocks/` | 4 | — | +1 | — | 5 |
+| `includes/` | 3 | — | — | +1 | 4 |
+| `services/` | — | 2 | +1 | +1 | 4 |
+| `data-sources/` | — | — | 7 | — | 7 |
+| `templates/` | 6 | — | — | — | 6 |
+| `assets/` | 3 | — | — | — | 3 |
+| `helpers/` | 3 | — | — | — | 3 |
+| `languages/` | — | — | — | 1 | 1 |
+| **Root** | 2 | — | — | — | 2 |
+| **Total** | **28** | **+6** | **+10** | **+6** | **~52** |
+
+---
+
+## Complete Folder Structure
+
+The canonical folder layout for the plugin, with every file produced across all four phases:
+
+```
+100prints/
+│
+├── 100prints.php                        [Phase 1] Plugin header & bootstrap
+├── uninstall.php                        [Phase 1] Cleanup on plugin deletion
+├── readme.txt                           [Phase 4] WordPress.org readme
+│
+├── includes/
+│   ├── class-plugin.php                 [Phase 1] Main class — ties everything together
+│   ├── class-activator.php              [Phase 1] DB table creation, default options
+│   ├── class-deactivator.php            [Phase 1] Flush rewrite rules
+│   ├── class-i18n.php                   [Phase 4] load_plugin_textdomain()
+│   └── class-shortcode.php             [Phase 4] [100prints] shortcode handler
+│
+├── admin/
+│   ├── class-admin-loader.php           [Phase 1] add_menu_page() registrations
+│   ├── pages/
+│   │   ├── page-dashboard.php           [Phase 1] Dashboard
+│   │   ├── page-templates.php           [Phase 1] Template grid
+│   │   ├── page-analytics.php           [Phase 4] Analytics + chart
+│   │   ├── page-connections.php         [Phase 2] Connection + API key UI
+│   │   ├── page-settings.php            [Phase 4] 4-tab settings form
+│   │   └── page-help.php               [Phase 4] Help + system status
+│   └── partials/
+│       ├── header.php                   [Phase 1] Shared page header partial
+│       ├── status-bar.php               [Phase 1] Connection status strip
+│       ├── template-card.php            [Phase 1] Reusable template card
+│       ├── chart-bars.php               [Phase 4] SVG bar chart for analytics
+│       └── notification.php             [Phase 1] Admin toast/notice partial
+│
+├── api/
+│   ├── class-api-loader.php             [Phase 1] register_rest_route() registrations
+│   ├── class-route-templates.php        [Phase 1] GET /templates, GET /template/{id}
+│   ├── class-route-resolve.php          [Phase 1→3] POST /resolve-payload
+│   ├── class-route-log.php              [Phase 1] POST /log-generation
+│   ├── class-route-connect.php          [Phase 2] POST/DELETE /connect
+│   ├── class-route-status.php           [Phase 2] GET /status
+│   ├── class-route-sync.php             [Phase 2] POST /sync-templates
+│   └── class-route-analytics.php       [Phase 4] GET /analytics
+│
+├── blocks/
+│   ├── block.json                       [Phase 1] Block metadata
+│   ├── class-block-loader.php           [Phase 1] register_block_type()
+│   └── document/
+│       ├── edit.js                      [Phase 1→3] Gutenberg block editor (React)
+│       ├── edit.css                     [Phase 1] Editor-only styles
+│       ├── frontend.js                  [Phase 1→3] Visitor runtime (vanilla JS)
+│       ├── frontend.css                 [Phase 1] Visitor-facing button + preview styles
+│       └── icons/
+│           └── icon.svg                 [Phase 1] Custom block icon
+│
+├── services/
+│   ├── class-template-service.php       [Phase 2] Bundle + cloud template resolution
+│   ├── class-connection-service.php     [Phase 2] Key encryption, verify, disconnect
+│   ├── class-payload-resolver.php       [Phase 3] Iterates variable map → calls sources
+│   └── class-analytics-service.php     [Phase 4] Reads + aggregates generation log
+│
+├── data-sources/
+│   ├── interface-data-source.php        [Phase 3] get_label(), get_sub_options(), resolve()
+│   ├── class-source-current-user.php    [Phase 3] display_name, email, avatar_url…
+│   ├── class-source-user-meta.php       [Phase 3] Dynamic meta key input
+│   ├── class-source-manual.php          [Phase 3] Static value from block attribute
+│   ├── class-source-site-settings.php   [Phase 3] site_name, admin_email…
+│   ├── class-source-system.php          [Phase 3] current_date, unique_id…
+│   └── class-source-custom-fields.php   [Phase 3] ACF fields + get_post_meta() fallback
+│
+├── templates/
+│   ├── bundled/
+│   │   ├── participant-certificate.json  [Phase 1]
+│   │   ├── event-pass.json               [Phase 1]
+│   │   ├── membership-card.json          [Phase 1]
+│   │   ├── course-completion.json        [Phase 1]
+│   │   └── admission-ticket.json         [Phase 1]
+│   └── meta/
+│       └── index.json                    [Phase 1] Bundled template manifest
+│
+├── assets/
+│   ├── js/
+│   │   └── wordpress-sdk.umd.js          [Phase 1] Pre-built SDK (copied from dist)
+│   ├── admin/
+│   │   ├── admin.css                     [Phase 1] All admin page styles
+│   │   └── admin.js                      [Phase 1] Admin UI interactions
+│   └── images/
+│       ├── logo.svg                      [Phase 1] Plugin SVG icon for WP menu
+│       └── thumbnails/
+│           ├── participant-certificate.png [Phase 1] Pre-generated template previews
+│           ├── event-pass.png
+│           ├── membership-card.png
+│           ├── course-completion.png
+│           └── admission-ticket.png
+│
+├── helpers/
+│   ├── encryption.php                    [Phase 1] openssl_encrypt/decrypt helpers
+│   ├── template-helpers.php              [Phase 1] Template JSON reader, manifest loader
+│   └── validation.php                    [Phase 1] sanitize_template_id(), validate_map()
+│
+└── languages/
+    └── 100prints.pot                     [Phase 4] Translatable string catalog
+```
+
+---
+
+## Build Tooling
+
+### Block JavaScript Build
+
+The Gutenberg block uses `@wordpress/scripts` for compilation. Install once:
+
+```bash
+npm install --save-dev @wordpress/scripts
+```
+
+**`package.json` (plugin root):**
+```json
+{
+  "name": "100prints-wp-plugin",
+  "scripts": {
+    "build":   "wp-scripts build blocks/document/edit.js blocks/document/frontend.js --output-path=blocks/document/build",
+    "start":   "wp-scripts start blocks/document/edit.js blocks/document/frontend.js --output-path=blocks/document/build",
+    "lint:js": "wp-scripts lint-js blocks/",
+    "lint:css": "wp-scripts lint-style assets/admin/admin.css blocks/document/edit.css"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
+  }
+}
+```
+
+**`block.json` script paths** reference the build output:
+```json
+{
+  "editorScript": "file:./build/edit.js",
+  "editorStyle":  "file:./build/edit.css",
+  "script":       "file:./build/frontend.js",
+  "style":        "file:./build/frontend.css"
+}
+```
+
+**Build outputs produced by `npm run build`:**
+- `blocks/document/build/edit.js` — block editor bundle (React, ~60KB gzip)
+- `blocks/document/build/edit.asset.php` — auto-generated WordPress dependency manifest
+- `blocks/document/build/frontend.js` — visitor runtime (vanilla JS, ~8KB gzip)
+
+### Admin CSS
+
+Admin CSS (`assets/admin/admin.css`) is hand-authored vanilla CSS using the design token system. No build step required — enqueued directly.
+
+### Thumbnail Generation Script
+
+A Node.js build-time script in `scripts/generate-thumbnails.js` uses the wordpress-sdk to render each bundled template with sample data and export a PNG:
+
+```javascript
+// scripts/generate-thumbnails.js
+import { generate } from '../../../wordpress-sdk/dist/es.js';
+import { readFileSync, writeFileSync } from 'fs';
+
+const templates = ['participant-certificate', 'event-pass', 'membership-card', 'course-completion', 'admission-ticket'];
+
+for (const id of templates) {
+  const template = JSON.parse(readFileSync(`templates/bundled/${id}.json`));
+  const { blob } = await generate({
+    template,
+    payload: buildSamplePayload(template),
+    options: { format: 'png', quality: 'standard', side: 'front' }
+  });
+  const buffer = Buffer.from(await blob.arrayBuffer());
+  writeFileSync(`assets/images/thumbnails/${id}.png`, buffer);
+  console.log(`Generated: ${id}.png`);
+}
+```
+
+Run once at release time: `node scripts/generate-thumbnails.js`
+
+### Production ZIP build
+
+```bash
+# Build the block JS
+npm run build
+
+# Generate thumbnails (if bundled templates changed)
+node scripts/generate-thumbnails.js
+
+# Create the distribution ZIP (excludes dev files)
+zip -r 100prints.zip 100prints/ \
+  --exclude "*/node_modules/*" \
+  --exclude "*/.git/*" \
+  --exclude "*/scripts/*" \
+  --exclude "*/.agents/*" \
+  --exclude "*/package.json" \
+  --exclude "*/package-lock.json"
+```
+
+---
+
+## Admin Notification System
+
+### Toast Notifications
+
+A lightweight toast system used for: sync success/failure, connection result, settings save, key validation.
+
+**`admin/partials/notification.php`:**
+
+```php
+<?php
+function render_100p_notice(string $type, string $message, bool $dismissible = true): void {
+    $class = match($type) {
+        'success' => '100p-notice--success',
+        'error'   => '100p-notice--error',
+        'warning' => '100p-notice--warning',
+        default   => '100p-notice--info',
+    };
+    $icon = match($type) {
+        'success' => 'ph-check-circle',
+        'error'   => 'ph-x-circle',
+        'warning' => 'ph-warning',
+        default   => 'ph-info',
+    };
+    ?>
+    <div class="100p-notice <?= esc_attr($class) ?>" role="alert">
+        <i class="ph-bold <?= esc_attr($icon) ?>"></i>
+        <span><?= esc_html($message) ?></span>
+        <?php if ($dismissible): ?>
+        <button class="100p-notice__close" aria-label="Dismiss">
+            <i class="ph-bold ph-x"></i>
+        </button>
+        <?php endif; ?>
+    </div>
+    <?php
+}
+```
+
+**CSS:**
+
+```css
+.100p-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--100p-radius);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  animation: 100p-notice-in 300ms cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes 100p-notice-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.100p-notice--success { background: #EDF3EC; color: #346538; border: 1px solid #BBD4BA; }
+.100p-notice--error   { background: #FDEBEC; color: #9F2F2D; border: 1px solid #F5C0C0; }
+.100p-notice--warning { background: #FBF3DB; color: #956400; border: 1px solid #E8D899; }
+.100p-notice--info    { background: #E1F3FE; color: #1F6C9F; border: 1px solid #AAD6F0; }
+
+.100p-notice__close {
+  margin-left: auto;
+  background: none; border: none; cursor: pointer;
+  color: inherit; opacity: 0.6; padding: 0;
+}
+.100p-notice__close:hover { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .100p-notice { animation: none; }
+}
+```
+
+Persistent WP admin notices (not toasts) use the standard `add_settings_error()` / `settings_errors()` WP API hooked via the page's `admin_notices` action.
+
+---
+
+## Welcome Redirect Screen
+
+On first activation, the plugin redirects to a welcome screen (not a separate page — uses the Dashboard page with a `?welcome=1` flag).
+
+**`class-activator.php`:** After table creation, set:
+```php
+set_transient('100prints_welcome', true, 30);
+```
+
+**`admin/class-admin-loader.php`:** On `admin_init`:
+```php
+if (get_transient('100prints_welcome') && !isset($_GET['activate-multi'])) {
+    delete_transient('100prints_welcome');
+    wp_safe_redirect(admin_url('admin.php?page=100prints&welcome=1'));
+    exit;
+}
+```
+
+**Dashboard page welcome banner** (shown only when `?welcome=1`):
+
+```
+┌────────────────────────────────────────────────────────────────────┐
+│  [sparkle icon]                                                    │
+│  Welcome to 100PrintsWithMe!                                       │  ← 18px 600
+│  You're ready to generate personalized documents directly from     │
+│  WordPress — certificates, event passes, ID cards, and more.       │  ← 14px muted
+│                                                                    │
+│  [Browse Templates →]     [Add Block to a Page →]                  │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+Banner is dismissible (stores `100p_welcome_dismissed = true` in user meta on click).
+
+---
+
+## User Journey — Implementation Mapping
+
+This maps the spec's user journeys to concrete implementation touchpoints:
+
+### Admin Journey
+
+| Step | Journey Event | Implemented In |
+|---|---|---|
+| 1 | Install + activate | `class-activator.php` — table + defaults + welcome transient |
+| 2 | Redirected to Dashboard | `class-admin-loader.php` — welcome redirect |
+| 2 | Sees Free Mode status bar | `admin/partials/status-bar.php` — disconnected state |
+| 2 | 5 bundled templates visible | `admin/pages/page-templates.php` + `templates/meta/index.json` |
+| 3 | Pages → New Page → adds block | `blocks/block.json` + `class-block-loader.php` |
+| 3 | Browses templates in modal | `blocks/document/edit.js` — template picker Modal |
+| 3 | Maps `{{name}}` to Current User | `blocks/document/edit.js` — Inspector Controls "Variables" tab |
+| 4 | Visits published page, clicks Download | `blocks/document/frontend.js` — `handleDownload()` |
+| 4 | PDF generates in ~2–3 seconds | `wordpress-sdk.umd.js` — `generate()` call |
+| 5 | "Connect" CTA in dashboard | `admin/pages/page-dashboard.php` — status bar connect link |
+| 5 | Pastes API key | `admin/pages/page-connections.php` — key input form |
+| 5 | Clicks Connect | `api/class-route-connect.php` — POST /connect |
+| 6 | Dashboard shows green status | `admin/partials/status-bar.php` — connected state |
+| 6 | Templates → Sync Now | `api/class-route-sync.php` + `services/class-template-service.php` |
+| 7 | Maps user meta fields | `data-sources/class-source-user-meta.php` |
+| 8 | Analytics CSV export | `api/class-route-analytics.php` — `?format=csv` |
+
+### Visitor Journey
+
+| Step | Journey Event | Implemented In |
+|---|---|---|
+| 1 | Visits download page | WordPress serves the page normally |
+| 2 | Sees the Download button | `frontend.css` + `frontend.js` init |
+| 3 | Preview canvas appears | `frontend.js` — `renderPreview()` → SDK `preview()` |
+| 4 | Clicks "Download My Certificate" | `frontend.js` — `handleDownload()` |
+| 4 | POST to resolve-payload | `api/class-route-resolve.php` + `services/class-payload-resolver.php` |
+| 4 | GET template JSON | `api/class-route-templates.php` + `services/class-template-service.php` |
+| 4 | SDK renders → PDF blob | `wordpress-sdk.umd.js` — `generate()` |
+| 4 | Browser triggers download | `URL.createObjectURL()` + `<a download>` click |
+| 5 | Generation logged | `frontend.js` — `sendBeacon()` → `api/class-route-log.php` |
+| — | Not logged in, requireLogin=true | `frontend.js` — shows inline "Please log in" message with login URL |
+
+---
+
+## Risk Mitigations — Implementation Checkpoints
+
+Each risk from the spec is mapped to a concrete implementation guard:
+
+### R1: API Key Compromise
+**Guard:** In `helpers/encryption.php`:
+```php
+// Detect decryption failure (AUTH_KEY rotation)
+$result = openssl_decrypt(...);
+if ($result === false) {
+    update_option('100prints_api_key', ''); // Clear corrupt key
+    add_action('admin_notices', fn() =>
+        render_100p_notice('error', 'API key could not be decrypted. Please reconnect your account.')
+    );
+    return null;
+}
+```
+- [ ] Phase 2: Implement decrypt-failure detection and auto-clear
+- [ ] Phase 4: Add reconnect prompt in Dashboard status bar for this state
+
+### R2: Plugin Size (1.6MB SDK)
+**Guards:**
+```php
+// class-block-loader.php — only enqueue when block is on the page
+function enqueue_frontend_assets(): void {
+    if (!has_block('100prints/document')) return;
+    wp_enqueue_script('100prints-sdk', plugin_dir_url(__FILE__) . 'assets/js/wordpress-sdk.umd.js', [], '1.0.0', ['strategy' => 'defer']);
+    wp_enqueue_script('100prints-frontend', ..., ['100prints-sdk'], '1.0.0', ['strategy' => 'defer']);
+}
+```
+- [ ] Phase 1: `has_block()` guard on every frontend script enqueue
+- [ ] Phase 4: Verify gzip is active on hosting (help page system status check)
+
+### R3: Template Cache Staleness
+**Guards:**
+```php
+// class-template-service.php
+public function get_template(string $id): array|false {
+    // 1. Fresh transient
+    $cached = get_transient("100p_template_{$id}");
+    if ($cached !== false) return $cached;
+
+    // 2. Stale option (serve immediately, refresh async)
+    $stale = get_option("100p_template_cache_{$id}");
+    if ($stale) {
+        wp_schedule_single_event(time(), '100p_refresh_template', [$id]);
+        return $stale;
+    }
+
+    // 3. Live API fetch
+    return $this->fetch_from_api($id);
+}
+```
+- [ ] Phase 2: Stale-while-revalidate pattern (serve stale + background refresh)
+- [ ] Phase 2: "Sync Now" button triggers immediate transient refresh
+- [ ] Phase 4: Settings TTL control maps to `set_transient()` expiry
+
+### R4: Synchronization Failures (API Outage)
+**Guards:**
+```php
+// All API calls wrapped in try/catch
+try {
+    $response = wp_remote_get($url, $args);
+    if (is_wp_error($response)) throw new \RuntimeException($response->get_error_message());
+    $body = json_decode(wp_remote_retrieve_body($response), true);
+    // Store result in both transient AND persistent option
+    set_transient("100p_template_{$id}", $body, $ttl);
+    update_option("100p_template_cache_{$id}", $body);
+    return $body;
+} catch (\RuntimeException $e) {
+    // Dashboard notice — NOT a visitor error
+    update_option('100p_last_sync_error', $e->getMessage());
+    return get_option("100p_template_cache_{$id}") ?: false;
+}
+```
+- [ ] Phase 2: All API calls use try/catch + fallback-to-cache
+- [ ] Phase 2: Sync error stored in `wp_options`, surfaced only in admin dashboard
+
+### R5: WordPress Compatibility
+- [ ] Phase 1: `block.json` with `"apiVersion": 3`
+- [ ] Phase 4: Test matrix on WP 6.3, 6.4, 6.5, 6.6
+- [ ] Phase 4: `Tested up to: 6.6` in plugin header
+- [ ] Phase 4: No deprecated WP functions (audit with `wp-cli` deprecation scanner)
+
+### R6: SDK Breaking Changes
+**Guard:** Block attributes store SDK version at save time:
+```json
+// Add to block.json attributes
+"sdkVersion": { "type": "string", "default": "1.0.0" }
+```
+```php
+// class-block-loader.php — check on page render
+function render_block_callback(array $attributes): string {
+    $sdk_version = $attributes['sdkVersion'] ?? '1.0.0';
+    $current_sdk  = '1.0.0'; // Plugin constant
+    if ($sdk_version !== $current_sdk) {
+        // Admin notice only — not a visitor error
+        if (current_user_can('manage_options')) {
+            return '<div class="100p-sdk-mismatch-notice">...</div>';
+        }
+    }
+    return $this->render_frontend_output($attributes);
+}
+```
+- [ ] Phase 1: Store `sdkVersion` in block attributes on save
+- [ ] Phase 4: Server-side check in `render_callback()` for version mismatch
+
+### R7: Support Burden (Variable Mapping Complexity)
+- [ ] Phase 3: Smart pre-fill heuristics for common variable names
+- [ ] Phase 3: `ExternalLink` component in Inspector Controls pointing to docs
+- [ ] Phase 4: Help page section with variable mapping explanation
+- [ ] Phase 4: In-block `?` tooltip icon per variable row using WP `Tooltip` component
+
+---
+
+## Future Versions Roadmap
+
+### Version 1.1 (Post-Launch, Month 6–7)
+**Effort:** Low-Medium
+
+- **WP-Cron auto-sync:** `wp_schedule_event()` runs `100p_sync_cron` daily. Interval configurable in Settings → Performance tab (Daily / Weekly / Manual Only).
+- **90-day chart:** Extend analytics query to 90 days. Add date range picker (native `<input type="date">`) that triggers AJAX re-fetch of chart data from `class-route-analytics.php`.
+- **Block styles:** Register `register_block_style('100prints/document', [...])` for button style variants (Filled / Outlined / Ghost) selectable from the block "Styles" panel in WP editor.
+
+### Version 2.0 (Month 8–10)
+**Effort:** High
+
+- **Elementor Widget:** Create `class-elementor-widget.php` extending `\Elementor\Widget_Base`. Mirrors all block Inspector Controls as Elementor Controls. Uses the same `frontend.js` runtime — only the output HTML wrapper differs.
+- **Gravity Forms Integration:** Hook `gform_after_submission`. Map submitted form fields to template variables via a new data source: `class-source-gravity-form.php`. Admin UI: new "After Submission" tab on each Gravity Form.
+- **Fluent Forms Integration:** Same pattern via `fluentform/submission_inserted` hook.
+- **Email delivery:** After `generate()` resolves, fire `wp_mail()` with the PDF blob as attachment. New block setting "Email document to visitor" + email address source (Current User email / manual input).
+
+### Version 2.5 (Month 11–13)
+**Effort:** Medium-High
+
+- **WooCommerce Integration:** Hook `woocommerce_order_status_completed`. New admin page: "WooCommerce → 100Prints" where admin maps product IDs to templates. New data source: `class-source-woo-order.php` exposing order ID, customer name, product name, total, date.
+- **Contact Form 7 Integration:** Hook `wpcf7_mail_sent`. Map CF7 form fields to variables.
+- **Webhook receiver:** `POST /wp-json/100prints/v1/webhook/cache-bust` — receives signed webhook from 100Prints platform when a template is updated, instantly busts that template's transient cache.
+
+### Version 3.0 (Month 14+)
+**Effort:** Very High
+
+- **Multi-site support:** Network-activated plugin. `get_network_option()` / `update_network_option()` for API key. Per-site template scoping via `get_blog_option()`.
+- **Automation triggers:** `class-trigger-service.php` with hooks for: user registration (`user_register`), ACF field save (`acf/save_post`), post publish (`transition_post_status`). Admin UI: "Automations" page listing configured triggers.
+- **Generation queue:** Background queue for high-traffic sites using `WP_Background_Process` (Action Scheduler). Document delivery via email or S3 when queue processes.
+- **Extended data sources:** `class-source-learndash.php` (course completion, user progress), `class-source-buddyboss.php` (profile fields, groups), `class-source-wpfusion.php` (user tags).
+
+---
+
+## Master Pre-Flight Checklist
+
+Run every item before shipping each phase. Items are cumulative (Phase 4 runs all items from all phases).
+
+### Phase 1 Pre-Flight
+- [ ] Plugin header contains all required fields (Name, URI, Description, Version, Author, Text Domain, Requires at least, Requires PHP)
+- [ ] Plugin activates on WP 6.3 without PHP errors or warnings
+- [ ] `100p_generation_log` table created on activate, dropped on uninstall
+- [ ] Default settings written to `wp_options` with correct defaults
+- [ ] Welcome redirect fires once (transient approach, not option)
+- [ ] Admin menu icon uses inline SVG (not a Dashicon string)
+- [ ] All 6 admin pages render without WordPress native style conflicts
+- [ ] Admin CSS uses `--100p-*` variables exclusively (zero inline styles)
+- [ ] Admin CSS does not leak into any other WP admin page (scoped to `.wrap.100p-wrap`)
+- [ ] Admin JS does not run on other WP admin pages (scoped by `$screen->id` check)
+- [ ] Plus Jakarta Sans font loaded in admin (Google Fonts or local `@font-face`)
+- [ ] No Inter, Roboto, or browser default sans-serif in any admin UI element
+- [ ] Phosphor Icons loaded and used consistently (Bold weight, 16px/20px)
+- [ ] All badges: correct pastel background + text from design token table
+- [ ] All buttons: correct radii (6px), no pill shape, press animation works
+- [ ] Template grid: `auto-fill minmax(280px, 1fr)`, cards do not overflow on 600px viewport
+- [ ] Template thumbnails: real PNG (not placeholder divs, not SVG skeletons)
+- [ ] Block registers successfully — appears in block inserter under "Widgets"
+- [ ] Block empty-state renders in editor (dashed border, placeholder text)
+- [ ] Block save() output matches `data-100p-config` schema
+- [ ] SDK script only enqueued on pages with `100prints/document` block (`has_block()` guard)
+- [ ] Frontend button renders with correct styles from `frontend.css`
+- [ ] Button loading state shows spinner (CSS animation, not GIF)
+- [ ] Download generates and triggers file save in browser
+- [ ] Generation logged to `100p_generation_log` table
+- [ ] All REST endpoints return correct HTTP codes (200/201/400/403/404/429)
+- [ ] All REST endpoints reject requests with missing or invalid nonces
+- [ ] No PHP warnings or notices with `WP_DEBUG=true`
+- [ ] No JS console errors on any admin page or frontend page with block
+
+### Phase 2 Pre-Flight (all Phase 1 items PLUS)
+- [ ] API key stored encrypted (`openssl_encrypt` with `AUTH_KEY` derivation)
+- [ ] API key completely absent from all HTML source, REST responses, JS variables
+- [ ] Decryption failure (AUTH_KEY rotation) detected and handled gracefully
+- [ ] Connection verification calls live 100Prints API correctly
+- [ ] Plan tier displayed accurately in Dashboard + Connections page
+- [ ] Cloud templates appear after Sync Now
+- [ ] Cloud templates and bundled templates display identically in block picker
+- [ ] Template transient TTL matches Settings → Performance → cache duration
+- [ ] Stale-while-revalidate: stale option served while background refresh triggers
+- [ ] API outage: last-known-good cache served, error surfaced in admin only
+- [ ] Disconnect: API key + workspace cache deleted, UI returns to Free Mode state
+- [ ] Template drawer: slides in at 280ms, closes on overlay click or X button
+- [ ] Drawer preview canvas renders with sample data from `sample_data.rows[0]`
+- [ ] `current_user_can('manage_options')` check on all Connect/Disconnect/Sync routes
+
+### Phase 3 Pre-Flight (all Phase 2 items PLUS)
+- [ ] All 6 data sources resolve without errors for a logged-in user
+- [ ] `current_user` source returns empty string (not null/error) for logged-out user
+- [ ] `user_meta` source handles missing meta key gracefully (returns empty string)
+- [ ] `custom_fields` source works with ACF installed AND without ACF installed
+- [ ] Smart pre-fill heuristics run on template selection (test with `name`, `email`, `date` variables)
+- [ ] Variable row UI renders for every variable in `sample_data.headers`
+- [ ] Manual input value saved to block attributes (persists after page reload)
+- [ ] Output format toggle (PDF/PNG) changes block attribute correctly
+- [ ] Quality selector shows file size estimate
+- [ ] Require login toggle: when ON and user is logged out, inline message shown (not alert/toast)
+- [ ] Require login toggle: login link in inline message goes to correct `wp_login_url()` with redirect back
+- [ ] Preview canvas renders in block editor at 50% scale with correct aspect ratio
+- [ ] Preview updates when variable mapping changes (useEffect deps correct)
+- [ ] Runtime fetch: template and payload fetched in parallel (Promise.all — not sequential)
+- [ ] `sendBeacon` fires for logging (non-blocking — does not delay download)
+- [ ] Rate limit on resolve-payload: 31st request in 60s returns 429
+- [ ] Inline error message appears below button on failure (not toast, not alert())
+
+### Phase 4 Pre-Flight (all Phase 3 items PLUS)
+- [ ] Analytics 30-day chart renders with real data from `100p_generation_log`
+- [ ] Analytics CSV export downloads with correct headers (Date, Page, Template, Format, Status)
+- [ ] All 4 settings tabs render correctly (hash-based navigation works)
+- [ ] Settings save + restore (round-trip test: change → save → reload → verify value)
+- [ ] Settings default values correct on fresh install
+- [ ] Help page system status runs all 6 checks and shows accurate results
+- [ ] "Copy System Info" copies formatted diagnostic string to clipboard
+- [ ] `[100prints]` shortcode renders identical HTML to block save()
+- [ ] All strings wrapped in `__()` / `_e()` with `100prints` text domain
+- [ ] `100prints.pot` generated and includes all translatable strings
+- [ ] `readme.txt` follows WordPress.org format (all required sections present)
+- [ ] Plugin ZIP does not contain `node_modules/`, `.git/`, `scripts/`, or dev config files
+- [ ] Plugin passes WordPress Plugin Check (https://wordpress.org/plugins/plugin-check/) with zero errors
+- [ ] PHP 8.1 compatibility: no `readonly` properties from PHP 8.2 only, no deprecated functions
+- [ ] PHP 8.2 compatibility: no dynamic properties (use `__get`/`__set` if needed)
+- [ ] WP 6.3 compatibility: block `apiVersion: 3` supported since WP 6.3 (verified)
+- [ ] Test matrix complete: WP 6.3 + PHP 8.1 / WP 6.6 + PHP 8.2 (minimum 2 combinations)
+- [ ] Pre-flight design checklist from skills applied (see below)
+
+---
+
+## Design Pre-Flight (from Skills — Applied to Admin & Block)
+
+From **design-taste-frontend**, **minimalist-ui**, **ui-ux-pro-max**:
+
+- [ ] **No Inter, Roboto, Open Sans** used anywhere in admin or block editor
+- [ ] **No emoji** used anywhere in admin UI, block placeholder, or frontend output
+- [ ] **No AI-purple gradient** anywhere — palette is `#0F172A` / `#0369A1` / `#F8FAFC`
+- [ ] **One accent color** (`#0369A1` blue) used consistently across all admin pages and block button
+- [ ] **One corner-radius system**: 6px buttons, 8px cards, 12px drawers/modals, 9999px badges only
+- [ ] **Phosphor Icons Bold** — one icon family, standardized 16px / 20px sizes
+- [ ] **No pill shape** on large containers (cards, drawers, main buttons)
+- [ ] **No heavy shadows** — `0 1px 3px rgba(0,0,0,0.04)` maximum
+- [ ] **No gradients** in admin UI or block editor
+- [ ] **All borders** use `1px solid #EAEAEA` (never `2px`, never `border-b` with different colors)
+- [ ] **All card internal padding**: 20px minimum, 24px–28px standard
+- [ ] **Body text** never absolute `#000000` — uses `#0F172A` or `#334155`
+- [ ] **Muted text** uses `#64748B` — not `#9CA3AF` (too light, fails 4.5:1)
+- [ ] **All form labels** sit above input, not inside as placeholder
+- [ ] **All icon-only buttons** have `aria-label` attribute
+- [ ] **Focus rings**: `box-shadow: 0 0 0 2px rgba(3,105,161,0.3)` on focus for all interactive elements
+- [ ] **Admin page stat grid** collapses gracefully at tablet width (2-col at 900px, 1-col at 600px)
+- [ ] **Template grid** uses `minmax(280px, 1fr)` — never fixed column widths
+- [ ] **Admin motion** disabled on `prefers-reduced-motion: reduce` (card hover, drawer, toast)
+- [ ] **Frontend button** contrast passes WCAG AA — `#FFFFFF` on `#0F172A` (ratio: 16:1 — passes)
+- [ ] **Loading spinner** CSS-only (no GIF, no external library)
+- [ ] **Error state** inline below button, not a modal or browser `alert()`
+- [ ] **No `window.addEventListener('scroll')` anywhere** — IntersectionObserver if needed
+- [ ] **No hand-rolled SVG icon paths** — Phosphor Icons used for all iconography
+- [ ] **Admin CSS** does not include `!important` except as documented override
+- [ ] **Cursor: pointer** on all clickable admin elements (cards, buttons, tab links, drawer triggers)
+- [ ] **Hover transitions** 150–200ms (not instant, not > 300ms)
+
+---
+
+*Implementation plan complete. 4 phases + build tooling + folder structure + admin notification system + welcome screen + user journey mapping + risk mitigations + future roadmap + pre-flight checklists. Update this document after each phase retrospective.*
