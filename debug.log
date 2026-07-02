@@ -4274,3 +4274,1029 @@ connection: close
 [02-Jul-2026 16:02:03 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
 [02-Jul-2026 16:02:19 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
 [02-Jul-2026 16:03:34 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+[02-Jul-2026 16:13:49 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+[02-Jul-2026 16:44:32 UTC] PHP Warning:  get_core_checksums(): An unexpected error occurred. Something may be wrong with WordPress.org or this server&#8217;s configuration. If you continue to have problems, please try the <a href="https://wordpress.org/support/forums/">support forums</a>. (WordPress could not establish a secure connection to WordPress.org. Please contact your server administrator.) in /var/www/html/wp-includes/functions.php on line 6170
+[02-Jul-2026 16:46:47 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+[02-Jul-2026 16:46:57 UTC] 100PRINTS RENDER EXECUTED. Template ID: 72a4833a-0e4e-4275-b075-78701ea34813
+[02-Jul-2026 16:46:57 UTC] 100PRINTS RENDER EXECUTED. Template ID: 8158de9d-3a74-493f-af54-cd05845bc740
+[02-Jul-2026 16:48:58 UTC] 100PRINTS RENDER EXECUTED. Template ID: 72a4833a-0e4e-4275-b075-78701ea34813
+[02-Jul-2026 16:48:58 UTC] 100PRINTS RENDER EXECUTED. Template ID: 8158de9d-3a74-493f-af54-cd05845bc740
+[02-Jul-2026 16:49:07 UTC] 100PRINTS RENDER EXECUTED. Template ID: 72a4833a-0e4e-4275-b075-78701ea34813
+[02-Jul-2026 16:49:07 UTC] 100PRINTS RENDER EXECUTED. Template ID: 8158de9d-3a74-493f-af54-cd05845bc740
+[02-Jul-2026 16:49:31 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 16:49:32 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 16:49:32 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 16:49:32 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+[02-Jul-2026 16:49:38 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 16:49:38 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 16:49:38 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 16:49:38 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+[02-Jul-2026 17:04:29 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 17:04:29 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 17:04:29 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 17:04:29 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+[02-Jul-2026 18:14:59 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 18:14:59 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 18:14:59 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 18:14:59 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+[02-Jul-2026 18:16:31 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 18:16:31 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 18:16:31 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 18:16:31 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+[02-Jul-2026 18:16:38 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 18:16:38 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 18:16:38 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 18:16:38 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+[02-Jul-2026 18:17:17 UTC] PHP Warning:  Undefined variable $section_actions in /var/www/html/wp-content/plugins/100prints/admin/pages/page-templates.php on line 49
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 18:17:17 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 18:17:17 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 18:17:17 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 18:37:17 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 18:37:17 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 18:37:17 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 18:38:39 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 18:38:39 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 18:38:39 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+
+100Prints: Sync response = Array
+(
+    [headers] => WpOrg\Requests\Utility\CaseInsensitiveDictionary Object
+        (
+            [data:protected] => Array
+                (
+                    [date] => Thu, 02 Jul 2026 18:38:46 GMT
+                    [server] => Array
+                        (
+                            [0] => uvicorn
+                            [1] => secure
+                        )
+
+                    [content-length] => 3695
+                    [content-type] => application/json
+                )
+
+        )
+
+    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+    [response] => Array
+        (
+            [code] => 200
+            [message] => OK
+        )
+
+    [cookies] => Array
+        (
+        )
+
+    [filename] => 
+    [http_response] => WP_HTTP_Requests_Response Object
+        (
+            [data] => 
+            [headers] => 
+            [status] => 
+            [response:protected] => WpOrg\Requests\Response Object
+                (
+                    [body] => [{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [raw] => HTTP/1.1 200 OK
+date: Thu, 02 Jul 2026 18:38:46 GMT
+server: uvicorn
+content-length: 3695
+content-type: application/json
+server: secure
+connection: close
+
+[{"id":"cac51277-fe8f-4eda-80fd-b419c48a23b9","name":"Modern Semester Progress Report","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Name":"John ","Achivment":"Mails","Award Year":"2043","department":"Mech","Certificate ID":"35"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-06-06T00:24:28.116640"},{"id":"087d26b3-1940-4f3e-b2ac-d0eb254f27dd","name":"Executive Training Evaluation","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation"],"created_at":"2026-06-01T18:57:35.168150"},{"id":"8158de9d-3a74-493f-af54-cd05845bc740","name":"Premium Concert Entry Ticket 03","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","Designation","Percentage"],"fileName":"200 employee record","columnMetadata":{"Full Name":"text","Percentage":"text","Designation":"text","Employee ID":"text"}},"variables":["Full Name","Employee ID","Designation","Percentage"],"created_at":"2026-06-01T16:01:15.773616"},{"id":"9f665a8f-a930-4c03-88d2-d4ea0ec3eabf","name":"Employee of the Year certificate","category":"id-card","integration_type":"forge","is_shared":true,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Name","department","Award Year","Achivment","Certificate ID"],"fileName":"Employee of the year demo ","columnMetadata":{"Name":"text","Achivment":"text","Award Year":"text","department":"text","Certificate ID":"text"}},"variables":["Name","department","Award Year","Achivment","Certificate ID"],"created_at":"2026-05-22T12:02:53.653586"},{"id":"72a4833a-0e4e-4275-b075-78701ea34813","name":"AppleCard Id card","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"Full Name":"Rishabh Dev","Percentage":"48","Designation":"Senior Scientist","Employee ID":"24JE0327","Totally Mine":"Test User"}],"headers":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"fileName":"200 employee record","columnMetadata":{}},"variables":["Full Name","Employee ID","Designation","Percentage","Totally Mine"],"created_at":"2026-05-20T01:27:00.367494"},{"id":"89b81242-8268-4ebb-a93d-3d39df71a260","name":"Vintage Stand-Up Show","category":"id-card","integration_type":"api","is_shared":false,"sample_data":{"rows":[{"name":"John Doe","role":"Software Engineer","image":"https://xhgnsubbtdxfrwzouzst.supabase.co/storage/v1/object/public/images/CuFTHFZQlNS3Qcxxc0X0goQ9kUy1/e44a2490f9864a509bc924288976d064.png","id_number":"EMP-001"}],"headers":["name","role","id_number","image"],"fileName":"API Schema","columnMetadata":{"image":"image"}},"variables":["name","role","id_number","image"],"created_at":"2026-05-18T12:04:22.913753"},{"id":"b7b52220-61f1-471b-8a01-d72ab842a106","name":"Tech Horizon","category":"id-card","integration_type":"forge","is_shared":false,"sample_data":{"rows":[{"Primary Key":"Sample Value"}],"headers":["Full Name","Employee ID","department","Profile Photo"],"fileName":"Manual_Forge","columnMetadata":{"Full Name":"text","department":"text","Employee ID":"text","Profile Photo":"image"}},"variables":["Full Name","Employee ID","department","Profile Photo"],"created_at":"2026-04-05T08:10:25.092704"}]
+                    [headers] => WpOrg\Requests\Response\Headers Object
+                        (
+                            [data:protected] => Array
+                                (
+                                    [date] => Array
+                                        (
+                                            [0] => Thu, 02 Jul 2026 18:38:46 GMT
+                                        )
+
+                                    [server] => Array
+                                        (
+                                            [0] => uvicorn
+                                            [1] => secure
+                                        )
+
+                                    [content-length] => Array
+                                        (
+                                            [0] => 3695
+                                        )
+
+                                    [content-type] => Array
+                                        (
+                                            [0] => application/json
+                                        )
+
+                                )
+
+                        )
+
+                    [status_code] => 200
+                    [protocol_version] => 1.1
+                    [success] => 1
+                    [redirects] => 0
+                    [url] => http://host.docker.internal:8000/public/v1/wordpress/templates
+                    [history] => Array
+                        (
+                        )
+
+                    [cookies] => WpOrg\Requests\Cookie\Jar Object
+                        (
+                            [cookies:protected] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+            [filename:protected] => 
+        )
+
+)
+

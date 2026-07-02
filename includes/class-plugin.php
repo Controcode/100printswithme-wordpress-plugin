@@ -11,8 +11,10 @@ class Hundred_Prints {
 	 * Main class constructor.
 	 */
 	public function __construct() {
-		ini_set( 'error_log', HUNDRED_PRINTS_PATH . 'debug.log' );
 		$this->load_dependencies();
+		if ( hundred_prints_get_settings()['debug_mode'] ) {
+			ini_set( 'error_log', HUNDRED_PRINTS_PATH . 'debug.log' );
+		}
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
 	}
@@ -23,6 +25,7 @@ class Hundred_Prints {
 	private function load_dependencies() {
 		// Helpers
 		require_once HUNDRED_PRINTS_PATH . 'helpers/encryption.php';
+		require_once HUNDRED_PRINTS_PATH . 'helpers/settings.php';
 		require_once HUNDRED_PRINTS_PATH . 'helpers/template-helpers.php';
 		require_once HUNDRED_PRINTS_PATH . 'helpers/validation.php';
 
@@ -69,10 +72,15 @@ class Hundred_Prints {
 		$block_loader = new Hundred_Prints_Block_Loader();
 		add_action( 'init', [ $block_loader, 'register_blocks' ] );
 		add_action( 'enqueue_block_assets', [ $block_loader, 'enqueue_frontend_assets' ] );
+		add_action( 'wp_enqueue_scripts', [ $block_loader, 'enqueue_global_sdk_assets' ] );
 
 		// 4. Shortcode
 		$shortcode = new Hundred_Prints_Shortcode();
 		add_shortcode( '100prints', [ $shortcode, 'render_shortcode' ] );
+
+		// 5. Maintenance
+		$analytics_service = new Hundred_Prints_Analytics_Service();
+		add_action( 'hundred_prints_prune_generation_logs', [ $analytics_service, 'prune_old_logs' ] );
 	}
 
 	/**

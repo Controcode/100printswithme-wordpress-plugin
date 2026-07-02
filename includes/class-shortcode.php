@@ -26,11 +26,13 @@ class Hundred_Prints_Shortcode {
 		// Resolve template details to determine if cloud/bundled
 		$template_service = new Hundred_Prints_Template_Service();
 		$template = $template_service->get_template( $template_id );
-		if ( ! $template ) {
+		if ( ! $template || is_wp_error( $template ) ) {
 			return '<p style="color:red; font-size:12px;">[100Prints: Template not found]</p>';
 		}
 
 		$source = isset( $template['source'] ) ? $template['source'] : 'bundled';
+		$settings = hundred_prints_get_settings();
+		$template_name = isset( $template['name'] ) ? sanitize_text_field( $template['name'] ) : $template_id;
 
 		// Construct variable map with simple default settings (system/manual mapping)
 		$variables = isset( $template['variables'] ) ? $template['variables'] : [];
@@ -55,9 +57,17 @@ class Hundred_Prints_Shortcode {
 			'buttonLabel'    => sanitize_text_field( $args['button_label'] ),
 			'showPreview'    => (bool) $args['show_preview'],
 			'requireLogin'   => (bool) $args['require_login'],
-			'outputFormat'   => 'pdf',
-			'renderQuality'  => 'high',
-			'renderSide'     => 'both',
+			'outputFormat'   => $settings['default_format'],
+			'renderQuality'  => $settings['default_quality'],
+			'renderSide'     => $settings['default_side'],
+			'templateName'   => $template_name,
+			'outputFilename' => hundred_prints_format_filename(
+				$settings['filename_pattern'],
+				[
+					'template_name' => $template_name,
+					'template_id'   => $template_id,
+				]
+			),
 		];
 
 		// Ensure visitor assets (scripts & styles) are enqueued

@@ -103,8 +103,8 @@ class Hundred_Prints_Connection_Service {
 	 * Get the base API URL.
 	 */
 	public function get_api_base_url() {
-		$settings = get_option( '100p_settings', [] );
-		$url_override = isset( $settings['api_url_override'] ) ? esc_url_raw( $settings['api_url_override'] ) : '';
+		$settings = hundred_prints_get_settings();
+		$url_override = isset( $settings['api_url_override'] ) ? $settings['api_url_override'] : '';
 
 		if ( ! empty( $url_override ) ) {
 			return rtrim( $url_override, '/' );

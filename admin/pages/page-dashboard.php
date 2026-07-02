@@ -154,7 +154,7 @@ $connection_steps = [
                 <div style="width: 48px; height: 48px; background: #FFFFFF; border: 2px solid #EAEAEA; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #64748B; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
                     <i class="ph-bold ph-file-plus"></i>
                 </div>
-                <span style="margin-top: 12px; font-size: 12px; font-weight: 600; color: #0F172A;">1. Create Post</span>
+                <span style="margin-top: 12px; font-size: 12px; font-weight: 600; color: #0F172A;">1. Create/Edit Post</span>
             </div>
             
             <div style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: default;">

@@ -44,6 +44,36 @@ class Hundred_Prints_Analytics_Service {
 	}
 
 	/**
+	 * Delete generation logs older than the configured retention period.
+	 *
+	 * @param int|null $days Retention window in days.
+	 * @return int|false Number of rows deleted, or false on failure.
+	 */
+	public function prune_old_logs( $days = null ) {
+		global $wpdb;
+		$table_name = $wpdb->prefix . '100p_generation_log';
+
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) !== $table_name ) {
+			return false;
+		}
+
+		if ( null === $days ) {
+			$settings = function_exists( 'hundred_prints_get_settings' ) ? hundred_prints_get_settings() : [];
+			$days = isset( $settings['log_retention_days'] ) ? absint( $settings['log_retention_days'] ) : 30;
+		}
+
+		$days = min( 365, max( 1, absint( $days ) ) );
+		$cutoff = gmdate( 'Y-m-d H:i:s', current_time( 'timestamp', true ) - ( $days * DAY_IN_SECONDS ) );
+
+		return $wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM $table_name WHERE created_at < %s",
+				$cutoff
+			)
+		);
+	}
+
+	/**
 	 * Get total count of generations.
 	 */
 	public function get_total_generations() {

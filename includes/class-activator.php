@@ -11,6 +11,8 @@ class Hundred_Prints_Activator {
 	 * Run on plugin activation.
 	 */
 	public static function activate() {
+		require_once HUNDRED_PRINTS_PATH . 'helpers/settings.php';
+
 		// 1. Create DB tables
 		self::create_tables();
 
@@ -19,6 +21,10 @@ class Hundred_Prints_Activator {
 
 		// 3. Set redirect transient for welcome screen
 		set_transient( '100prints_welcome', true, 30 );
+
+		if ( ! wp_next_scheduled( 'hundred_prints_prune_generation_logs' ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'hundred_prints_prune_generation_logs' );
+		}
 	}
 
 	/**
@@ -52,18 +58,7 @@ class Hundred_Prints_Activator {
 	 */
 	private static function set_default_settings() {
 		if ( ! get_option( '100p_settings' ) ) {
-			$defaults = [
-				'default_quality'      => 'high',
-				'default_format'       => 'pdf',
-				'default_side'         => 'both',
-				'cache_ttl_hours'      => 24,
-				'log_enabled'          => true,
-				'log_retention_days'   => 30,
-				'preload_sdk_globally' => false,
-				'debug_mode'           => false,
-				'filename_pattern'     => '{template_name}_{date}',
-			];
-			update_option( '100p_settings', $defaults );
+			update_option( '100p_settings', hundred_prints_default_settings() );
 		}
 	}
 }

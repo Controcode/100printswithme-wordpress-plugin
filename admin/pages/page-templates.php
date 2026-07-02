@@ -42,15 +42,19 @@ $categories = array_unique( $categories );
 
 <div class="wrap hundredp-wrap" style="position: relative;">
 	
-	<!-- Top Page Header -->
-			<?php
+	<?php
 	$args = [
-		'title'   => 'Analytics',
-		'actions' => $section_actions,
+		'title'   => 'Template Library',
+		'actions' => $section_actions ?? [], // Added fallback in case actions array is missing
 	];
 	require HUNDRED_PRINTS_PATH . 'admin/partials/header.php';
-     ?>
-	<!-- Bundled Templates Section (Always Visible) -->
+	?>
+
+	<?php
+	// 1. CAPTURE BUNDLED TEMPLATES HTML 
+	// We save this into a variable so we can print it ABOVE or BELOW depending on the state
+	ob_start();
+	?>
 	<div class="hundredp-section-header">
 		<h2>Default Templates <span class="hundredp-badge hundredp-badge-neutral"><?php echo count( $bundled_templates ); ?></span></h2>
 		<p>These templates are shipped inside the plugin and work instantly without a connection.</p>
@@ -91,43 +95,49 @@ $categories = array_unique( $categories );
 			</div>
 		<?php endforeach; ?>
 	</section>
+	<?php 
+	$bundled_templates_html = ob_get_clean(); 
+	?>
 
-	<hr class="hundredp-divider" />
 
-	<!-- State-Driven Cloud Templates Section -->
 	<?php
-	switch ( $page_state ) {
-		case 'NOT_CONNECTED':
-			?>
-			<div class="hundredp-section-header">
-				<h2>Cloud Templates</h2>
-			</div>
-			
-			<div class="hundredp-premium-empty-state">
-				<div class="hundredp-empty-state-content">
-					<div class="hundredp-empty-state-icon">
-						<i class="ph-bold ph-cloud"></i>
-					</div>
-					<h2>Cloud Templates</h2>
-					<p>Connect your 100Prints account to unlock your cloud template library.</p>
-					<ul class="hundredp-feature-list">
-						<li><i class="ph-bold ph-check"></i> Unlimited templates</li>
-						<li><i class="ph-bold ph-check"></i> Team workspace</li>
-						<li><i class="ph-bold ph-check"></i> Browser SDK</li>
-						<li><i class="ph-bold ph-check"></i> Automatic synchronization</li>
-						<li><i class="ph-bold ph-check"></i> Premium template library</li>
-						<li><i class="ph-bold ph-check"></i> Future template updates</li>
-					</ul>
-					<button type="button" class="hundredp-btn hundredp-btn-primary" id="hundredp-btn-open-connect-modal">
-						Connect Account
-					</button>
+	// 2. DISPLAY LOGIC BASED ON CONNECTION STATE
+	if ( $page_state === 'NOT_CONNECTED' ) : 
+	?>
+		<?php echo $bundled_templates_html; ?>
+		
+		<hr class="hundredp-divider" />
+		
+		<div class="hundredp-section-header">
+			<h2>Cloud Templates</h2>
+		</div>
+		
+		<div class="hundredp-premium-empty-state">
+			<div class="hundredp-empty-state-content">
+				<div class="hundredp-empty-state-icon">
+					<i class="ph-bold ph-cloud"></i>
 				</div>
+				<h2>Cloud Templates</h2>
+				<p>Connect your 100Prints account to unlock your cloud template library.</p>
+				<ul class="hundredp-feature-list">
+					<li><i class="ph-bold ph-check"></i> Unlimited templates</li>
+					<li><i class="ph-bold ph-check"></i> Team workspace</li>
+					<li><i class="ph-bold ph-check"></i> Browser SDK</li>
+					<li><i class="ph-bold ph-check"></i> Automatic synchronization</li>
+					<li><i class="ph-bold ph-check"></i> Premium template library</li>
+					<li><i class="ph-bold ph-check"></i> Future template updates</li>
+				</ul>
+				<button type="button" class="hundredp-btn hundredp-btn-primary" id="hundredp-btn-open-connect-modal">
+					Connect Account
+				</button>
 			</div>
-			<?php
-			break;
+		</div>
 
-		case 'CONNECTED_EMPTY':
-			?>
+	<?php 
+	else : 
+		// B) CONNECTED STATES: Cloud Templates first, then Bundled
+		if ( $page_state === 'CONNECTED_EMPTY' ) : 
+	?>
 			<div class="hundredp-workspace-header-card">
 				<div class="hundredp-workspace-info-row">
 					<div class="hundredp-workspace-title">
@@ -140,55 +150,53 @@ $categories = array_unique( $categories );
 					</div>
 				</div>
 				<div class="hundredp-workspace-stats">
-				<div class="hundredp-header-stat-item">
-					<span class="hundredp-header-stat-label">Workspace</span>
-					<span class="hundredp-header-stat-value"><?php echo esc_html( $workspace_info['workspace_name'] ?? 'My Workspace' ); ?></span>
-				</div>
-				<div class="hundredp-header-stat-item">
-					<span class="hundredp-header-stat-label">Plan</span>
-					<span class="hundredp-header-stat-value hundredp-capitalize"><?php echo esc_html( $workspace_info['plan_tier'] ?? 'Free' ); ?></span>
-				</div>
-				<div class="hundredp-header-stat-item">
-					<span class="hundredp-header-stat-label">Templates</span>
-					<span class="hundredp-header-stat-value">0</span>
-				</div>
-				<div class="hundredp-header-stat-item">
-					<span class="hundredp-header-stat-label">Last Sync</span>
-					<span class="hundredp-header-stat-value"><?php echo esc_html( $sync_time_str ); ?></span>
-				</div>
-			</div>
-		</div>
-
-		<div class="hundredp-premium-empty-state">
-			<div class="hundredp-empty-state-content">
-				<div class="hundredp-empty-state-icon" style="background: var(--hundredp-muted);">
-					<i class="ph-bold ph-cloud-slash"></i>
-				</div>
-				<h2>No Cloud Templates Yet</h2>
-				<p>Templates are created inside 100PrintsWithMe. Create your first template in the dashboard, then press Sync.</p>
-				<div style="display: flex; gap: 12px; justify-content: center; margin-top: 16px;">
-					<a href="https://100printswith.me/dashboard" target="_blank" class="hundredp-btn hundredp-btn-primary">
-						Open Dashboard <i class="ph-bold ph-arrow-square-out" style="margin-left: 4px;"></i>
-					</a>
+					<div class="hundredp-header-stat-item">
+						<span class="hundredp-header-stat-label">Workspace</span>
+						<span class="hundredp-header-stat-value"><?php echo esc_html( $workspace_info['workspace_name'] ?? 'My Workspace' ); ?></span>
+					</div>
+					<div class="hundredp-header-stat-item">
+						<span class="hundredp-header-stat-label">Plan</span>
+						<span class="hundredp-header-stat-value hundredp-capitalize"><?php echo esc_html( $workspace_info['plan_tier'] ?? 'Free' ); ?></span>
+					</div>
+					<div class="hundredp-header-stat-item">
+						<span class="hundredp-header-stat-label">Templates</span>
+						<span class="hundredp-header-stat-value">0</span>
+					</div>
+					<div class="hundredp-header-stat-item">
+						<span class="hundredp-header-stat-label">Last Sync</span>
+						<span class="hundredp-header-stat-value"><?php echo esc_html( $sync_time_str ); ?></span>
+					</div>
 				</div>
 			</div>
-		</div>
-		<?php
-		break;
 
-	case 'CONNECTED_READY':
-		?>
-		<div class="hundredp-workspace-header-card">
-			<div class="hundredp-workspace-info-row">
-				<div class="hundredp-workspace-title">
-					<h2>Cloud Templates <span class="hundredp-badge hundredp-badge-cloud"><?php echo count( $cloud_templates ); ?></span></h2>
+			<div class="hundredp-premium-empty-state">
+				<div class="hundredp-empty-state-content">
+					<div class="hundredp-empty-state-icon" style="background: var(--hundredp-muted);">
+						<i class="ph-bold ph-cloud-slash"></i>
+					</div>
+					<h2>No Cloud Templates Yet</h2>
+					<p>Templates are created inside 100PrintsWithMe. Create your first template in the dashboard, then press Sync.</p>
+					<div style="display: flex; gap: 12px; justify-content: center; margin-top: 16px;">
+						<a href="https://100printswith.me/dashboard" target="_blank" class="hundredp-btn hundredp-btn-primary">
+							Open Dashboard <i class="ph-bold ph-arrow-square-out" style="margin-left: 4px;"></i>
+						</a>
+					</div>
 				</div>
-				<div class="hundredp-workspace-actions">
-					<input type="text" class="hundredp-search-input" placeholder="Search templates..." id="hundredp-template-search" />
-					<select id="hundredp-category-filter" class="hundredp-filter-select">
-						<option value="">All Categories</option>
-						<?php foreach ( $categories as $cat ) : ?>
-							<option value="<?php echo esc_attr( $cat ); ?>"><?php echo esc_html( ucfirst( $cat ) ); ?></option>
+			</div>
+
+		<?php elseif ( $page_state === 'CONNECTED_READY' ) : ?>
+			
+			<div class="hundredp-workspace-header-card">
+				<div class="hundredp-workspace-info-row">
+					<div class="hundredp-workspace-title">
+						<h2>Cloud Templates <span class="hundredp-badge hundredp-badge-cloud"><?php echo count( $cloud_templates ); ?></span></h2>
+					</div>
+					<div class="hundredp-workspace-actions">
+						<input type="text" class="hundredp-search-input" placeholder="Search templates..." id="hundredp-template-search" />
+						<select id="hundredp-category-filter" class="hundredp-filter-select">
+							<option value="">All Categories</option>
+							<?php foreach ( $categories as $cat ) : ?>
+								<option value="<?php echo esc_attr( $cat ); ?>"><?php echo esc_html( ucfirst( $cat ) ); ?></option>
 							<?php endforeach; ?>
 						</select>
 						<button type="button" class="hundredp-btn hundredp-btn-ghost hundredp-btn-sync">
@@ -256,12 +264,14 @@ $categories = array_unique( $categories );
 					</div>
 				<?php endforeach; ?>
 			</section>
-			<?php
-			break;
-	}
-	?>
+		<?php endif; ?>
 
-	<!-- Template Preview Drawer Dialog -->
+		<hr class="hundredp-divider" />
+		<?php echo $bundled_templates_html; ?>
+		
+	<?php endif; ?>
+
+
 	<div class="hundredp-drawer">
 		<div class="hundredp-drawer-header">
 			<h3 class="hundredp-drawer-title">Template Preview</h3>
@@ -270,14 +280,7 @@ $categories = array_unique( $categories );
 			</button>
 		</div>
 		<div class="hundredp-drawer-body">
-			<!-- Canvas Preview Area -->
-			<div class="hundredp-drawer-preview" style="
-        display:flex;
-        justify-content:center;
-        align-items:flex-start;
-        overflow:auto;
-        padding:24px;
-    "></div>
+			<div class="hundredp-drawer-preview" style="display:flex; justify-content:center; align-items:flex-start; overflow:auto; padding:24px;"></div>
 			
 			<div style="font-size: 13px; color: var(--hundredp-muted); line-height: 1.5;">
 				<p>To use this template, open any page or post in the block editor, insert the <strong>100Prints Document</strong> block, and select this template.</p>
@@ -285,7 +288,6 @@ $categories = array_unique( $categories );
 		</div>
 	</div>
 
-	<!-- Connection Modal -->
 	<div class="hundredp-modal-overlay" id="hundredp-connect-modal">
 		<div class="hundredp-modal">
 			<div class="hundredp-modal-header">

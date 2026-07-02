@@ -17,7 +17,7 @@ if ( isset( $_GET['settings-updated'] ) ) {
 // Display messages
 settings_errors( '100p_messages' );
 
-$settings = get_option( '100p_settings', [] );
+$settings = hundred_prints_get_settings();
 ?>
 
 <style>
@@ -108,6 +108,7 @@ $settings = get_option( '100p_settings', [] );
 							<td>
 								<select name="100p_settings[default_side]" id="default_side">
 									<option value="front" <?php selected( $settings['default_side'], 'front' ); ?>>Front Only</option>
+									<option value="back" <?php selected( $settings['default_side'], 'back' ); ?>>Back Only</option>
 									<option value="both" <?php selected( $settings['default_side'], 'both' ); ?>>Both Sides (If Available)</option>
 								</select>
 							</td>
@@ -174,22 +175,22 @@ $settings = get_option( '100p_settings', [] );
 
 				<!-- Tab 4: Advanced -->
 				<section id="advanced">
-					<h3 style="margin-top:0;">Advanced Settings</h3>
+					<h3 style="margin-top:0;">Advanced</h3>
 					<table class="form-table" role="presentation">
 						<tr>
 							<th scope="row"><label for="api_url_override">Custom API Base URL Override</label></th>
 							<td>
-								<input type="text" name="100p_settings[api_url_override]" id="api_url_override" value="<?php echo esc_attr( isset( $settings['api_url_override'] ) ? $settings['api_url_override'] : '' ); ?>" class="large-text" placeholder="http://127.0.0.1:8000/public/v1/generate" />
-								<p class="description">Leave blank to use default cloud URL. Useful for local development and self-hosted instances.</p>
+								<input type="url" name="100p_settings[api_url_override]" id="api_url_override" value="<?php echo esc_attr( $settings['api_url_override'] ); ?>" class="large-text" placeholder="https://example.com/public/v1/wordpress" />
+								<p class="description">Optional. Leave empty to use the default 100Prints API endpoint. This is mainly for local development or staging API environments.</p>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row">Debug Actions</th>
+							<th scope="row">Debug Mode</th>
 							<td>
 								<fieldset>
 									<label for="debug_mode">
 										<input type="checkbox" name="100p_settings[debug_mode]" id="debug_mode" value="1" <?php checked( $settings['debug_mode'], true ); ?> />
-										Enable SDK debug log (Outputs detailed logs to browser developer console)
+										Enable debug mode for plugin diagnostics and frontend console details
 									</label>
 								</fieldset>
 							</td>

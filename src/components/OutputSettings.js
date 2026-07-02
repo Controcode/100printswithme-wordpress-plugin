@@ -11,8 +11,7 @@ export default function OutputSettings( { attributes, setAttributes } ) {
 				value={ outputFormat }
 				options={ [
 					{ label: 'PDF', value: 'pdf' },
-					{ label: 'PNG', value: 'png' },
-					{ label: 'JPG', value: 'jpg' }
+					{ label: 'PNG', value: 'png' }
 				] }
 				onChange={ ( val ) => setAttributes( { outputFormat: val } ) }
 			/>
@@ -21,8 +20,10 @@ export default function OutputSettings( { attributes, setAttributes } ) {
 				label={ __( 'Quality', '100prints' ) }
 				value={ renderQuality }
 				options={ [
-					{ label: 'High (Print)', value: 'high' },
-					{ label: 'Standard (Web)', value: 'standard' }
+					{ label: 'Draft (72 DPI)', value: 'draft' },
+					{ label: 'Standard (150 DPI)', value: 'standard' },
+					{ label: 'High (300 DPI)', value: 'high' },
+					{ label: 'Ultra (600 DPI)', value: 'ultra' }
 				] }
 				onChange={ ( val ) => setAttributes( { renderQuality: val } ) }
 			/>

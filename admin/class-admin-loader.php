@@ -12,11 +12,7 @@ class Hundred_Prints_Admin_Loader {
 	 */
 	public function register_admin_pages() {
 		// Base64 encoded logo mark
-		$icon_svg = 'data:image/svg+xml;base64,' . base64_encode( '
-			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19ZM12 6C9.79 6 8 7.79 8 10C8 12.21 9.79 14 12 14C14.21 14 16 12.21 16 10C16 7.79 14.21 6 12 6ZM12 12C10.9 12 10 11.1 10 10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 11.1 13.1 12 12 12Z" fill="#0F172A"/>
-			</svg>
-		' );
+		$icon_svg = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0ibm9uZSIvPjxwb2x5bGluZSBwb2ludHM9IjY0IDgwIDY0IDQwIDE5MiA0MCAxOTIgODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMTYiLz48cmVjdCB4PSIzMiIgeT0iODAiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMTYiLz48cG9seWxpbmUgcG9pbnRzPSI4MCAxNjAgODAgMjE2IDE3NiAyMTYgMTc2IDE2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxNiIvPjxjaXJjbGUgY3g9IjE5NiIgY3k9IjExNiIgcj0iMTIiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPg==';
 
 		// Top-level Menu
 		add_menu_page(
@@ -141,7 +137,8 @@ class Hundred_Prints_Admin_Loader {
 	 */
 	public function register_plugin_settings() {
 		register_setting( '100p_settings_group', '100p_settings', [
-			'sanitize_callback' => [ $this, 'sanitize_settings' ]
+			'sanitize_callback' => [ $this, 'sanitize_settings' ],
+			'default'           => hundred_prints_default_settings(),
 		] );
 	}
 
@@ -149,34 +146,13 @@ class Hundred_Prints_Admin_Loader {
 	 * Sanitize plugin settings array.
 	 */
 	public function sanitize_settings( $input ) {
-		$sanitized = [];
-		if ( isset( $input['default_quality'] ) ) {
-			$sanitized['default_quality'] = sanitize_key( $input['default_quality'] );
+		$sanitized = hundred_prints_sanitize_settings( $input );
+
+		if ( class_exists( 'Hundred_Prints_Analytics_Service' ) ) {
+			$analytics_service = new Hundred_Prints_Analytics_Service();
+			$analytics_service->prune_old_logs( $sanitized['log_retention_days'] );
 		}
-		if ( isset( $input['default_format'] ) ) {
-			$sanitized['default_format'] = sanitize_key( $input['default_format'] );
-		}
-		if ( isset( $input['default_side'] ) ) {
-			$sanitized['default_side'] = sanitize_key( $input['default_side'] );
-		}
-		if ( isset( $input['cache_ttl_hours'] ) ) {
-			$sanitized['cache_ttl_hours'] = absint( $input['cache_ttl_hours'] );
-		}
-		if ( isset( $input['log_enabled'] ) ) {
-			$sanitized['log_enabled'] = (bool) $input['log_enabled'];
-		}
-		if ( isset( $input['log_retention_days'] ) ) {
-			$sanitized['log_retention_days'] = absint( $input['log_retention_days'] );
-		}
-		if ( isset( $input['preload_sdk_globally'] ) ) {
-			$sanitized['preload_sdk_globally'] = (bool) $input['preload_sdk_globally'];
-		}
-		if ( isset( $input['debug_mode'] ) ) {
-			$sanitized['debug_mode'] = (bool) $input['debug_mode'];
-		}
-		if ( isset( $input['filename_pattern'] ) ) {
-			$sanitized['filename_pattern'] = sanitize_text_field( $input['filename_pattern'] );
-		}
+
 		return $sanitized;
 	}
 

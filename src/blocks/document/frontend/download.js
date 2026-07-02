@@ -39,11 +39,20 @@ function logGeneration( config, status = 'success' ) {
  * @param {Object} payload 
  */
 export async function executeDownload( sdk, config, payload ) {
-	let filename = config.outputFilename || 'document';
-	// Simple variable replacement for filename
-	Object.keys( payload ).forEach( key => {
-		filename = filename.replace( new RegExp( `{${key}}`, 'g' ), payload[key] );
+	let filename = config.outputFilename || window.hundredPrintsData?.settings?.filenamePattern || 'document';
+	const now = new Date();
+	const filenameTokens = {
+		...payload,
+		template_name: config.templateName || config.templateId || 'document',
+		template_id: config.templateId || '',
+		date: now.toISOString().slice( 0, 10 ),
+		time: now.toTimeString().slice( 0, 8 ).replace( /:/g, '' )
+	};
+
+	Object.keys( filenameTokens ).forEach( key => {
+		filename = filename.replace( new RegExp( `{${key}}`, 'g' ), filenameTokens[key] );
 	} );
+	filename = filename.replace( /[\\/:*?"<>|]+/g, '-' ).trim() || 'document';
 
 	if ( ! sdk.generate ) {
 		throw new Error( 'SDK generation method is not available.' );

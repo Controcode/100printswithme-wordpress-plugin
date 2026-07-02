@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
 import TemplatePicker from '../../components/template-picker';
 import VariableMappingPanel from '../../components/VariableMappingPanel';
 import OutputSettings from '../../components/OutputSettings';
@@ -12,6 +12,20 @@ import PreviewPanel from '../../components/PreviewPanel';
 export default function Edit( { attributes, setAttributes } ) {
 	const { templateId, variableMap, showPreview } = attributes;
 	const [ selectedTemplate, setSelectedTemplate ] = useState( null );
+
+	useEffect( () => {
+		const settings = window.hundredPrintsSettings;
+		if ( templateId || ! settings ) {
+			return;
+		}
+
+		setAttributes( {
+			outputFormat: settings.defaultFormat || attributes.outputFormat,
+			renderQuality: settings.defaultQuality || attributes.renderQuality,
+			renderSide: settings.defaultSide || attributes.renderSide,
+			outputFilename: attributes.outputFilename || settings.filenamePattern || ''
+		} );
+	}, [] );
 
 	const blockProps = useBlockProps( {
 		className: 'wp-block-hundredprints-document'

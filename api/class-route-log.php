@@ -39,7 +39,7 @@ class Hundred_Prints_Route_Log {
 			$params = [];
 		}
 
-		$settings = get_option( '100p_settings', [] );
+		$settings = hundred_prints_get_settings();
 		if ( isset( $settings['log_enabled'] ) && ! $settings['log_enabled'] ) {
 			return rest_ensure_response( [ 'success' => true, 'logged' => false ] );
 		}

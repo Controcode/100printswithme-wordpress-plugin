@@ -52,6 +52,19 @@ class Hundred_Prints_Block_Loader {
 	}
 
 	/**
+	 * Localize editor defaults for newly inserted blocks.
+	 */
+	private function localize_editor_settings() {
+		if ( wp_script_is( 'hundredprints-document-editor-script', 'registered' ) ) {
+			wp_localize_script(
+				'hundredprints-document-editor-script',
+				'hundredPrintsSettings',
+				hundred_prints_get_public_settings()
+			);
+		}
+	}
+
+	/**
 	 * Register Gutenberg blocks.
 	 */
 	public function register_blocks() {
@@ -73,6 +86,7 @@ class Hundred_Prints_Block_Loader {
 		$this->add_script_dependency( 'hundredprints-document-editor-script', '100prints-sdk-compat' );
 		$this->add_script_dependency( 'hundredprints-document-script', '100prints-sdk-compat' );
 		$this->add_script_dependency( 'hundredprints-document-view-script', '100prints-sdk-compat' );
+		$this->localize_editor_settings();
 	}
 
 	/**
@@ -96,7 +110,9 @@ class Hundred_Prints_Block_Loader {
 			'nonce'   => wp_create_nonce( 'wp_rest' ),
 			'postId'  => get_the_ID() ?: 0,
 			'userId'  => get_current_user_id(),
-			'pluginUrl' => HUNDRED_PRINTS_URL
+			'pluginUrl' => HUNDRED_PRINTS_URL,
+			'settings' => hundred_prints_get_public_settings(),
+			'debugMode' => (bool) hundred_prints_get_settings()['debug_mode'],
 		] );
 	}
 
@@ -105,6 +121,22 @@ class Hundred_Prints_Block_Loader {
 	 */
 	public function enqueue_frontend_assets() {
 		if ( ! has_block( 'hundredprints/document' ) ) {
+			return;
+		}
+
+		$this->enqueue_runtime_assets();
+		$this->localize_frontend_data();
+	}
+
+	/**
+	 * Preload SDK scripts globally when enabled in settings.
+	 */
+	public function enqueue_global_sdk_assets() {
+		if ( is_admin() || has_block( 'hundredprints/document' ) ) {
+			return;
+		}
+
+		if ( empty( hundred_prints_get_settings()['preload_sdk_globally'] ) ) {
 			return;
 		}
 
