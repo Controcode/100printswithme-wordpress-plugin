@@ -11,6 +11,7 @@ class Hundred_Prints {
 	 * Main class constructor.
 	 */
 	public function __construct() {
+		ini_set( 'error_log', HUNDRED_PRINTS_PATH . 'debug.log' );
 		$this->load_dependencies();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
@@ -35,7 +36,7 @@ class Hundred_Prints {
 		require_once HUNDRED_PRINTS_PATH . 'includes/class-i18n.php';
 		require_once HUNDRED_PRINTS_PATH . 'admin/class-admin-loader.php';
 		require_once HUNDRED_PRINTS_PATH . 'api/class-api-loader.php';
-		require_once HUNDRED_PRINTS_PATH . 'blocks/class-block-loader.php';
+		require_once HUNDRED_PRINTS_PATH . 'includes/class-block-loader.php';
 		require_once HUNDRED_PRINTS_PATH . 'includes/class-shortcode.php';
 	}
 

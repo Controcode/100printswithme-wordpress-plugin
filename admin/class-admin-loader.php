@@ -103,13 +103,19 @@ class Hundred_Prints_Admin_Loader {
 		wp_enqueue_style( 'phosphor-icons', 'https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css', [], '1.4.2' );
 
 		// Custom admin styles
-		wp_enqueue_style( '100prints-admin-css', HUNDRED_PRINTS_URL . 'assets/admin/admin.css', [], HUNDRED_PRINTS_VERSION );
+		wp_enqueue_style( '100prints-admin-css', HUNDRED_PRINTS_URL . 'assets/admin/admin.css', [], filemtime( HUNDRED_PRINTS_PATH . 'assets/admin/admin.css' ) );
+
+		$sdk_path    = HUNDRED_PRINTS_PATH . 'assets/js/wordpress-sdk.umd.js';
+		$compat_path = HUNDRED_PRINTS_PATH . 'assets/js/sdk-compat.js';
+
+		// Enqueue the SDK preview scripts on plugin admin pages.
+		wp_enqueue_script( '100prints-sdk', HUNDRED_PRINTS_URL . 'assets/js/wordpress-sdk.umd.js', [], file_exists( $sdk_path ) ? filemtime( $sdk_path ) : HUNDRED_PRINTS_VERSION, true );
+		wp_script_add_data( '100prints-sdk', 'defer', true );
+		wp_enqueue_script( '100prints-sdk-compat', HUNDRED_PRINTS_URL . 'assets/js/sdk-compat.js', [ '100prints-sdk' ], file_exists( $compat_path ) ? filemtime( $compat_path ) : HUNDRED_PRINTS_VERSION, true );
+		wp_script_add_data( '100prints-sdk-compat', 'defer', true );
 
 		// Custom admin JS
-		wp_enqueue_script( '100prints-admin-js', HUNDRED_PRINTS_URL . 'assets/admin/admin.js', [ 'jquery' ], HUNDRED_PRINTS_VERSION, true );
-
-		// Enqueue the SDK preview scripts in the admin pages if needed
-		wp_enqueue_script( '100prints-sdk', HUNDRED_PRINTS_URL . 'assets/js/wordpress-sdk.umd.js', [], HUNDRED_PRINTS_VERSION, true );
+		wp_enqueue_script( '100prints-admin-js', HUNDRED_PRINTS_URL . 'assets/admin/admin.js', [ 'jquery', '100prints-sdk-compat' ], filemtime( HUNDRED_PRINTS_PATH . 'assets/admin/admin.js' ), true );
 
 		// Localize for AJAX calls
 		wp_localize_script( '100prints-admin-js', 'hundredPrintsAdmin', [

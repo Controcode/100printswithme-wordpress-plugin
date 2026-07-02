@@ -23,7 +23,7 @@ class Hundred_Prints_Route_Templates {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_template' ],
-				'permission_callback' => [ $this, 'get_permissions_check' ],
+				'permission_callback' => '__return_true',
 			],
 		] );
 	}
@@ -51,6 +51,10 @@ class Hundred_Prints_Route_Templates {
 		$id = $request['id'];
 		$template_service = new Hundred_Prints_Template_Service();
 		$template = $template_service->get_template( $id );
+
+		if ( is_wp_error( $template ) ) {
+			return $template;
+		}
 
 		if ( ! $template ) {
 			return new WP_Error( '100prints_not_found', 'Template not found', [ 'status' => 404 ] );

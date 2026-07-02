@@ -4,7 +4,12 @@
     "name": "Participant Certificate",
     "category": "certificate",
     "thumbnail": "participant-certificate.png",
-    "variables": ["name", "event", "date", "organizer"],
+    "variables": [
+      "name",
+      "event",
+      "date",
+      "organizer"
+    ],
     "source": "bundled"
   },
   {
@@ -12,7 +17,12 @@
     "name": "Event Pass",
     "category": "ticket",
     "thumbnail": "event-pass.png",
-    "variables": ["name", "event", "date", "ticket_type"],
+    "variables": [
+      "name",
+      "event",
+      "date",
+      "ticket_type"
+    ],
     "source": "bundled"
   },
   {
@@ -20,7 +30,12 @@
     "name": "Membership Card",
     "category": "card",
     "thumbnail": "membership-card.png",
-    "variables": ["name", "member_id", "date", "tier"],
+    "variables": [
+      "name",
+      "member_id",
+      "date",
+      "tier"
+    ],
     "source": "bundled"
   },
   {
@@ -28,7 +43,12 @@
     "name": "Course Completion Certificate",
     "category": "certificate",
     "thumbnail": "course-completion.png",
-    "variables": ["name", "course", "date", "instructor"],
+    "variables": [
+      "name",
+      "course",
+      "date",
+      "instructor"
+    ],
     "source": "bundled"
   },
   {
@@ -36,7 +56,12 @@
     "name": "Admission Ticket",
     "category": "ticket",
     "thumbnail": "admission-ticket.png",
-    "variables": ["name", "event", "date", "seat"],
+    "variables": [
+      "name",
+      "event",
+      "date",
+      "seat"
+    ],
     "source": "bundled"
   }
 ]

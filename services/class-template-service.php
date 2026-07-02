@@ -10,28 +10,55 @@
 class Hundred_Prints_Template_Service {
 
 	/**
+	 * Get bundled templates only.
+	 *
+	 * @return array List of bundled templates.
+	 */
+	public function get_bundled_templates() {
+		$bundled = hundred_prints_get_bundled_templates();
+		foreach ( $bundled as &$b ) {
+			$b['source'] = 'bundled';
+			
+			// Ensure thumbnail is a full URL
+			if ( ! empty( $b['thumbnail'] ) && ! wp_http_validate_url( $b['thumbnail'] ) ) {
+				// Clean up leading slashes in case they put "/assets/..."
+				$path = ltrim( $b['thumbnail'], '/' );
+				
+				// If they just put the filename, point it to the thumbnails folder
+				if ( strpos( $path, '/' ) === false ) {
+					$path = 'assets/images/thumbnails/' . $path;
+				}
+				
+				$b['thumbnail'] = HUNDRED_PRINTS_URL . $path;
+			}
+		}
+		return $bundled;
+	}
+
+	/**
+	 * Get synced cloud templates only.
+	 *
+	 * @return array List of cloud templates.
+	 */
+	public function get_cloud_templates() {
+		$cloud = get_option( '100p_template_index', [] );
+		if ( ! is_array( $cloud ) ) {
+			$cloud = [];
+		}
+		foreach ( $cloud as &$c ) {
+			$c['source'] = 'cloud';
+		}
+		return $cloud;
+	}
+
+	/**
 	 * Get all templates (merged bundled and cloud).
 	 *
 	 * @return array List of all templates with metadata.
 	 */
 	public function get_all_templates() {
-		// 1. Get bundled templates
-		$bundled = hundred_prints_get_bundled_templates();
-
-		// 2. Get synced cloud templates index
-		$cloud = get_option( '100p_template_index', [] );
-
-		if ( ! is_array( $cloud ) ) {
-			$cloud = [];
-		}
-
-		// Ensure source flag is correct
-		foreach ( $bundled as &$b ) {
-			$b['source'] = 'bundled';
-		}
-		foreach ( $cloud as &$c ) {
-			$c['source'] = 'cloud';
-		}
+		$bundled = $this->get_bundled_templates();
+		$cloud = $this->get_cloud_templates();
 
 		// Merge lists (cloud templates overwrite bundled templates of the same ID)
 		$merged = [];
@@ -52,7 +79,7 @@ class Hundred_Prints_Template_Service {
 	 * @return array|false Template details or false on failure.
 	 */
 	public function get_template( $id ) {
-		$id = hundred_prints_sanitize_template_id( $id );
+		$id = preg_replace( '/[^a-zA-Z0-9_-]/', '', $id );
 		
 		// 1. Check if it is a bundled template
 		$bundled_data = hundred_prints_get_bundled_template_data( $id );
@@ -61,7 +88,15 @@ class Hundred_Prints_Template_Service {
 			return $bundled_data;
 		}
 
-		// 2. Check fresh transient cache
+		// 2. Check if API Key exists before trying cloud fetching
+		$conn_service = new Hundred_Prints_Connection_Service();
+		$api_key = $conn_service->get_key();
+
+		if ( empty( $api_key ) ) {
+			return new WP_Error( '100prints_no_api_key', 'API Secret Key not connected.', [ 'status' => 401 ] );
+		}
+
+		// 3. Check fresh transient cache
 		$transient_key = "100p_template_{$id}";
 		$cached = get_transient( $transient_key );
 		if ( $cached !== false ) {
@@ -112,7 +147,10 @@ class Hundred_Prints_Template_Service {
 			'timeout' => 20,
 		] );
 
+		error_log( "100Prints: Sync response = " . print_r( $response, true ) . "\n", 3, HUNDRED_PRINTS_PATH . 'debug.log' );
+
 		if ( is_wp_error( $response ) ) {
+			error_log( "100Prints: Sync failed with WP_Error: " . $response->get_error_message() . "\n", 3, HUNDRED_PRINTS_PATH . 'debug.log' );
 			update_option( '100p_last_sync_error', $response->get_error_message() );
 			return [ 'error' => 'Sync failed: ' . $response->get_error_message() ];
 		}
@@ -120,6 +158,7 @@ class Hundred_Prints_Template_Service {
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( $status !== 200 ) {
 			$msg = 'Sync failed with API status ' . $status;
+			error_log( "100Prints: Sync failed with status " . $status . ". Response body: " . wp_remote_retrieve_body( $response ) . "\n", 3, HUNDRED_PRINTS_PATH . 'debug.log' );
 			update_option( '100p_last_sync_error', $msg );
 			return [ 'error' => $msg ];
 		}
@@ -149,15 +188,11 @@ class Hundred_Prints_Template_Service {
 		update_option( '100p_last_sync_time', current_time( 'timestamp' ) );
 		delete_option( '100p_last_sync_error' );
 
-		// Warm the cache for each template
+		// Clear stale/corrupted template detail cache during sync
 		foreach ( $templates as $t ) {
 			$t_id = $t['id'];
-			// Store in persistent options cache (fallback)
-			update_option( "100p_template_cache_{$t_id}", $t );
-			// Store in transient (fresh cache)
-			$settings = get_option( '100p_settings', [] );
-			$ttl = isset( $settings['cache_ttl_hours'] ) ? absint( $settings['cache_ttl_hours'] ) * HOUR_IN_SECONDS : 24 * HOUR_IN_SECONDS;
-			set_transient( "100p_template_{$t_id}", $t, $ttl );
+			delete_option( "100p_template_cache_{$t_id}" );
+			delete_transient( "100p_template_{$t_id}" );
 		}
 
 		return [ 'count' => count( $index ) ];

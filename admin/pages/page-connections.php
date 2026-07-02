@@ -34,7 +34,7 @@ $workspace_info = $conn_service->get_workspace_info();
 				<form id="hundredp-connect-form">
 					<div class="hundredp-form-group">
 						<label for="hundredp-api-key">API Secret Key</label>
-						<input type="password" id="hundredp-api-key" placeholder="Enter key (starts with 100_printswith_)" required autocomplete="off" />
+						<input type="password" id="hundredp-api-key" placeholder="Enter key (starts with pk_live_)" required autocomplete="off" />
 						<div class="hundredp-form-desc">
 							Find your key in <a href="https://100printswith.me/" target="_blank">100printswith.me</a> &rarr; Settings &rarr; API Keys.
 						</div>

@@ -12,23 +12,28 @@ class Hundred_Prints_Analytics_Service {
 	/**
 	 * Log a generation event.
 	 */
-	public function log_generation( $template_id, $page_id, $format, $status ) {
+	public function log_generation( $template_id, $page_id, $format, $status, $template_name = '' ) {
 		global $wpdb;
 		$table_name = $wpdb->prefix . '100p_generation_log';
 
-		// Get template name
-		$template_name = 'Unknown Template';
-		$template_service = new Hundred_Prints_Template_Service();
-		$template = $template_service->get_template( $template_id );
-		if ( $template && isset( $template['name'] ) ) {
-			$template_name = $template['name'];
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) !== $table_name ) {
+			return false;
 		}
 
-		$wpdb->insert(
+		$template_name = ! empty( $template_name ) ? $template_name : 'Unknown Template';
+		if ( $template_name === 'Unknown Template' ) {
+			$template_service = new Hundred_Prints_Template_Service();
+			$template = $template_service->get_template( $template_id );
+			if ( is_array( $template ) && isset( $template['name'] ) ) {
+				$template_name = $template['name'];
+			}
+		}
+
+		return (bool) $wpdb->insert(
 			$table_name,
 			[
 				'template_id'   => $template_id,
-				'template_name' => $template_name,
+				'template_name' => sanitize_text_field( $template_name ),
 				'page_id'       => absint( $page_id ),
 				'format'        => sanitize_key( $format ) === 'png' ? 'png' : 'pdf',
 				'status'        => sanitize_key( $status ) === 'error' ? 'error' : 'success',

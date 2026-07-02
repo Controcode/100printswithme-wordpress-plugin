@@ -49,6 +49,23 @@ $daily_avg = count( $daily_counts ) ? round( array_sum( $daily_counts ) / count(
 		</div>
 	</section>
 
+	<?php if ( $total_generations === 0 ) : ?>
+		<div style="padding: 0 28px 28px 28px;">
+			<section class="hundredp-panel hundredp-analytics-empty">
+				<div>
+					<i class="ph-bold ph-file-arrow-down"></i>
+					<h2>No template downloads yet</h2>
+					<p>Downloads will appear here after a visitor generates a document from a published 100Prints block. Bundled and cloud template downloads are logged locally when generation succeeds.</p>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=100prints-templates' ) ); ?>" class="hundredp-btn hundredp-btn-primary">
+						<i class="ph-bold ph-files"></i> View Templates
+					</a>
+				</div>
+			</section>
+		</div>
+	</div>
+	<?php return; ?>
+	<?php endif; ?>
+
 	<div style="padding: 0 28px 28px 28px; display:flex; flex-direction:column; gap:24px;">
 		<!-- SVG Chart Card -->
 		<section class="hundredp-panel">

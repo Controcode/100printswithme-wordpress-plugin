@@ -1,0 +1,214 @@
+.wp-block-hundredprints-document,
+.wp-block-100prints-document {
+	--hundredp-surface: #ffffff;
+	--hundredp-soft: #fbfbfa;
+	--hundredp-border: #eaeaea;
+	--hundredp-text: #111111;
+	--hundredp-muted: #787774;
+	--hundredp-accent: #0369a1;
+	--hundredp-accent-hover: #075985;
+	--hundredp-danger: #9f2f2d;
+	padding: 0;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+	.hundredp-document-card {
+		width: 100%;
+		box-sizing: border-box;
+		background: var(--hundredp-surface);
+		border: 1px solid var(--hundredp-border);
+		border-radius: 8px;
+		padding: 32px 24px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		gap: 24px;
+	}
+
+	.hundredp-preview-summary-card {
+		width: 100%;
+		max-width: 480px;
+		background: var(--hundredp-soft);
+		border: 1px solid var(--hundredp-border);
+		border-radius: 8px;
+		padding: 24px;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		text-align: left;
+	}
+
+	.hundredp-preview-canvas {
+		width: 100%;
+		min-height: 200px;
+		background-color: var(--hundredp-soft);
+		background-image:
+			linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+			linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+			linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+			linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+		background-size: 20px 20px;
+		background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+		border: 1px solid var(--hundredp-border);
+		border-radius: 8px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		overflow: hidden;
+	}
+
+	.hundredp-sdk-mount-point {
+		width: 100%;
+		min-height: 200px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.hundredp-preview-loading {
+		color: var(--hundredp-muted);
+		margin: 0;
+		padding: 24px;
+		font-size: 13px;
+	}
+
+	.hundredp-card-title-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--hundredp-text);
+
+		h4 {
+			margin: 0;
+			font-size: 15px;
+			font-weight: 600;
+			line-height: 1.35;
+		}
+	}
+
+	.hundredp-card-meta-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+		font-size: 13px;
+		color: var(--hundredp-muted);
+
+		strong {
+			color: var(--hundredp-text);
+			display: block;
+			margin-bottom: 4px;
+			font-weight: 600;
+		}
+	}
+
+	.hundredp-button-group {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		width: 100%;
+	}
+
+	.hundredp-block-btn {
+		border-radius: 6px;
+		padding: 12px 20px;
+		font-family: inherit;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1;
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		text-decoration: none;
+		transition: background 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+
+		&[disabled] {
+			cursor: default;
+			opacity: 0.6;
+		}
+	}
+
+	.hundredp-btn-primary {
+		background: var(--hundredp-accent);
+		color: #ffffff;
+		border: 1px solid var(--hundredp-accent);
+
+		&:hover:not([disabled]) {
+			background: var(--hundredp-accent-hover);
+			border-color: var(--hundredp-accent-hover);
+			color: #ffffff;
+		}
+	}
+
+	.hundredp-btn-secondary {
+		background: #ffffff;
+		color: var(--hundredp-text);
+		border: 1px solid var(--hundredp-border);
+
+		&:hover:not([disabled]) {
+			border-color: var(--hundredp-accent);
+			color: var(--hundredp-accent);
+		}
+	}
+
+	.hundredp-btn-text {
+		background: transparent;
+		color: var(--hundredp-accent);
+		border: 1px solid transparent;
+		padding-left: 4px;
+		padding-right: 4px;
+	}
+
+	.hundredp-btn-full {
+		width: 100%;
+	}
+
+	.hundredp-help-text,
+	.hundredp-inline-error {
+		font-size: 12px;
+		color: var(--hundredp-danger);
+		background: #fdebec;
+		padding: 6px 12px;
+		border-radius: 6px;
+		margin: 0;
+	}
+
+	.hundredp-runtime-error {
+		width: 100%;
+		max-width: 480px;
+		text-align: center;
+	}
+
+	.hundredp-manual-inputs-form {
+		width: 100%;
+		max-width: 480px;
+		box-sizing: border-box;
+	}
+
+	.hundredp-manual-field {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		text-align: left;
+
+		label {
+			font-size: 13px;
+			font-weight: 600;
+			color: var(--hundredp-text);
+		}
+	}
+
+	.hundredp-manual-input-field {
+		padding: 10px 12px;
+		border: 1px solid #d1d5db;
+		border-radius: 6px;
+		font-size: 14px;
+		width: 100%;
+		box-sizing: border-box;
+		font-family: inherit;
+	}
+}

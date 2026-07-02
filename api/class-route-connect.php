@@ -23,6 +23,14 @@ class Hundred_Prints_Route_Connect {
 				'permission_callback' => [ $this, 'permission_check' ],
 			],
 		] );
+
+		register_rest_route( '100prints/v1', '/disconnect', [
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ $this, 'disconnect_account' ],
+				'permission_callback' => [ $this, 'permission_check' ],
+			],
+		] );
 	}
 
 	/**

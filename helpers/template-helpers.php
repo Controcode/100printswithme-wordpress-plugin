@@ -35,8 +35,18 @@ function hundred_prints_get_bundled_templates() {
  * @return array|false The template JSON contents, or false if not found.
  */
 function hundred_prints_get_bundled_template_data( $id ) {
-	// Sanitize to prevent path traversal
-	$id = preg_replace( '/[^a-zA-Z0-9_-]/', '', $id );
+	$bundled_ids = [
+		'admission-ticket',
+		'course-completion',
+		'event-pass',
+		'membership-card',
+		'participant-certificate'
+	];
+
+	if ( ! in_array( $id, $bundled_ids, true ) ) {
+		return false;
+	}
+
 	$file_path = HUNDRED_PRINTS_PATH . 'templates/bundled/' . $id . '.json';
 
 	if ( ! file_exists( $file_path ) ) {

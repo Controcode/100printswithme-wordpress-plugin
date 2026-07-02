@@ -110,7 +110,7 @@ class Hundred_Prints_Connection_Service {
 			return rtrim( $url_override, '/' );
 		}
 
-		return 'http://127.0.0.1:8000/public/v1/generate';
+		return 'http://host.docker.internal:8000/public/v1/wordpress';
 	}
 
 	/**
