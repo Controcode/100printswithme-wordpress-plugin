@@ -465,6 +465,208 @@ POST /wp-json/100prints/v1/resolve-payload
 
 This endpoint is nonce-protected (standard WP REST nonce via `wp_rest`). All resolution happens in PHP, so sensitive meta keys are never exposed to the browser. The browser only receives final resolved values.
 
+### 5.5 Adding a Custom Data Source
+
+The plugin currently has two layers of variable resolution:
+
+1. The block editor UI, which lets an editor pick a source in the Variable Mapping panel.
+2. The runtime resolvers, which turn that mapping into real values during render, REST payload resolution, or shortcode output.
+
+If you want to add a new source such as department, course name, order number, CRM field, or any other external value, update all of the following places.
+
+#### 1) Add the source to the editor UI
+
+File: `src/components/VariableMappingPanel.js`
+
+Function: `VariableMappingPanel()`
+
+What to add:
+
+- Add a new entry in `sourceOptions` so it appears in the Source dropdown.
+- Add the matching conditional control block for any extra config fields the source needs.
+- Keep the option value aligned with the PHP resolver key.
+
+Example:
+
+```js
+const sourceOptions = [
+  { label: __( 'Current User (Logged In)', '100prints' ), value: 'current_user' },
+  { label: __( 'User Meta', '100prints' ), value: 'user_meta' },
+  { label: __( 'External CRM', '100prints' ), value: 'external_crm' },
+];
+
+{ source === 'external_crm' && (
+  <TextControl
+    label={ __( 'CRM Field', '100prints' ) }
+    value={ getMappingValue( variable, 'crmField', '' ) }
+    onChange={ ( val ) => updateMapping( variable, 'crmField', val ) }
+    placeholder={ __( 'e.g. account_name', '100prints' ) }
+    __nextHasNoMarginBottom
+  />
+) }
+```
+
+#### 2) Preserve the extra mapping fields during sanitization
+
+File: `helpers/validation.php`
+
+Function: `hundred_prints_validate_variable_map()`
+
+What to add:
+
+- If the new source needs extra fields like `crmField`, `sourceKey`, `tableName`, or `apiField`, include them in the sanitized mapping.
+- This matters for the REST route in `api/class-route-resolve.php`, because it validates the map before resolution.
+
+Example pattern:
+
+```php
+$sanitized_map[ $clean_var_name ] = [
+    'source'   => isset( $rule['source'] ) ? sanitize_key( $rule['source'] ) : 'manual',
+    'sub_key'  => isset( $rule['sub_key'] ) ? sanitize_text_field( $rule['sub_key'] ) : '',
+    'crmField' => isset( $rule['crmField'] ) ? sanitize_text_field( $rule['crmField'] ) : '',
+];
+```
+
+#### 3) Add the runtime resolver class
+
+File: `data-sources/class-source-external-crm.php`
+
+Interface: `Hundred_Prints_Data_Source_Interface`
+
+Required methods:
+
+- `get_label()` returns the human-readable label.
+- `get_sub_options()` returns the selectable sub-options, if the source has any.
+- `resolve( $sub_key, array $context )` returns the final value.
+
+Example skeleton:
+
+```php
+class Hundred_Prints_Source_External_Crm implements Hundred_Prints_Data_Source_Interface {
+
+  public function get_label() {
+    return 'External CRM';
+  }
+
+  public function get_sub_options() {
+    return [
+      'account_name' => 'Account Name',
+      'contact_email' => 'Contact Email',
+    ];
+  }
+
+  public function resolve( $sub_key, array $context ) {
+    $rule = isset( $context['rule'] ) && is_array( $context['rule'] ) ? $context['rule'] : [];
+    $crm_field = isset( $rule['crmField'] ) ? sanitize_key( $rule['crmField'] ) : $sub_key;
+
+    // Replace this with the real lookup against your CRM / service.
+    return apply_filters( '100prints_external_crm_value', '', $crm_field, $context );
+  }
+}
+```
+
+#### 4) Register the source with the payload resolver
+
+File: `services/class-payload-resolver.php`
+
+Function: `register_sources()`
+
+What to add:
+
+- Require the new source file.
+- Add the instantiated class to `$this->sources` with the same key used in the editor UI.
+
+Example:
+
+```php
+require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-external-crm.php';
+
+$this->sources = [
+  'external_crm' => new Hundred_Prints_Source_External_Crm(),
+  // existing sources...
+];
+```
+
+This is the resolver used by the REST endpoint in `api/class-route-resolve.php`.
+
+#### 5) Mirror the source in the block render path
+
+File: `src/blocks/document/render.php`
+
+Function or section: the `foreach ( $variable_map as $mapping )` switch block
+
+What to add:
+
+- Add a new `case 'external_crm':` branch.
+- Read the extra mapping field from `$mapping`.
+- Resolve the runtime value and assign it to `$value` before the final payload is serialized.
+
+Example:
+
+```php
+case 'external_crm':
+    $crm_field = ! empty( $mapping['crmField'] ) ? sanitize_key( $mapping['crmField'] ) : '';
+    if ( $crm_field ) {
+        $value = apply_filters( '100prints_external_crm_value', '', $crm_field, [
+            'mapping' => $mapping,
+            'post_id'  => $post_id,
+            'user_id'  => $user_id,
+        ] );
+    }
+    break;
+```
+
+Why this matters:
+
+- The block render path is what populates `data-hundredp-config` for the front-end SDK.
+- If you only update the editor UI but not this PHP file, the block will save the new source name but nothing will resolve at runtime.
+
+#### 6) Update the shortcode fallback if the source should work outside Gutenberg
+
+File: `includes/class-shortcode.php`
+
+Function: `render_shortcode()`
+
+What to add:
+
+- If the shortcode should infer or prefill the same source, update the loop that builds `$variable_map`.
+- If the shortcode is only using manual/system defaults, no change is needed.
+
+#### 7) Update frontend-only resolution only if the source must exist in browser JavaScript
+
+Files:
+
+- `src/blocks/document/frontend/variable-resolver.js`
+- `src/blocks/document/frontend/manual-input.js`
+
+When to touch them:
+
+- Use `variable-resolver.js` only if a value is intentionally computed in the browser, such as current time or a value already exposed in the page payload.
+- Use `manual-input.js` only if the new source needs user-entered fields in the rendered form.
+
+Most server-backed sources do not need browser-side changes; the PHP render path should resolve them first.
+
+#### 8) Recommended file checklist
+
+- `src/components/VariableMappingPanel.js`: show the source in the editor.
+- `helpers/validation.php`: keep any extra rule fields during sanitization.
+- `data-sources/class-source-*.php`: implement the new resolver.
+- `services/class-payload-resolver.php`: register the class for REST resolution.
+- `src/blocks/document/render.php`: resolve it during block render.
+- `includes/class-shortcode.php`: mirror it for shortcode output if needed.
+
+#### Example flow
+
+If you add an `external_crm` source, the full path should look like this:
+
+1. The editor saves a mapping like `{ "source": "external_crm", "crmField": "account_name" }`.
+2. `helpers/validation.php` preserves `crmField`.
+3. `services/class-payload-resolver.php` loads `Hundred_Prints_Source_External_Crm`.
+4. `src/blocks/document/render.php` resolves the value into the block config.
+5. The SDK receives the final payload and renders the document.
+
+That is the minimum set of changes needed for a new variable source to behave like a first-class feature instead of a decorative dropdown.
+
 ---
 
 ## 6. Frontend Runtime Sequence
