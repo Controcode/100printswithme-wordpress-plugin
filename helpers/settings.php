@@ -102,6 +102,22 @@ function hundred_prints_get_public_settings() {
 }
 
 /**
+ * Get extra editor variable mapping sources registered by plugins or themes.
+ *
+ * Each source should return an array with:
+ * - label: Human-readable label.
+ * - value: Machine key used in the mapping.
+ * - fields: Optional array of field descriptors for extra controls.
+ *
+ * @return array
+ */
+function hundred_prints_get_variable_mapping_sources() {
+	$sources = apply_filters( '100prints_variable_mapping_sources', [] );
+
+	return is_array( $sources ) ? array_values( $sources ) : [];
+}
+
+/**
  * Replace filename tokens with available context values.
  *
  * @param string $pattern Filename pattern.

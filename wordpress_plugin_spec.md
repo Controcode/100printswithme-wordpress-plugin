@@ -482,28 +482,41 @@ Function: `VariableMappingPanel()`
 
 What to add:
 
-- Add a new entry in `sourceOptions` so it appears in the Source dropdown.
-- Add the matching conditional control block for any extra config fields the source needs.
-- Keep the option value aligned with the PHP resolver key.
+- Built-in sources still live in the component, but custom sources can now be injected from PHP by localizing `window.hundredPrintsSettings.variableMappingSources`.
+- Add a new entry in that registry so it appears in the Source dropdown.
+- Provide a `fields` array for any extra config controls the source needs.
+- Keep the option value aligned with the runtime resolver key.
 
-Example:
+PHP hook:
+
+```php
+add_filter( '100prints_variable_mapping_sources', function( $sources ) {
+  $sources[] = [
+    'label'  => 'External CRM',
+    'value'  => 'external_crm',
+    'fields' => [
+      [
+        'key'         => 'crmField',
+        'label'       => 'CRM Field',
+        'type'        => 'text',
+        'placeholder' => 'e.g. account_name',
+      ],
+    ],
+  ];
+
+  return $sources;
+} );
+```
+
+Example field schema:
 
 ```js
-const sourceOptions = [
-  { label: __( 'Current User (Logged In)', '100prints' ), value: 'current_user' },
-  { label: __( 'User Meta', '100prints' ), value: 'user_meta' },
-  { label: __( 'External CRM', '100prints' ), value: 'external_crm' },
-];
-
-{ source === 'external_crm' && (
-  <TextControl
-    label={ __( 'CRM Field', '100prints' ) }
-    value={ getMappingValue( variable, 'crmField', '' ) }
-    onChange={ ( val ) => updateMapping( variable, 'crmField', val ) }
-    placeholder={ __( 'e.g. account_name', '100prints' ) }
-    __nextHasNoMarginBottom
-  />
-) }
+{
+  label: 'CRM Field',
+  key: 'crmField',
+  type: 'text',
+  placeholder: 'e.g. account_name'
+}
 ```
 
 #### 2) Preserve the extra mapping fields during sanitization
@@ -588,6 +601,21 @@ $this->sources = [
 ```
 
 This is the resolver used by the REST endpoint in `api/class-route-resolve.php`.
+
+If you do not want to add a dedicated PHP class, you can instead hook the existing runtime filter:
+
+```php
+add_filter( '100prints_resolve_variable_value', function( $value, $rule, $post_id ) {
+  if ( empty( $rule['source'] ) || $rule['source'] !== 'external_crm' ) {
+    return $value;
+  }
+
+  $crm_field = isset( $rule['crmField'] ) ? sanitize_key( $rule['crmField'] ) : '';
+  return $crm_field ? my_crm_lookup_value( $crm_field, $post_id ) : '';
+}, 10, 3 );
+```
+
+That filter now runs in the block render path and the REST payload resolver, so the custom source works consistently.
 
 #### 5) Mirror the source in the block render path
 

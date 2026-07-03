@@ -9,14 +9,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $template_id = isset( $attributes['templateId'] ) ? sanitize_text_field( $attributes['templateId'] ) : '';
+$settings = function_exists( 'hundred_prints_get_settings' ) ? hundred_prints_get_settings() : [];
+$debug_mode = ! empty( $settings['debug_mode'] );
 
-error_log('100PRINTS RENDER EXECUTED. Template ID: ' . $template_id);
+if ( $debug_mode ) {
+	error_log( '100PRINTS RENDER EXECUTED. Template ID: ' . $template_id );
+}
 
 if ( empty( $template_id ) ) {
-	error_log('100PRINTS RENDER: Empty template id!');
+	if ( $debug_mode ) {
+		error_log( '100PRINTS RENDER: Empty template id!' );
+	}
 	echo '<div style="padding:20px; border: 2px dashed red; color: red;">100Prints Block: No Template Selected. Attributes: ' . esc_html( wp_json_encode( $attributes ) ) . '</div>';
 	return;
 }
+
+$allowed_formats = [ 'pdf', 'png' ];
+$allowed_quality = [ 'draft', 'standard', 'high', 'ultra' ];
+$allowed_sides = [ 'front', 'back', 'both' ];
+
+$output_format = isset( $attributes['outputFormat'] ) ? sanitize_key( $attributes['outputFormat'] ) : ( $settings['default_format'] ?? 'pdf' );
+$render_quality = isset( $attributes['renderQuality'] ) ? sanitize_key( $attributes['renderQuality'] ) : ( $settings['default_quality'] ?? 'high' );
+$render_side = isset( $attributes['renderSide'] ) ? sanitize_key( $attributes['renderSide'] ) : ( $settings['default_side'] ?? 'both' );
+
+$output_format = in_array( $output_format, $allowed_formats, true ) ? $output_format : ( $settings['default_format'] ?? 'pdf' );
+$render_quality = in_array( $render_quality, $allowed_quality, true ) ? $render_quality : ( $settings['default_quality'] ?? 'high' );
+$render_side = in_array( $render_side, $allowed_sides, true ) ? $render_side : ( $settings['default_side'] ?? 'both' );
 
 $config = [
 	'templateId'     => $template_id,
@@ -24,10 +42,10 @@ $config = [
 	'buttonLabel'    => isset( $attributes['buttonLabel'] ) ? sanitize_text_field( $attributes['buttonLabel'] ) : 'Download Document',
 	'showPreview'    => isset( $attributes['showPreview'] ) ? (bool) $attributes['showPreview'] : false,
 	'requireLogin'   => isset( $attributes['requireLogin'] ) ? (bool) $attributes['requireLogin'] : false,
-	'outputFormat'   => isset( $attributes['outputFormat'] ) ? sanitize_key( $attributes['outputFormat'] ) : 'pdf',
-	'renderQuality'  => isset( $attributes['renderQuality'] ) ? sanitize_key( $attributes['renderQuality'] ) : 'high',
-	'renderSide'     => isset( $attributes['renderSide'] ) ? sanitize_key( $attributes['renderSide'] ) : 'both',
-	'outputFilename' => isset( $attributes['outputFilename'] ) ? sanitize_text_field( $attributes['outputFilename'] ) : '',
+	'outputFormat'   => $output_format,
+	'renderQuality'  => $render_quality,
+	'renderSide'     => $render_side,
+	'outputFilename' => isset( $attributes['outputFilename'] ) && $attributes['outputFilename'] !== '' ? sanitize_text_field( $attributes['outputFilename'] ) : ( $settings['filename_pattern'] ?? '{template_name}_{date}' ),
 	'variables'      => [],
 ];
 
@@ -48,6 +66,15 @@ if ( class_exists( 'Hundred_Prints_Template_Service' ) ) {
 
 $config['templateName'] = $template_name;
 $config['variableCount'] = $template_variable_count;
+$config['outputFilename'] = hundred_prints_format_filename(
+	$config['outputFilename'],
+	[
+		'template_name' => $template_name,
+		'template_id'   => $template_id,
+		'post_title'    => get_the_ID() ? get_the_title( get_the_ID() ) : '',
+		'post_id'       => get_the_ID() ?: '',
+	]
+);
 
 // Resolve variables based on mapping
 $variable_map = isset( $attributes['variableMap'] ) && is_array( $attributes['variableMap'] ) ? $attributes['variableMap'] : [];

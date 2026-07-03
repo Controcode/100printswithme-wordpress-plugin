@@ -56,10 +56,13 @@ class Hundred_Prints_Block_Loader {
 	 */
 	private function localize_editor_settings() {
 		if ( wp_script_is( 'hundredprints-document-editor-script', 'registered' ) ) {
+			$editor_settings = hundred_prints_get_public_settings();
+			$editor_settings['variableMappingSources'] = hundred_prints_get_variable_mapping_sources();
+
 			wp_localize_script(
 				'hundredprints-document-editor-script',
 				'hundredPrintsSettings',
-				hundred_prints_get_public_settings()
+				$editor_settings
 			);
 		}
 	}

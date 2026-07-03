@@ -1,4 +1,4 @@
-import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
+import { PanelBody, SelectControl, TextControl, TextareaControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import ManualInputEditor from './ManualInputEditor';
 
@@ -21,6 +21,20 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 		{ label: __( 'Manual Visitor Input', '100prints' ), value: 'manual' },
 	];
 
+	const customSourceDefinitions = Array.isArray( window?.hundredPrintsSettings?.variableMappingSources )
+		? window.hundredPrintsSettings.variableMappingSources.filter( ( source ) => source && source.value && source.label )
+		: [];
+
+	const builtInSourceValues = new Set( sourceOptions.map( ( source ) => source.value ) );
+	const customSourceOptions = customSourceDefinitions
+		.filter( ( source ) => ! builtInSourceValues.has( source.value ) )
+		.map( ( source ) => ( { label: source.label, value: source.value } ) );
+	const allSourceOptions = [ ...sourceOptions, ...customSourceOptions ];
+	const customSourceLookup = customSourceDefinitions.reduce( ( lookup, source ) => {
+		lookup[ source.value ] = source;
+		return lookup;
+	}, {} );
+
 	const updateMapping = ( key, field, value ) => {
 		const newMapping = [ ...mapping ];
 		const existingIndex = newMapping.findIndex( ( m ) => m.key === key );
@@ -41,6 +55,54 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 		return found && found[ field ] !== undefined ? found[ field ] : defaultValue;
 	};
 
+	const renderCustomField = ( variable, field ) => {
+		const fieldType = field.type || 'text';
+		const fieldKey = field.key || field.name;
+		if ( ! fieldKey ) {
+			return null;
+		}
+
+		if ( fieldType === 'select' && Array.isArray( field.options ) ) {
+			return (
+				<SelectControl
+					key={ fieldKey }
+					label={ field.label || fieldKey }
+					value={ getMappingValue( variable, fieldKey, field.defaultValue || '' ) }
+					options={ field.options }
+					onChange={ ( val ) => updateMapping( variable, fieldKey, val ) }
+					help={ field.help }
+					__nextHasNoMarginBottom
+				/>
+			);
+		}
+
+		if ( fieldType === 'textarea' ) {
+			return (
+				<TextareaControl
+					key={ fieldKey }
+					label={ field.label || fieldKey }
+					value={ getMappingValue( variable, fieldKey, field.defaultValue || '' ) }
+					onChange={ ( val ) => updateMapping( variable, fieldKey, val ) }
+					placeholder={ field.placeholder || '' }
+					help={ field.help }
+					__nextHasNoMarginBottom
+				/>
+			);
+		}
+
+		return (
+			<TextControl
+				key={ fieldKey }
+				label={ field.label || fieldKey }
+				value={ getMappingValue( variable, fieldKey, field.defaultValue || '' ) }
+				onChange={ ( val ) => updateMapping( variable, fieldKey, val ) }
+				placeholder={ field.placeholder || '' }
+				help={ field.help }
+				__nextHasNoMarginBottom
+			/>
+		);
+	};
+
 	return (
 		<PanelBody title={ __( 'Variable Mapping', '100prints' ) } initialOpen={ true }>
 			<div className="hundredp-mapping-intro" style={ { 
@@ -55,6 +117,8 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 			<div className="hundredp-mapping-list" style={ { display: 'flex', flexDirection: 'column', gap: '16px' } }>
 				{ variables.map( ( variable ) => {
 					const source = getMappingValue( variable, 'source', 'static' );
+					const customSource = customSourceLookup[ source ];
+					const hasBuiltInControls = [ 'static', 'post_meta', 'user_meta', 'current_user', 'post_data', 'site_info', 'system', 'query_param', 'cookie', 'request_context', 'manual' ].includes( source );
 					
 					return (
 						<div key={ variable } className="hundredp-mapping-item" style={ { 
@@ -75,7 +139,7 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 								<SelectControl
 									label={ __( 'Source', '100prints' ) }
 									value={ source }
-									options={ sourceOptions }
+									options={ allSourceOptions }
 									onChange={ ( val ) => updateMapping( variable, 'source', val ) }
 									__nextHasNoMarginBottom
 								/>
@@ -205,6 +269,8 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 										onChange={ ( val ) => updateMapping( variable, 'manualOptions', val ) }
 									/>
 								) }
+
+								{ customSource && ! hasBuiltInControls && Array.isArray( customSource.fields ) && customSource.fields.map( ( field ) => renderCustomField( variable, field ) ) }
 							</div>
 						</div>
 					);

@@ -66,11 +66,13 @@ class Hundred_Prints_Payload_Resolver {
 			// Inject rule configuration to allow static manual fallback
 			$context['staticValue'] = isset( $rule['staticValue'] ) ? $rule['staticValue'] : '';
 			$context['rule'] = $rule;
+			$context['source'] = $source_key;
 
 			if ( isset( $this->sources[ $source_key ] ) ) {
-				$payload[ $var_name ] = $this->sources[ $source_key ]->resolve( $sub_key, $context );
+				$resolved_value = $this->sources[ $source_key ]->resolve( $sub_key, $context );
+				$payload[ $var_name ] = apply_filters( '100prints_resolve_variable_value', $resolved_value, $rule, $post_id );
 			} else {
-				$payload[ $var_name ] = '';
+				$payload[ $var_name ] = apply_filters( '100prints_resolve_variable_value', '', $rule, $post_id );
 			}
 		}
 
