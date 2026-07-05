@@ -1,7 +1,7 @@
 [
   {
     "id": "participant-certificate",
-    "name": "Participant Certificate",
+    "name": "Universal Professional Certificate",
     "category": "certificate",
     "thumbnail": "participant-certificate.png",
     "variables": [
@@ -14,7 +14,7 @@
   },
   {
     "id": "event-pass",
-    "name": "Event Pass",
+    "name": "Large Vertical Event Badge",
     "category": "ticket",
     "thumbnail": "event-pass.png",
     "variables": [
@@ -27,7 +27,7 @@
   },
   {
     "id": "membership-card",
-    "name": "Membership Card",
+    "name": "Professional ID Card",
     "category": "card",
     "thumbnail": "membership-card.png",
     "variables": [
@@ -40,7 +40,7 @@
   },
   {
     "id": "course-completion",
-    "name": "Course Completion Certificate",
+    "name": "Volunteer Appreciation Certificate",
     "category": "certificate",
     "thumbnail": "course-completion.png",
     "variables": [
@@ -53,7 +53,7 @@
   },
   {
     "id": "admission-ticket",
-    "name": "Admission Ticket",
+    "name": "Membership Card",
     "category": "ticket",
     "thumbnail": "admission-ticket.png",
     "variables": [
