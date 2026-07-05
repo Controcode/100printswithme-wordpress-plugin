@@ -1,124 +1,252 @@
-=== 100Prints Document ===
-Contributors: 100prints
-Tags: certificate, id card, badge, membership card, ticket, pdf, document generation, gutenberg
-Requires at least: 6.3
-Tested up to: 6.6
-Requires PHP: 8.1
-Stable tag: 1.0.1
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+# 100Prints Document
 
-Generate personalized certificates, ID cards, badges, membership cards, tickets, and PDFs directly from your WordPress site.
+> Dynamic document generation for WordPress.
 
-== Description ==
+Generate personalized **Certificates**, **ID Cards**, **Badges**, **Membership Cards**, **Tickets**, and other printable documents directly from your WordPress site using Gutenberg.
 
-**100Prints Document** brings dynamic document generation to WordPress.
+---
 
-Design beautiful certificates, ID cards, badges, tickets, and other printable documents using the 100Prints editor, then generate personalized downloads directly from your WordPress pages using Gutenberg.
+## ✨ Features
 
-The plugin includes a free offline mode with bundled templates, while cloud mode lets you connect your 100Prints account and use your own custom templates.
+- 🎨 Native Gutenberg Document Block
+- 📄 Dynamic PDF & PNG generation
+- 🖥 Browser-side rendering (no server rendering required)
+- 🧩 Smart Variable Mapping
+- ☁️ Cloud Template Synchronization
+- 📦 Offline Mode with bundled templates
+- 📊 Generation History
+- 🔌 Extensible Variable Source Registry
+- 🚀 Developer-friendly architecture
 
-### Features
+---
 
-* **Free Offline Mode** – Start immediately with five bundled templates. No account required.
-* **Cloud Templates** – Connect your 100Prints account and synchronize your custom templates.
-* **Gutenberg Native** – Add documents anywhere using the 100Prints Document block.
-* **Smart Variable Mapping** – Map document variables using:
-    * Current User
-    * User Meta
-    * Post Data
-    * Post Meta
-    * Site Information
-    * System Values
-    * Manual Visitor Input
-    * Custom Variable Sources
-* **Live Preview** – Preview your document before download.
-* **Browser Rendering** – Generate PDF or PNG directly in the browser without server-side rendering.
-* **Generation History** – Track generated documents from the WordPress dashboard.
-* **Extensible Architecture** – Developers can register custom Variable Sources using the Variable Source Registry API.
+## 🚀 Included Starter Templates
 
-### Included Templates
+The plugin includes five ready-to-use templates:
 
-The free plugin includes five starter templates:
-
-* Professional Certificate
-* Volunteer Appreciation Certificate
-* Event Badge
-* Employee / Student ID Card
-* Membership Card
+- 🏆 Professional Certificate
+- 🤝 Volunteer Appreciation Certificate
+- 🎟 Event Badge
+- 🪪 Employee / Student ID Card
+- 💳 Membership Card
 
 Perfect for:
 
-* Educational websites
-* NGOs and volunteer organizations
-* Membership websites
-* Clubs and communities
-* Events and conferences
-* Businesses
-* WordPress agencies
+- Educational websites
+- NGOs & volunteer organizations
+- Membership websites
+- Clubs & communities
+- Events & conferences
+- Businesses
+- Agencies
 
-== Installation ==
+---
 
-1. Upload the plugin to `/wp-content/plugins/100prints`, or install it from the WordPress Plugins screen.
-2. Activate the plugin.
-3. Open **100Prints** from the WordPress admin menu.
-4. (Optional) Connect your 100Prints account to synchronize your cloud templates.
-5. Insert the **100Prints Document** block into any page or post.
-6. Choose a template, map variables, and publish.
+# Variable Mapping
 
-== Frequently Asked Questions ==
+Map document variables from multiple WordPress data sources.
 
-= Do I need a 100Prints account? =
+### Built-in Sources
 
-No.
+- Current User
+- User Meta
+- Post Data
+- Post Meta
+- Site Information
+- System Values
+- URL Query Parameters
+- Cookies
+- Request Context
+- Manual Visitor Input
+- Static Values
 
-The plugin works in **Free Offline Mode** with five bundled templates.
+The Variable Source Registry allows developers to register additional data providers without modifying the plugin core.
 
-A 100Prints account is only required if you want to use your own cloud templates.
+---
 
-= Which output formats are supported? =
+# Cloud & Offline Mode
 
-Currently the plugin supports:
+### Offline
 
-* PDF
-* PNG
+No account required.
 
-= Can visitors enter their own information before downloading? =
+Generate documents immediately using the bundled templates.
 
-Yes.
+### Cloud
 
-Templates can include manual input variables, allowing visitors to enter information such as their name, email, or other details before generating the document.
+Connect your 100Prints account to:
 
-= Can developers extend the plugin? =
+- Sync templates
+- Use custom designs
+- Keep templates updated automatically
 
-Yes.
+---
 
-100Prints provides a Variable Source Registry that allows developers to register custom data providers without modifying the core plugin.
+# Generation History
 
-== Screenshots ==
+Every generated document can be recorded for auditing and analytics.
 
-1. Templates Library
-2. Gutenberg Document Block
-3. Variable Mapping Panel
-4. Live Document Preview
-5. Generation History Dashboard
+Generation history includes:
 
-== Changelog ==
+- Template used
+- Generated time
+- User information
+- Variable values
+- Output format
+- Status
 
-= 1.0.1 =
-* Added Gutenberg Document Block.
-* Added bundled offline templates.
-* Added cloud template synchronization.
-* Added Variable Source Registry.
-* Added Generation History.
-* Improved browser-based PDF and PNG rendering.
-* Various performance and stability improvements.
+---
 
-= 1.0.0 =
-* Initial release.
+# Developer Architecture
 
-== Upgrade Notice ==
+100Prints is designed around a modular architecture.
 
-= 1.0.1 =
+```
+Gutenberg Block
+        │
+        ▼
+Variable Source Registry
+        │
+        ▼
+Payload Resolver
+        │
+        ▼
+Template Runtime
+        │
+        ▼
+Browser SDK
+        │
+        ▼
+PDF / PNG Download
+```
 
-Adds the new Variable Source Registry, bundled starter templates, cloud synchronization, and Generation History.
+The Variable Source Registry makes it easy to extend the plugin without editing core files.
+
+---
+
+# Installation
+
+1. Clone or download this repository.
+2. Copy the plugin into:
+
+```
+wp-content/plugins/100prints
+```
+
+3. Activate the plugin.
+4. Open the **100Prints** admin menu.
+5. (Optional) Connect your 100Prints account.
+6. Add the **100Prints Document** block to any page or post.
+
+---
+
+# Project Structure
+
+```
+100prints/
+│
+├── admin/
+├── api/
+├── assets/
+├── blocks/
+├── build/
+├── data-sources/
+├── helpers/
+├── includes/
+├── services/
+├── src/
+└── templates/
+```
+
+---
+
+# Extending 100Prints
+
+Developers can add new variable providers using the Variable Source Registry.
+
+Typical integrations include:
+
+- WooCommerce
+- LearnDash
+- Tutor LMS
+- MemberPress
+- Ultimate Member
+- Custom CRM
+- Internal APIs
+
+No core modifications are required.
+
+---
+
+# Roadmap
+
+### Current
+
+- Native Gutenberg block
+- Variable Mapping
+- Cloud Templates
+- Offline Templates
+- Browser Rendering
+- Generation History
+
+### Planned
+
+- WooCommerce Integration
+- LearnDash Integration
+- Tutor LMS Integration
+- MemberPress Integration
+- REST Generation API
+- Batch Generation
+- Email Delivery
+- Webhooks
+- Analytics Dashboard
+- Template Marketplace
+
+---
+
+# Screenshots
+
+Coming soon.
+
+- Templates Library
+- Gutenberg Block
+- Variable Mapping
+- Live Preview
+- Generation History
+
+---
+
+# Requirements
+
+| Requirement | Version |
+|------------|---------|
+| WordPress | 6.3+ |
+| PHP | 8.1+ |
+
+---
+
+# License
+
+GPL v2 or later
+
+https://www.gnu.org/licenses/gpl-2.0.html
+
+---
+
+# Contributing
+
+Bug reports, feature requests, and pull requests are welcome.
+
+If you'd like to build an integration or contribute a new Variable Source, feel free to open an issue or submit a PR.
+
+---
+
+# About 100Prints
+
+100Prints is a document generation platform for WordPress.
+
+Instead of manually editing certificates, ID cards, badges, tickets, and other printable assets, you design a template once and generate personalized documents automatically using dynamic WordPress data.
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
