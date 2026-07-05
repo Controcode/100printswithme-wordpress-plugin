@@ -34,29 +34,23 @@ class Hundred_Prints_Shortcode {
 		$settings = hundred_prints_get_settings();
 		$template_name = isset( $template['name'] ) ? sanitize_text_field( $template['name'] ) : $template_id;
 
-		// Construct variable map with simple default settings (system/manual mapping)
-		$variables = isset( $template['variables'] ) ? $template['variables'] : [];
-		$variable_map = [];
-		foreach ( $variables as $var ) {
-			// Apply smart heuristic mapping defaults
-			if ( in_array( $var, [ 'name', 'fullname', 'display_name' ] ) ) {
-				$variable_map[ $var ] = [ 'source' => 'current_user', 'sub_key' => 'display_name' ];
-			} elseif ( in_array( $var, [ 'email', 'user_email' ] ) ) {
-				$variable_map[ $var ] = [ 'source' => 'current_user', 'sub_key' => 'user_email' ];
-			} elseif ( in_array( $var, [ 'date', 'created_at' ] ) ) {
-				$variable_map[ $var ] = [ 'source' => 'system', 'sub_key' => 'current_date_long' ];
-			} else {
-				$variable_map[ $var ] = [ 'source' => 'manual', 'staticValue' => '[' . $var . ']' ];
-			}
+		// Construct variable map from registry-owned fallback rules.
+		if ( isset( $template['sample_data']['headers'] ) && is_array( $template['sample_data']['headers'] ) ) {
+			$variables = $template['sample_data']['headers'];
+		} else {
+			$variables = isset( $template['variables'] ) && is_array( $template['variables'] ) ? $template['variables'] : [];
 		}
+
+		$variable_map = hundred_prints_get_variable_source_registry()->get_default_variable_map( $variables );
 
 		$config = [
 			'templateId'     => $template_id,
 			'templateSource' => $source,
 			'variableMap'    => $variable_map,
+			'variables'      => [],
 			'buttonLabel'    => sanitize_text_field( $args['button_label'] ),
-			'showPreview'    => (bool) $args['show_preview'],
-			'requireLogin'   => (bool) $args['require_login'],
+			'showPreview'    => filter_var( $args['show_preview'], FILTER_VALIDATE_BOOLEAN ),
+			'requireLogin'   => filter_var( $args['require_login'], FILTER_VALIDATE_BOOLEAN ),
 			'outputFormat'   => $settings['default_format'],
 			'renderQuality'  => $settings['default_quality'],
 			'renderSide'     => $settings['default_side'],
@@ -69,6 +63,11 @@ class Hundred_Prints_Shortcode {
 				]
 			),
 		];
+
+		$resolver = new Hundred_Prints_Payload_Resolver();
+		foreach ( $resolver->resolve( $variable_map, get_the_ID() ) as $key => $value ) {
+			$config['variables'][ sanitize_text_field( $key ) ] = is_scalar( $value ) || null === $value ? sanitize_text_field( (string) $value ) : sanitize_text_field( wp_json_encode( $value ) );
+		}
 
 		// Ensure visitor assets (scripts & styles) are enqueued
 		$block_loader = new Hundred_Prints_Block_Loader();

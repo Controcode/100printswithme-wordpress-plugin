@@ -25,6 +25,7 @@ class Hundred_Prints {
 	private function load_dependencies() {
 		// Helpers
 		require_once HUNDRED_PRINTS_PATH . 'helpers/encryption.php';
+		require_once HUNDRED_PRINTS_PATH . 'helpers/variable-sources.php';
 		require_once HUNDRED_PRINTS_PATH . 'helpers/settings.php';
 		require_once HUNDRED_PRINTS_PATH . 'helpers/template-helpers.php';
 		require_once HUNDRED_PRINTS_PATH . 'helpers/validation.php';

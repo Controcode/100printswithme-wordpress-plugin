@@ -356,24 +356,28 @@ Variables are not detected by the plugin. The template's `sample_data` field, as
 
 For bundled templates, the plugin ships a companion `template-meta.json` alongside each template JSON that includes `sample_data` in the same schema. This makes bundled and cloud templates behave identically in the mapping UI.
 
-### 5.2 Data Source Registry
+### 5.2 Variable Source Registry
 
-Each source is a PHP class implementing a `DataSourceInterface`:
+Each mapping source is now a PHP source object implementing `Hundred_Prints_Variable_Source_Interface`:
 
 ```php
-interface DataSourceInterface {
-    public function getLabel(): string;
-    public function getSubOptions(): array; // Returns [ 'key' => 'label' ] map
-    public function resolve(string $subKey, array $context): mixed;
+interface Hundred_Prints_Variable_Source_Interface {
+    public function get_key();
+    public function get_label();
+    public function get_fields();
+    public function sanitize_rule( array $rule );
+    public function resolve( array $rule, array $context );
 }
 ```
+
+The registry class, `Hundred_Prints_Variable_Source_Registry`, owns instantiated source objects. It exposes editor metadata, sanitizes saved mapping rules, resolves runtime values, and keeps aliases for older saved source keys. The editor still receives simple metadata arrays through `hundred_prints_get_variable_mapping_sources()`, but that helper is now a compatibility adapter over the registry.
 
 **Current User Source:**
 
 | Sub-option | Resolution |
 |---|---|
 | Display Name | `wp_get_current_user()->display_name` |
-| Email | `wp_get_current_user()->user_email` |
+| Email Address | `sanitize_email( wp_get_current_user()->user_email )` |
 | First Name | `get_user_meta(get_current_user_id(), 'first_name', true)` |
 | Last Name | `get_user_meta(get_current_user_id(), 'last_name', true)` |
 | Username | `wp_get_current_user()->user_login` |
@@ -394,8 +398,10 @@ Admin types a literal static value in the block editor. This value is embedded d
 |---|---|
 | Site Name | `get_bloginfo('name')` |
 | Site URL | `get_bloginfo('url')` |
-| Admin Email | `get_option('admin_email')` |
+| Admin Email | `sanitize_email( get_option('admin_email') )` |
 | Tagline | `get_bloginfo('description')` |
+
+Email values are returned as complete email strings. The source layer does not mask, truncate, or replace email values with display names.
 
 **System Values Source:**
 
@@ -415,40 +421,48 @@ If ACF is active: presents a dropdown populated by `acf_get_fields()` for the cu
 
 The complete variable map is stored in the block's `variableMap` attribute as a serialized JSON object embedded in post content. This means no separate DB tables are needed for per-block configuration.
 
-Structure:
+Current editor structure:
 ```json
-{
-  "name": {
+[
+  {
+    "key": "name",
     "source": "current_user",
-    "subKey": "display_name",
-    "staticValue": null
+    "userField": "display_name"
   },
-  "department": {
-    "source": "manual",
-    "subKey": null,
-    "staticValue": "Computer Science"
+  {
+    "key": "email",
+    "source": "current_user",
+    "userField": "user_email"
   },
-  "date": {
+  {
+    "key": "organization",
+    "source": "site_info",
+    "siteField": "name"
+  },
+  {
+    "key": "date",
     "source": "system",
-    "subKey": "current_date_long",
-    "staticValue": null
-  },
-  "photo": {
-    "source": "current_user",
-    "subKey": "avatar_url",
-    "staticValue": null
+    "systemField": "current_date_long"
   }
-}
+]
 ```
+
+The validator and payload resolver also accept older associative maps for backward compatibility. Source objects own the fields they need, so validation no longer carries a central hardcoded list of every source's rule shape.
 
 ### 5.4 Runtime Variable Resolution
 
-At page load, a PHP REST endpoint (`/wp-json/100prints/v1/resolve-payload`) receives the block's variable map and context, resolves all values server-side, and returns the final payload:
+At page load, a PHP REST endpoint (`/wp-json/100prints/v1/resolve-payload`) receives the block's variable map and context, resolves all values server-side, and returns the final payload. Runtime resolution now follows one shared path:
+
+1. `helpers/validation.php` asks the registry/source object to sanitize each mapping rule.
+2. `Hundred_Prints_Payload_Resolver` normalizes list-shaped and associative maps.
+3. The resolver asks `Hundred_Prints_Variable_Source_Registry` for the source object.
+4. The source object's `resolve( array $rule, array $context )` method returns the final value.
+5. The compatibility filter `100prints_resolve_variable_value` runs after source resolution.
 
 ```json
 POST /wp-json/100prints/v1/resolve-payload
 {
-  "variableMap": { ... },
+  "variableMap": [ ... ],
   "postId": 42
 }
 
@@ -456,9 +470,9 @@ POST /wp-json/100prints/v1/resolve-payload
 {
   "payload": {
     "name": "Rahul Dev",
+    "email": "rahul@example.com",
     "department": "Computer Science",
-    "date": "July 1, 2026",
-    "photo": "https://secure.gravatar.com/avatar/..."
+    "date": "July 1, 2026"
   }
 }
 ```
@@ -467,233 +481,195 @@ This endpoint is nonce-protected (standard WP REST nonce via `wp_rest`). All res
 
 ### 5.5 Adding a Custom Data Source
 
-The plugin currently has two layers of variable resolution:
+The plugin now has a first-class source object contract. A third-party plugin can add a new source such as department, course name, order number, CRM field, LMS course data, or ecommerce order data without editing core plugin files. You can do this entirely from your own custom plugin or your child theme's `functions.php`.
 
-1. The block editor UI, which lets an editor pick a source in the Variable Mapping panel.
-2. The runtime resolvers, which turn that mapping into real values during render, REST payload resolution, or shortcode output.
+The preferred integration path is:
 
-If you want to add a new source such as department, course name, order number, CRM field, or any other external value, update all of the following places.
+1. Create a class that implements `Hundred_Prints_Variable_Source_Interface`.
+2. Register it with `Hundred_Prints_Variable_Source_Registry` using the `100prints_register_variable_sources` action.
+3. Keep editor fields in `get_fields()`, sanitization in `sanitize_rule()`, and runtime lookup in `resolve()`.
 
-#### 1) Add the source to the editor UI
+The old `100prints_variable_mapping_sources` filter remains available for metadata-only compatibility, but behavior-bearing sources should use the interface.
 
-File: `src/components/VariableMappingPanel.js`
+#### 1) Create a source object in the third-party plugin
 
-Function: `VariableMappingPanel()`
+**Where to put this?** You can create a new file named `class-my-plugin-crm-source.php` in your own plugin's folder, or just place the class directly into your theme's `functions.php`.
 
-What to add:
-
-- Built-in sources still live in the component, but custom sources can now be injected from PHP by localizing `window.hundredPrintsSettings.variableMappingSources`.
-- Add a new entry in that registry so it appears in the Source dropdown.
-- Provide a `fields` array for any extra config controls the source needs.
-- Keep the option value aligned with the runtime resolver key.
-
-PHP hook:
+Example:
 
 ```php
-add_filter( '100prints_variable_mapping_sources', function( $sources ) {
-  $sources[] = [
-    'label'  => 'External CRM',
-    'value'  => 'external_crm',
-    'fields' => [
-      [
-        'key'         => 'crmField',
-        'label'       => 'CRM Field',
-        'type'        => 'text',
-        'placeholder' => 'e.g. account_name',
-      ],
-    ],
-  ];
+class My_Plugin_CRM_Source implements Hundred_Prints_Variable_Source_Interface {
 
-  return $sources;
+    public function get_key() {
+        return 'external_crm';
+    }
+
+    public function get_label() {
+        return 'External CRM';
+    }
+
+    public function get_fields() {
+        return [
+            [
+                'key'         => 'crmField',
+                'label'       => 'CRM Field',
+                'type'        => 'text',
+                'placeholder' => 'e.g. account_name',
+            ],
+        ];
+    }
+
+    public function sanitize_rule( array $rule ) {
+        return [
+            'key'      => isset( $rule['key'] ) ? sanitize_text_field( $rule['key'] ) : '',
+            'source'   => $this->get_key(),
+            // Use sanitize_text_field to preserve camelCase inputs safely
+            'crmField' => isset( $rule['crmField'] ) ? sanitize_text_field( $rule['crmField'] ) : '',
+        ];
+    }
+
+    public function resolve( array $rule, array $context ) {
+        $crm_field = isset( $rule['crmField'] ) ? sanitize_text_field( $rule['crmField'] ) : '';
+
+        if ( '' === $crm_field ) {
+            return '';
+        }
+
+        return my_plugin_lookup_crm_value( $crm_field, $context );
+    }
+}
+```
+
+#### 2) Safely Register the source object
+
+**Where to put this?** Place this code in your main plugin file or your theme's `functions.php`.
+
+**Why use `plugins_loaded`?** If you bundle this custom source inside your own third-party plugin, you must ensure your plugin does not crash if the user deactivates or uninstalls 100Prints! Wrapping the logic in a `plugins_loaded` hook and checking if `HUNDRED_PRINTS_VERSION` is defined ensures that your code only attempts to include and register the class if the 100Prints interface actually exists in memory.
+
+Register the source:
+
+```php
+add_action( 'plugins_loaded', function () {
+    // 1. Safety check: Abort if 100Prints is not installed/activated
+    if ( ! defined( 'HUNDRED_PRINTS_VERSION' ) ) {
+        return;
+    }
+
+    // 2. Safely include your class (since we know the interface now exists)
+    // require_once __DIR__ . '/class-my-plugin-crm-source.php';
+
+    // 3. Register your source
+    add_action( '100prints_register_variable_sources', function ( $registry ) {
+        $registry->register( new My_Plugin_CRM_Source() );
+    } );
 } );
 ```
 
-Example field schema:
+Once registered, the source appears in the Gutenberg variable mapping panel. `Hundred_Prints_Block_Loader` localizes registry metadata to `window.hundredPrintsSettings.variableMappingSources`, and `VariableMappingPanel.js` renders the fields generically.
 
-```js
-{
-  label: 'CRM Field',
-  key: 'crmField',
-  type: 'text',
-  placeholder: 'e.g. account_name'
-}
-```
+#### 3) How it looks in the Gutenberg Block Settings
 
-#### 2) Preserve the extra mapping fields during sanitization
+Once registered, your new data source is instantly available in the "Variable Mapping" panel of the 100Prints Document block. When a user maps a variable and selects your source, the fields you defined in `get_fields()` automatically render below it:
 
-File: `helpers/validation.php`
+- **Source**: [ Dropdown: External CRM ]
+- **CRM Field**: [ Text Input: e.g. account_name ]
 
-Function: `hundred_prints_validate_variable_map()`
+**Creating Dropdown Selectors (Like Current User)**
 
-What to add:
-
-- If the new source needs extra fields like `crmField`, `sourceKey`, `tableName`, or `apiField`, include them in the sanitized mapping.
-- This matters for the REST route in `api/class-route-resolve.php`, because it validates the map before resolution.
-
-Example pattern:
+If you want to provide a predefined list of options instead of a free-text input (similar to how the built-in **Current User** source lets you pick "Email" or "Display Name" from a dropdown), simply change the field `type` to `select` and provide an `options` array:
 
 ```php
-$sanitized_map[ $clean_var_name ] = [
-    'source'   => isset( $rule['source'] ) ? sanitize_key( $rule['source'] ) : 'manual',
-    'sub_key'  => isset( $rule['sub_key'] ) ? sanitize_text_field( $rule['sub_key'] ) : '',
-    'crmField' => isset( $rule['crmField'] ) ? sanitize_text_field( $rule['crmField'] ) : '',
-];
-```
-
-#### 3) Add the runtime resolver class
-
-File: `data-sources/class-source-external-crm.php`
-
-Interface: `Hundred_Prints_Data_Source_Interface`
-
-Required methods:
-
-- `get_label()` returns the human-readable label.
-- `get_sub_options()` returns the selectable sub-options, if the source has any.
-- `resolve( $sub_key, array $context )` returns the final value.
-
-Example skeleton:
-
-```php
-class Hundred_Prints_Source_External_Crm implements Hundred_Prints_Data_Source_Interface {
-
-  public function get_label() {
-    return 'External CRM';
-  }
-
-  public function get_sub_options() {
+public function get_fields() {
     return [
-      'account_name' => 'Account Name',
-      'contact_email' => 'Contact Email',
+        [
+            'key'     => 'crmField',
+            'label'   => 'CRM Field',
+            'type'    => 'select', // Changed from 'text' to 'select'
+            'default' => 'account_name',
+            'options' => [
+                [ 'label' => 'Account Name', 'value' => 'account_name' ],
+                [ 'label' => 'Contact Email', 'value' => 'contact_email' ],
+                [ 'label' => 'Company Size', 'value' => 'company_size' ],
+            ],
+        ],
     ];
-  }
+}
 
-  public function resolve( $sub_key, array $context ) {
-    $rule = isset( $context['rule'] ) && is_array( $context['rule'] ) ? $context['rule'] : [];
-    $crm_field = isset( $rule['crmField'] ) ? sanitize_key( $rule['crmField'] ) : $sub_key;
+public function resolve( array $rule, array $context ) {
+    $post_id = isset( $context['post_id'] ) && $context['post_id'] ? absint( $context['post_id'] ) : get_the_ID();
+    
+    // Retrieve the field the user selected in the dropdown
+    $field = isset( $rule['crmField'] ) ? sanitize_text_field( $rule['crmField'] ) : 'account_name';
 
-    // Replace this with the real lookup against your CRM / service.
-    return apply_filters( '100prints_external_crm_value', '', $crm_field, $context );
-  }
+    switch ( $field ) {
+        case 'account_name':
+            return get_post_meta( $post_id, '_crm_account_name', true );
+        case 'contact_email':
+            return get_post_meta( $post_id, '_crm_contact_email', true );
+        case 'company_size':
+            return get_post_meta( $post_id, '_crm_company_size', true );
+        default:
+            return '';
+    }
 }
 ```
 
-#### 4) Register the source with the payload resolver
+#### 4) Important Developer Disclaimers
 
-File: `services/class-payload-resolver.php`
+⚠️ When writing your custom source, keep these critical rules in mind:
 
-Function: `register_sources()`
+- **Always Return Strings (or Numbers):** Your `resolve()` method MUST return a scalar value (a string, integer, float, or boolean). **Do not return arrays or objects.** The PDF/Image generator cannot print an array, and returning one will cause rendering failures. If you must return complex data, use `wp_json_encode()`.
+- **Unique Source Keys:** Ensure your `get_key()` returns a truly unique string (e.g. prefix it like `mytheme_crm`). If you return `post_data`, you will overwrite the core 100Prints post data source!
+- **Context Context Context!** Do NOT rely on global variables like `global $post` or `$_GET` inside your `resolve()` method. Resolution often happens asynchronously via a REST API endpoint where the frontend page context doesn't exist. Always use the provided `$context['post_id']` and `$context['user_id']` to fetch data securely.
+- **Sanitization Traps:** Be careful inside `sanitize_rule()`. If your custom field key has capital letters (like `crmField`), do not use WordPress's `sanitize_key()` function on it, because that will force it to lowercase (`crmfield`) and break the mapping. Use `sanitize_text_field()` instead.
 
-What to add:
+#### 4) Keep source behavior inside the source object
 
-- Require the new source file.
-- Add the instantiated class to `$this->sources` with the same key used in the editor UI.
+Validation belongs in `sanitize_rule()`. Runtime behavior belongs in `resolve()`. The payload resolver should orchestrate only; it should not know CRM, LMS, ecommerce, or membership plugin semantics.
 
-Example:
+Do not edit these core files for a normal third-party source:
 
-```php
-require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-external-crm.php';
+- `services/class-payload-resolver.php`
+- `src/blocks/document/render.php`
+- `build/blocks/document/render.php`
+- `includes/class-shortcode.php`
+- `src/components/VariableMappingPanel.js`
 
-$this->sources = [
-  'external_crm' => new Hundred_Prints_Source_External_Crm(),
-  // existing sources...
-];
-```
+Those layers already consume the registry generically.
 
-This is the resolver used by the REST endpoint in `api/class-route-resolve.php`.
+#### 4) Optional metadata-only compatibility path
 
-If you do not want to add a dedicated PHP class, you can instead hook the existing runtime filter:
-
-```php
-add_filter( '100prints_resolve_variable_value', function( $value, $rule, $post_id ) {
-  if ( empty( $rule['source'] ) || $rule['source'] !== 'external_crm' ) {
-    return $value;
-  }
-
-  $crm_field = isset( $rule['crmField'] ) ? sanitize_key( $rule['crmField'] ) : '';
-  return $crm_field ? my_crm_lookup_value( $crm_field, $post_id ) : '';
-}, 10, 3 );
-```
-
-That filter now runs in the block render path and the REST payload resolver, so the custom source works consistently.
-
-#### 5) Mirror the source in the block render path
-
-File: `src/blocks/document/render.php`
-
-Function or section: the `foreach ( $variable_map as $mapping )` switch block
-
-What to add:
-
-- Add a new `case 'external_crm':` branch.
-- Read the extra mapping field from `$mapping`.
-- Resolve the runtime value and assign it to `$value` before the final payload is serialized.
-
-Example:
+The legacy `100prints_variable_mapping_sources` filter still exists for editor-only metadata and older integrations:
 
 ```php
-case 'external_crm':
-    $crm_field = ! empty( $mapping['crmField'] ) ? sanitize_key( $mapping['crmField'] ) : '';
-    if ( $crm_field ) {
-        $value = apply_filters( '100prints_external_crm_value', '', $crm_field, [
-            'mapping' => $mapping,
-            'post_id'  => $post_id,
-            'user_id'  => $user_id,
-        ] );
-    }
-    break;
+add_filter( '100prints_variable_mapping_sources', function ( $sources ) {
+    $sources[] = [
+        'label'  => 'External CRM',
+        'value'  => 'external_crm',
+        'fields' => [
+            [
+                'key'         => 'crmField',
+                'label'       => 'CRM Field',
+                'type'        => 'text',
+                'placeholder' => 'e.g. account_name',
+            ],
+        ],
+    ];
+
+    return $sources;
+} );
 ```
 
-Why this matters:
+For full runtime support, use a `Hundred_Prints_Variable_Source_Interface` implementation. Metadata-only filters can show fields in the editor, but source objects are the first-class extension contract.
 
-- The block render path is what populates `data-hundredp-config` for the front-end SDK.
-- If you only update the editor UI but not this PHP file, the block will save the new source name but nothing will resolve at runtime.
+#### 5) Source developer checklist
 
-#### 6) Update the shortcode fallback if the source should work outside Gutenberg
-
-File: `includes/class-shortcode.php`
-
-Function: `render_shortcode()`
-
-What to add:
-
-- If the shortcode should infer or prefill the same source, update the loop that builds `$variable_map`.
-- If the shortcode is only using manual/system defaults, no change is needed.
-
-#### 7) Update frontend-only resolution only if the source must exist in browser JavaScript
-
-Files:
-
-- `src/blocks/document/frontend/variable-resolver.js`
-- `src/blocks/document/frontend/manual-input.js`
-
-When to touch them:
-
-- Use `variable-resolver.js` only if a value is intentionally computed in the browser, such as current time or a value already exposed in the page payload.
-- Use `manual-input.js` only if the new source needs user-entered fields in the rendered form.
-
-Most server-backed sources do not need browser-side changes; the PHP render path should resolve them first.
-
-#### 8) Recommended file checklist
-
-- `src/components/VariableMappingPanel.js`: show the source in the editor.
-- `helpers/validation.php`: keep any extra rule fields during sanitization.
-- `data-sources/class-source-*.php`: implement the new resolver.
-- `services/class-payload-resolver.php`: register the class for REST resolution.
-- `src/blocks/document/render.php`: resolve it during block render.
-- `includes/class-shortcode.php`: mirror it for shortcode output if needed.
-
-#### Example flow
-
-If you add an `external_crm` source, the full path should look like this:
-
-1. The editor saves a mapping like `{ "source": "external_crm", "crmField": "account_name" }`.
-2. `helpers/validation.php` preserves `crmField`.
-3. `services/class-payload-resolver.php` loads `Hundred_Prints_Source_External_Crm`.
-4. `src/blocks/document/render.php` resolves the value into the block config.
-5. The SDK receives the final payload and renders the document.
-
-That is the minimum set of changes needed for a new variable source to behave like a first-class feature instead of a decorative dropdown.
+- Use a globally unique source key, for example `my_plugin_crm`.
+- Return complete resolved values from `resolve()`, not display labels unless that is the intended payload.
+- Use `sanitize_email()` for email values, `esc_url_raw()` for URLs during sanitization, and escape only at final output.
+- Do not store API secrets in block attributes.
+- Keep network/API calls defensive and cache if the source is expensive.
+- Prefer source objects over editing core plugin files.
 
 ---
 
@@ -885,7 +861,7 @@ The plugin's PHP backend is organized into service classes, not procedural funct
 
 - `TemplateService`: Handles bundled + cloud template resolution, sync, cache management
 - `ConnectionService`: API key storage, encryption, verification, plan info fetching
-- `PayloadResolverService`: Iterates the variable map, instantiates DataSource classes, collects resolved values
+- `PayloadResolverService`: Normalizes the variable map and delegates source-specific sanitization/resolution to `Hundred_Prints_Variable_Source_Registry`
 - `AnalyticsService`: Writes to and queries the generation log table, computes aggregates
 - `SettingsService`: Gets/sets plugin settings with defaults
 
@@ -950,13 +926,17 @@ Services are not singletons but are instantiated by a simple dependency-injected
 │   └── class-settings-service.php
 │
 ├── data-sources/                  # Variable mapping sources
-│   ├── interface-data-source.php
-│   ├── class-source-current-user.php
-│   ├── class-source-user-meta.php
-│   ├── class-source-manual.php
-│   ├── class-source-site-settings.php
-│   ├── class-source-system.php
-│   └── class-source-custom-fields.php
+│   ├── interface-variable-source.php
+│   ├── class-variable-source-base.php
+│   ├── class-variable-source-registry.php
+│   ├── class-variable-sources.php
+│   ├── interface-data-source.php              # Legacy compatibility
+│   ├── class-source-current-user.php          # Legacy compatibility
+│   ├── class-source-user-meta.php             # Legacy compatibility
+│   ├── class-source-manual.php                # Legacy compatibility
+│   ├── class-source-site-settings.php         # Legacy compatibility
+│   ├── class-source-system.php                # Legacy compatibility
+│   └── class-source-custom-fields.php         # Legacy compatibility
 │
 ├── templates/                     # Bundled template JSON files
 │   ├── bundled/

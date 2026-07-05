@@ -18,9 +18,9 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 define( 'HUNDRED_PRINTS_VERSION', '1.0.1' );
+define( 'HUNDRED_PRINTS_PLUGIN_FILE', __FILE__ );
 define( 'HUNDRED_PRINTS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HUNDRED_PRINTS_URL', plugin_dir_url( __FILE__ ) );
-
 /**
  * The code that runs during plugin activation.
  */

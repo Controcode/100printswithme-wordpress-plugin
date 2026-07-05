@@ -346,7 +346,7 @@ To understand this plugin architecture without getting overwhelmed, follow this 
 - **Responsibility**: Read/write to the custom database table wp_100p_generation_log.
 - **Execution Flow**: Instantiated by the Log API route when a document finishes generation on the frontend.
 - **Dependencies**: $wpdb
-- **Related Files**: pi/class-route-log.php, dmin/pages/page-analytics.php.
+- **Related Files**:  pi/class-route-log.php,  dmin/pages/page-analytics.php.
 - **Important Classes**: Hundred_Prints_Analytics_Service
 - **Important Functions**: 
   - log_generation(): Inserts a row into the log table.
@@ -358,85 +358,15 @@ To understand this plugin architecture without getting overwhelmed, follow this 
 
 ### 8.4. Data Sources (data-sources/)
 
-#### data-sources/interface-data-source.php
-- **Purpose**: Defines the contract for all data resolvers.
-- **Responsibility**: Enforce the esolve(, ) method structure.
-- **Execution Flow**: Extended by classes.
+#### data-sources/interface-variable-source.php
+- **Purpose**: Defines the contract for all variable source objects.
+- **Responsibility**: Enforces methods for returning editor fields, sanitizing mapping rules, and resolving rules at runtime.
+- **Execution Flow**: Implemented by `Hundred_Prints_Abstract_Variable_Source`.
 - **Dependencies**: None.
-- **Related Files**: All class-source-*.php files.
-- **Important Classes**: Interface_Hundred_Prints_Data_Source
-- **Important Functions**: esolve()
-- **Data Flow**: Interfaces define structure, no data flow.
+- **Important Classes**: `Hundred_Prints_Variable_Source_Interface`
+- **Important Functions**: `get_fields()`, `sanitize_rule()`, `resolve()`
 - **Architecture Layer**: Architecture Core (Interfaces)
 - **Complexity**: Easy
-- **Can I safely modify it?**: **NO**. Changing this interface breaks all existing data sources.
-
-#### data-sources/class-source-current-user.php
-- **Purpose**: Fetches data of the currently logged-in user.
-- **Responsibility**: Return user ID, display name, email, etc.
-- **Execution Flow**: Called by Payload Resolver.
-- **Dependencies**: wp_get_current_user().
-- **Important Classes**: Hundred_Prints_Source_Current_User
-- **Important Functions**: esolve()
-- **Data Flow**: WP Core User Object -> Extracted String -> Payload.
-- **Architecture Layer**: Data Source
-- **Complexity**: Easy
-- **Can I safely modify it?**: Yes. You can add new user fields here.
-
-#### data-sources/class-source-user-meta.php
-- **Purpose**: Fetches custom metadata for the current user.
-- **Responsibility**: Resolves ACF or default user meta fields.
-- **Execution Flow**: Called by Payload Resolver.
-- **Dependencies**: get_user_meta().
-- **Important Classes**: Hundred_Prints_Source_User_Meta
-- **Important Functions**: esolve()
-- **Architecture Layer**: Data Source
-- **Complexity**: Easy
-- **Can I safely modify it?**: Yes.
-
-#### data-sources/class-source-custom-fields.php
-- **Purpose**: Fetches post meta for the current page/post.
-- **Responsibility**: Resolves ACF or standard custom fields attached to get_the_ID().
-- **Execution Flow**: Called by Payload Resolver.
-- **Dependencies**: get_post_meta().
-- **Important Classes**: Hundred_Prints_Source_Custom_Fields
-- **Important Functions**: esolve()
-- **Architecture Layer**: Data Source
-- **Complexity**: Easy
-- **Can I safely modify it?**: Yes.
-
-#### data-sources/class-source-system.php
-- **Purpose**: Generates system-level variables.
-- **Responsibility**: Output current date, time, unique ID, or sequential numbers.
-- **Execution Flow**: Called by Payload Resolver.
-- **Dependencies**: None.
-- **Important Classes**: Hundred_Prints_Source_System
-- **Important Functions**: esolve()
-- **Architecture Layer**: Data Source
-- **Complexity**: Easy
-- **Can I safely modify it?**: Yes. Great place to add things like "Current Year".
-
-#### data-sources/class-source-site-settings.php
-- **Purpose**: Fetches global WordPress settings.
-- **Responsibility**: Output site title, tagline, admin email, etc.
-- **Execution Flow**: Called by Payload Resolver.
-- **Dependencies**: get_bloginfo().
-- **Important Classes**: Hundred_Prints_Source_Site_Settings
-- **Important Functions**: esolve()
-- **Architecture Layer**: Data Source
-- **Complexity**: Easy
-- **Can I safely modify it?**: Yes.
-
-#### data-sources/class-source-manual.php
-- **Purpose**: Fallback source for static string inputs.
-- **Responsibility**: Passes exactly what the user typed in the Gutenberg block settings.
-- **Execution Flow**: Called by Payload Resolver.
-- **Dependencies**: None.
-- **Important Classes**: Hundred_Prints_Source_Manual
-- **Important Functions**: esolve()
-- **Architecture Layer**: Data Source
-- **Complexity**: Easy
-- **Can I safely modify it?**: Rarely needs modification.
 
 
 ### 8.5. REST API (api/)

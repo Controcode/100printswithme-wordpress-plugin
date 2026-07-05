@@ -43,7 +43,7 @@ export default function PreviewPanel( { attributes, selectedTemplate } ) {
 						template: selectedTemplate.template_data || selectedTemplate,
 						payload: samplePayload,
 						container: sdkContainerRef.current,
-						scale: 0.5
+						scale: 1
 					});
 				} catch ( err ) {
 					console.error( '100Prints SDK Preview Error:', err );

@@ -4,45 +4,25 @@
  *
  * Coordinates resolving variable mappings to concrete data at runtime.
  *
- * @package    100Prints
+ * @package 100Prints
  */
 
 class Hundred_Prints_Payload_Resolver {
 
 	/**
-	 * Mapped instances of all registered data sources.
+	 * Variable source registry.
 	 *
-	 * @var array
+	 * @var Hundred_Prints_Variable_Source_Registry
 	 */
-	private $sources = [];
+	private $registry;
 
 	/**
 	 * Class constructor.
+	 *
+	 * @param Hundred_Prints_Variable_Source_Registry|null $registry Optional registry.
 	 */
-	public function __construct() {
-		$this->register_sources();
-	}
-
-	/**
-	 * Register data source classes.
-	 */
-	private function register_sources() {
-		require_once HUNDRED_PRINTS_PATH . 'data-sources/interface-data-source.php';
-		require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-current-user.php';
-		require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-user-meta.php';
-		require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-manual.php';
-		require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-site-settings.php';
-		require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-system.php';
-		require_once HUNDRED_PRINTS_PATH . 'data-sources/class-source-custom-fields.php';
-
-		$this->sources = [
-			'current_user'  => new Hundred_Prints_Source_Current_User(),
-			'user_meta'     => new Hundred_Prints_Source_User_Meta(),
-			'manual'        => new Hundred_Prints_Source_Manual(),
-			'site_settings' => new Hundred_Prints_Source_Site_Settings(),
-			'system'        => new Hundred_Prints_Source_System(),
-			'custom_fields' => new Hundred_Prints_Source_Custom_Fields(),
-		];
+	public function __construct( $registry = null ) {
+		$this->registry = $registry ? $registry : hundred_prints_get_variable_source_registry();
 	}
 
 	/**
@@ -59,23 +39,53 @@ class Hundred_Prints_Payload_Resolver {
 			'user_id' => get_current_user_id(),
 		];
 
-		foreach ( $variable_map as $var_name => $rule ) {
-			$source_key = isset( $rule['source'] ) ? $rule['source'] : 'manual';
-			$sub_key    = isset( $rule['sub_key'] ) ? $rule['sub_key'] : '';
-			
-			// Inject rule configuration to allow static manual fallback
-			$context['staticValue'] = isset( $rule['staticValue'] ) ? $rule['staticValue'] : '';
-			$context['rule'] = $rule;
-			$context['source'] = $source_key;
+		foreach ( $this->normalize_variable_map( $variable_map ) as $mapping ) {
+			$var_name = $mapping['key'];
+			$resolved_value = $this->registry->resolve_rule( $mapping['rule'], $context );
 
-			if ( isset( $this->sources[ $source_key ] ) ) {
-				$resolved_value = $this->sources[ $source_key ]->resolve( $sub_key, $context );
-				$payload[ $var_name ] = apply_filters( '100prints_resolve_variable_value', $resolved_value, $rule, $post_id );
-			} else {
-				$payload[ $var_name ] = apply_filters( '100prints_resolve_variable_value', '', $rule, $post_id );
-			}
+			/**
+			 * Filter the resolved variable value.
+			 *
+			 * This remains as a compatibility hook for filter-based third-party sources.
+			 *
+			 * @param mixed $resolved_value The resolved value.
+			 * @param array $rule           The mapping configuration for this variable.
+			 * @param int   $post_id        The current post ID.
+			 */
+			$payload[ $var_name ] = apply_filters( '100prints_resolve_variable_value', $resolved_value, $mapping['rule'], $post_id );
 		}
 
 		return $payload;
+	}
+
+	/**
+	 * Normalize list-shaped and associative variable maps into one iterable shape.
+	 *
+	 * @param array $variable_map Raw or sanitized variable map.
+	 * @return array
+	 */
+	private function normalize_variable_map( array $variable_map ) {
+		$normalized = [];
+		$is_list_map = array_is_list( $variable_map );
+
+		foreach ( $variable_map as $var_name => $rule ) {
+			if ( ! is_array( $rule ) ) {
+				continue;
+			}
+
+			$key = $is_list_map && isset( $rule['key'] ) ? sanitize_text_field( $rule['key'] ) : sanitize_text_field( $var_name );
+			if ( '' === $key ) {
+				continue;
+			}
+
+			$rule['key'] = $key;
+
+			$normalized[] = [
+				'key'  => $key,
+				'rule' => $rule,
+			];
+		}
+
+		return $normalized;
 	}
 }
