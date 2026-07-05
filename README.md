@@ -3,7 +3,7 @@
 > Dynamic document generation for WordPress.
 
 <p align="center">
-  <img src="demo.gif" width="700">
+  <img src="demo.gif" width="600">
 </p>
 
 
