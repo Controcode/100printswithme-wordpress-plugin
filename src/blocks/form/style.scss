@@ -1,0 +1,63 @@
+.hundredp-form-block {
+	max-width: 600px;
+}
+
+.hundredp-form-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.hundredp-form-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.hundredp-form-label {
+	font-size: 14px;
+	font-weight: 500;
+	color: #374151;
+	line-height: 1.4;
+}
+
+.hundredp-required {
+	color: #DC2626;
+	margin-left: 2px;
+}
+
+.hundredp-form-input {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #D1D5DB;
+	border-radius: 8px;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #111827;
+	background: #fff;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	box-sizing: border-box;
+}
+
+.hundredp-form-input:focus {
+	outline: none;
+	border-color: #6366F1;
+	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.hundredp-form-input::placeholder {
+	color: #9CA3AF;
+}
+
+textarea.hundredp-form-input {
+	resize: vertical;
+	min-height: 60px;
+}
+
+/* Editor preview styles */
+.hundredp-form-editor-preview {
+	padding: 20px;
+	border: 1px solid #E5E7EB;
+	border-radius: 12px;
+	background: #FAFAFA;
+}

@@ -71,7 +71,6 @@ $settings = hundred_prints_get_settings();
 			<a href="#general" class="hundredp-tab active">General</a>
 			<a href="#performance" class="hundredp-tab">Performance</a>
 			<a href="#privacy" class="hundredp-tab">Privacy</a>
-			<a href="#advanced" class="hundredp-tab">Advanced</a>
 		</nav>
 
 		<div class="hundredp-tab-content">
@@ -172,32 +171,6 @@ $settings = hundred_prints_get_settings();
 						</tr>
 					</table>
 				</section>
-
-				<!-- Tab 4: Advanced -->
-				<section id="advanced">
-					<h3 style="margin-top:0;">Advanced</h3>
-					<table class="form-table" role="presentation">
-						<tr>
-							<th scope="row"><label for="api_url_override">Custom API Base URL Override</label></th>
-							<td>
-								<input type="url" name="100p_settings[api_url_override]" id="api_url_override" value="<?php echo esc_attr( $settings['api_url_override'] ); ?>" class="large-text" placeholder="https://example.com/public/v1/wordpress" />
-								<p class="description">Optional. Leave empty to use the default 100Prints API endpoint. This is mainly for local development or staging API environments.</p>
-							</td>
-						</tr>
-						<tr>
-							<th scope="row">Debug Mode</th>
-							<td>
-								<fieldset>
-									<label for="debug_mode">
-										<input type="checkbox" name="100p_settings[debug_mode]" id="debug_mode" value="1" <?php checked( $settings['debug_mode'], true ); ?> />
-										Enable debug mode for plugin diagnostics and frontend console details
-									</label>
-								</fieldset>
-							</td>
-						</tr>
-					</table>
-				</section>
-
 				<?php submit_button( 'Save Settings', 'hundredp-btn hundredp-btn-primary' ); ?>
 			</form>
 		</div>

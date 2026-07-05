@@ -21,8 +21,11 @@ export function resolveVariables( config, formElement ) {
 			payload[key] = new Date().toLocaleDateString();
 		} else if ( source === 'system_time' || ( source === 'system' && systemField === 'current_time' ) ) {
 			payload[key] = new Date().toLocaleTimeString();
-		} else if ( source === 'system' && systemField === 'current_year' ) {
-			payload[key] = String( new Date().getFullYear() );
+		} else if ( source === 'form' ) {
+			const formFieldKey = mapping.fieldKey || mapping.key;
+			if ( window.__hundredPrintsFormValues && window.__hundredPrintsFormValues[formFieldKey] !== undefined ) {
+				payload[key] = window.__hundredPrintsFormValues[formFieldKey];
+			}
 		}
 	} );
 

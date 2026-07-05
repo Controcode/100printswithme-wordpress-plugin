@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hundredprints/form",
+	"version": "1.0.0",
+	"title": "100Prints Form",
+	"category": "design",
+	"icon": "forms",
+	"description": "Input fields that feed into the 100Prints Document block. No submit button — values are read by the Document block on Download.",
+	"attributes": {
+		"fields": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"textdomain": "100prints",
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./frontend.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

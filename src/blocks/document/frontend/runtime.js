@@ -59,8 +59,11 @@ export class RuntimeController {
 		if ( this.downloadBtn ) {
 			this.downloadBtn.addEventListener( 'click', this.handleDownload.bind( this ) );
 		}
-		if ( this.formElement && this.inlinePreviewElement ) {
-			this.formElement.addEventListener( 'input', this.debounce( this.renderInlinePreview.bind( this ), 350 ) );
+		if ( this.inlinePreviewElement ) {
+			if ( this.formElement ) {
+				this.formElement.addEventListener( 'input', this.debounce( this.renderInlinePreview.bind( this ), 350 ) );
+			}
+			document.addEventListener( 'hundredprints:form:input', this.debounce( this.renderInlinePreview.bind( this ), 350 ) );
 		}
 	}
 
@@ -94,6 +97,9 @@ export class RuntimeController {
 		this.clearError();
 
 		try {
+			// Update the inline preview card as well
+			this.renderInlinePreview();
+
 			const payload = resolveVariables( this.config, this.formElement );
 			const template = await loadTemplate( this.config.templateId );
 			await renderPreview( this.sdk, template, payload );

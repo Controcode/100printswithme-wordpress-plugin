@@ -284,6 +284,7 @@ $categories = array_unique( $categories );
 			
 			<div style="font-size: 13px; color: var(--hundredp-muted); line-height: 1.5;">
 				<p>To use this template, open any page or post in the block editor, insert the <strong>100Prints Document</strong> block, and select this template.</p>
+				<div id="hundredp-drawer-variables" style="margin-top: 16px;"></div>
 			</div>
 		</div>
 	</div>

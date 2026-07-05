@@ -10,18 +10,27 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-// Drop the custom table
 global $wpdb;
-$table_name = $wpdb->prefix . '100p_generation_log';
-$wpdb->query( "DROP TABLE IF EXISTS $table_name" );
 
-// Delete plugin options
+// Drop generation history table.
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}100p_generation_history" );
+
+// Drop legacy generation log table.
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}100p_generation_log" );
+
+// Drop legacy forms/submissions tables (if they exist from older versions).
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}100p_submission_values" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}100p_submissions" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}100p_form_fields" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}100p_forms" );
+
+// Delete plugin options.
 delete_option( '100p_settings' );
 delete_option( '100prints_api_key' );
 delete_option( '100p_template_index' );
 delete_option( '100p_last_sync_error' );
 
-// Delete template caches from options
+// Delete template caches from options.
 $options_to_delete = $wpdb->get_col(
 	$wpdb->prepare(
 		"SELECT option_name FROM $wpdb->options WHERE option_name LIKE %s",
@@ -35,7 +44,7 @@ if ( ! empty( $options_to_delete ) ) {
 	}
 }
 
-// Clear transients
+// Clear transients.
 $transients_to_delete = $wpdb->get_col(
 	$wpdb->prepare(
 		"SELECT option_name FROM $wpdb->options WHERE option_name LIKE %s",

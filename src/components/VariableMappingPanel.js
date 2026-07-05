@@ -21,6 +21,25 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 		return lookup;
 	}, {} );
 
+	const getEditorDataValue = ( source, path, defaultValue = [] ) => {
+		if ( ! source || ! source.editorData ) {
+			return defaultValue;
+		}
+
+		const parts = path.split( '.' );
+		let value = source.editorData;
+
+		for ( const part of parts ) {
+			if ( ! value || typeof value !== 'object' || ! Object.prototype.hasOwnProperty.call( value, part ) ) {
+				return defaultValue;
+			}
+
+			value = value[ part ];
+		}
+
+		return value;
+	};
+
 	const updateMapping = ( key, field, value ) => {
 		const newMapping = [ ...mapping ];
 		const existingIndex = newMapping.findIndex( ( m ) => m.key === key );
@@ -44,8 +63,32 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 	const renderField = ( variable, source, field ) => {
 		const fieldType = field.type || 'text';
 		const fieldKey = field.key || field.name;
+		const dependencies = field.optionsDependsOn ? [ field.optionsDependsOn ] : [];
 		if ( ! fieldKey ) {
 			return null;
+		}
+
+		if ( fieldType === 'select' && field.optionsSource ) {
+			const dependentKey = dependencies[ 0 ] || '';
+			const dependentValue = dependentKey ? getMappingValue( variable, dependentKey, field.defaultDependsOn || '' ) : '';
+			const rawOptions = getEditorDataValue( source, field.optionsSource, [] );
+			const options = Array.isArray( rawOptions ) ? rawOptions : [];
+
+			const resolvedOptions = dependentKey && dependentValue && Array.isArray( rawOptions ) && ! Array.isArray( rawOptions[ 0 ] )
+				? options
+				: ( dependentKey && dependentValue && rawOptions && typeof rawOptions === 'object' ? ( rawOptions[ String( dependentValue ) ] || [] ) : options );
+
+			return (
+				<SelectControl
+					key={ fieldKey }
+					label={ field.label || fieldKey }
+					value={ getMappingValue( variable, fieldKey, field.default !== undefined ? field.default : '' ) }
+					options={ [ { label: field.emptyLabel || __( 'Select...', '100prints' ), value: '' }, ...resolvedOptions ] }
+					onChange={ ( val ) => updateMapping( variable, fieldKey, val ) }
+					help={ field.help }
+					__nextHasNoMarginBottom
+				/>
+			);
 		}
 
 		if ( fieldType === 'manual' ) {
@@ -115,6 +158,7 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 				{ variables.map( ( variable ) => {
 					const source = getMappingValue( variable, 'source', 'static' );
 					const sourceDefinition = sourceLookup[ source ];
+					const sourceFields = sourceDefinition && Array.isArray( sourceDefinition.fields ) ? sourceDefinition.fields : [];
 					
 					return (
 						<div key={ variable } className="hundredp-mapping-item" style={ { 
@@ -140,7 +184,7 @@ export default function VariableMappingPanel( { variables, mapping, onChange } )
 									__nextHasNoMarginBottom
 								/>
 
-								{ sourceDefinition && Array.isArray( sourceDefinition.fields ) && sourceDefinition.fields.map( ( field ) => renderField( variable, sourceDefinition, field ) ) }
+								{ sourceFields.map( ( field ) => renderField( variable, sourceDefinition, field ) ) }
 							</div>
 						</div>
 					);

@@ -1,15 +1,17 @@
 import { loadTemplate } from './template-loader';
 
-function logGeneration( config, status = 'success' ) {
+function logGeneration( config, payload, status = 'success' ) {
 	const restUrl = window.hundredPrintsData?.restUrl || '/wp-json/100prints/v1/';
-	const payload = {
+	const bodyPayload = {
 		templateId: config.templateId,
 		templateName: config.templateName || config.templateId,
 		format: config.outputFormat || 'pdf',
+		quality: config.renderQuality || 'high',
 		status,
-		pageId: window.hundredPrintsData?.postId || 0
+		pageId: window.hundredPrintsData?.postId || 0,
+		variables: payload
 	};
-	const body = JSON.stringify( payload );
+	const body = JSON.stringify( bodyPayload );
 	const url = `${restUrl}log-generation`;
 
 	if ( navigator.sendBeacon ) {
@@ -70,5 +72,5 @@ export async function executeDownload( sdk, config, payload ) {
 		filename: filename
 	});
 
-	logGeneration( config, 'success' );
+	logGeneration( config, payload, 'success' );
 }

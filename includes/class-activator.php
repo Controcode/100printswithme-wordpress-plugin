@@ -28,26 +28,32 @@ class Hundred_Prints_Activator {
 	}
 
 	/**
-	 * Create the custom DB table for generation logs.
+	 * Create custom DB tables.
 	 */
 	private static function create_tables() {
 		global $wpdb;
-		$table_name = $wpdb->prefix . '100p_generation_log';
 		$charset_collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE $table_name (
+		$table = $wpdb->prefix . '100p_generation_history';
+		$sql = "CREATE TABLE $table (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			generation_uuid varchar(36) NOT NULL,
 			template_id varchar(255) NOT NULL,
-			template_name varchar(255) NOT NULL,
-			page_id bigint(20) unsigned NOT NULL,
-			format enum('pdf','png') NOT NULL DEFAULT 'pdf',
-			status enum('success','error') NOT NULL DEFAULT 'success',
+			template_name varchar(255) NOT NULL DEFAULT '',
 			user_id bigint(20) unsigned NULL,
+			visitor_ip varchar(45) NULL,
+			variables_json longtext NULL,
+			output_format varchar(10) NOT NULL DEFAULT 'pdf',
+			render_quality varchar(20) NOT NULL DEFAULT 'high',
+			status varchar(20) NOT NULL DEFAULT 'success',
+			page_id bigint(20) unsigned NULL DEFAULT 0,
 			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
-			KEY idx_template (template_id),
+			UNIQUE KEY idx_uuid (generation_uuid),
+			KEY idx_template_id (template_id),
+			KEY idx_status (status),
 			KEY idx_created (created_at)
-		) $charset_collate;";
+		) $charset_collate;\n";
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		dbDelta( $sql );

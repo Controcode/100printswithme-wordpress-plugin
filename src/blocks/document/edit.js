@@ -59,10 +59,16 @@ export default function Edit( { attributes, setAttributes } ) {
 
 				<PanelBody title={ __( 'Display Settings', '100prints' ) } initialOpen={ false }>
 					<ToggleControl
-						label={ __( 'Show Live Preview', '100prints' ) }
+						label={ __( 'Show Live Preview Card', '100prints' ) }
 						checked={ showPreview }
 						onChange={ ( val ) => setAttributes( { showPreview: val } ) }
 						help={ __( 'Display a configuration summary or document preview.', '100prints' ) }
+					/>
+					<ToggleControl
+						label={ __( 'Show Live Preview Button', '100prints' ) }
+						checked={ attributes.showPreviewButton }
+						onChange={ ( val ) => setAttributes( { showPreviewButton: val } ) }
+						help={ __( 'Show a button to open the preview in a modal.', '100prints' ) }
 					/>
 				</PanelBody>
 

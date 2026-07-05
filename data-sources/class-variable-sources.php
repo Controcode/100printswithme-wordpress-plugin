@@ -454,3 +454,34 @@ class Hundred_Prints_Variable_Source_Manual extends Hundred_Prints_Abstract_Vari
 		return $this->get_rule_value( $rule, [ 'staticValue', 'sub_key' ] );
 	}
 }
+
+class Hundred_Prints_Variable_Source_Form extends Hundred_Prints_Abstract_Variable_Source {
+
+	public function get_key() {
+		return 'form';
+	}
+
+	public function get_label() {
+		return 'Form Input';
+	}
+
+	public function get_fields() {
+		return [
+			[
+				'key'         => 'fieldKey',
+				'label'       => 'Field Key',
+				'type'        => 'text',
+				'placeholder' => 'e.g. name, email, phone',
+			],
+		];
+	}
+
+	/**
+	 * Server-side resolve returns empty — form values are client-side only.
+	 * The Document block's frontend JS reads form inputs directly from the DOM.
+	 */
+	public function resolve( array $rule, array $context ) {
+		return '';
+	}
+}
+

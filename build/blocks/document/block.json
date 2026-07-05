@@ -48,6 +48,10 @@
       "type": "boolean",
       "default": false
     },
+    "showPreviewButton": {
+      "type": "boolean",
+      "default": false
+    },
     "requireLogin": {
       "type": "boolean",
       "default": false

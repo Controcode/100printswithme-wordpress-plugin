@@ -145,7 +145,7 @@ ob_start();
 		<form class="hundredp-manual-inputs-form"></form>
 
 		<div class="hundredp-button-group">
-			<?php if ( $config['showPreview'] ) : ?>
+			<?php if ( ! empty( $attributes['showPreviewButton'] ) ) : ?>
 				<button class="hundredp-preview-btn <?php echo esc_attr( implode( ' ', $btn_classes ) ); ?>" type="button">
 					<?php esc_html_e( 'Preview Document', '100prints' ); ?>
 				</button>

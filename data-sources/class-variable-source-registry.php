@@ -99,6 +99,7 @@ class Hundred_Prints_Variable_Source_Registry {
 				'label'  => $source->get_label(),
 				'value'  => $source->get_key(),
 				'fields' => $source->get_fields(),
+				'editorData' => method_exists( $source, 'get_editor_data' ) ? $source->get_editor_data() : [],
 			];
 		}
 
@@ -238,6 +239,7 @@ class Hundred_Prints_Variable_Source_Registry {
 		$this->register( new Hundred_Prints_Variable_Source_Request_Context() );
 		$this->register( new Hundred_Prints_Variable_Source_Static() );
 		$this->register( new Hundred_Prints_Variable_Source_Manual(), [ 'manual_visitor_input' ] );
+		$this->register( new Hundred_Prints_Variable_Source_Form() );
 	}
 
 	/**

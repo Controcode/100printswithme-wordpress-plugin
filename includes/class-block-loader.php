@@ -80,10 +80,12 @@ class Hundred_Prints_Block_Loader {
 		// Register the block from the compiled build directory.
 		$result = register_block_type( HUNDRED_PRINTS_PATH . 'build/blocks/document' );
 		if ( is_wp_error( $result ) ) {
-			error_log( '100Prints Block Registration Error: ' . $result->get_error_message() );
+			error_log( '100Prints Block Registration Error (document): ' . $result->get_error_message() );
 		}
-		if ( ! $result ) {
-			error_log( '100Prints Block Registration Error: register_block_type returned false' );
+
+		$result_form = register_block_type( HUNDRED_PRINTS_PATH . 'build/blocks/form' );
+		if ( is_wp_error( $result_form ) ) {
+			error_log( '100Prints Block Registration Error (form): ' . $result_form->get_error_message() );
 		}
 
 		$this->add_script_dependency( 'hundredprints-document-editor-script', '100prints-sdk-compat' );

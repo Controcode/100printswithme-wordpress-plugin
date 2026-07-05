@@ -85,15 +85,34 @@
         },
         success: function (template) {
           $previewContainer.empty();
+          
+          var $variablesContainer = $('#hundredp-drawer-variables');
+          $variablesContainer.empty();
+
+          var headers = [];
+          if (template.sample_data && template.sample_data.headers && template.sample_data.headers.length) {
+            headers = template.sample_data.headers;
+          } else if (template.variables && template.variables.length) {
+            headers = template.variables;
+          }
+
+          if (headers.length > 0) {
+            var varHtml = '<h5 style="margin: 0 0 8px 0; font-size: 13px; font-weight: 600; color: var(--hundredp-fg);">Dynamic Values</h5>';
+            varHtml += '<p style="margin: 0; font-family: monospace; font-size: 12px; color: var(--hundredp-muted); line-height: 1.6;">';
+            var formattedVars = headers.map(function(h) { return '{{' + h + '}}'; });
+            varHtml += formattedVars.join(' , ');
+            varHtml += '</p>';
+            $variablesContainer.html(varHtml);
+          }
 
           if (window.WordPressSDK && window.WordPressSDK.preview) {
             // Render the preview with sample rows if available
             var samplePayload = {};
             if (template.sample_data && template.sample_data.rows && template.sample_data.rows.length) {
               samplePayload = template.sample_data.rows[0];
-            } else if (template.sample_data && template.sample_data.headers) {
+            } else if (headers.length > 0) {
               // Construct blank payload
-              template.sample_data.headers.forEach(function (h) {
+              headers.forEach(function (h) {
                 samplePayload[h] = '[' + h + ']';
               });
             }

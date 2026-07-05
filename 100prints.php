@@ -54,3 +54,12 @@ function run_hundred_prints() {
 	$plugin->run();
 }
 run_hundred_prints();
+
+add_action( 'admin_init', function() {
+	global $wpdb;
+	$table = $wpdb->prefix . '100p_generation_history';
+	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
+		require_once HUNDRED_PRINTS_PATH . 'includes/class-activator.php';
+		Hundred_Prints_Activator::activate();
+	}
+} );

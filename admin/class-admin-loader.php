@@ -46,6 +46,15 @@ class Hundred_Prints_Admin_Loader {
 
 		add_submenu_page(
 			'100prints',
+			'Generation History',
+			'Generation History',
+			'manage_options',
+			'100prints-generation-history',
+			[ $this, 'render_generation_history_page' ]
+		);
+
+		add_submenu_page(
+			'100prints',
 			'Analytics',
 			'Analytics',
 			'manage_options',
@@ -164,6 +173,10 @@ class Hundred_Prints_Admin_Loader {
 
 	public function render_templates_page() {
 		require_once HUNDRED_PRINTS_PATH . 'admin/pages/page-templates.php';
+	}
+
+	public function render_generation_history_page() {
+		require_once HUNDRED_PRINTS_PATH . 'admin/pages/page-generation-history.php';
 	}
 
 	public function render_analytics_page() {
