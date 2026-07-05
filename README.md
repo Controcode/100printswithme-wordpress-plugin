@@ -2,6 +2,11 @@
 
 > Dynamic document generation for WordPress.
 
+<p align="center">
+  <img src="demo.gif" width="700">
+</p>
+
+
 Generate personalized **Certificates**, **ID Cards**, **Badges**, **Membership Cards**, **Tickets**, and other printable documents directly from your WordPress site using Gutenberg.
 
 ---
