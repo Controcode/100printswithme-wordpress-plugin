@@ -110,7 +110,7 @@ class Hundred_Prints_Connection_Service {
 			return rtrim( $url_override, '/' );
 		}
 
-		return 'http://host.docker.internal:8000/public/v1/wordpress';
+		return 'https://api.100printswith.me/public/v1/wordpress';
 	}
 
 	/**
