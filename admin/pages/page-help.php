@@ -111,11 +111,11 @@ $diagnostics_dump = "=== 100PRINTS DOCUMENT DIAGNOSTICS ===\n" .
 				<p>For documentation, guides, or issues, please check our developer resources:</p>
 			</div>
 
-			<a href="https://100printswith.me/docs" target="_blank" class="hundredp-btn hundredp-btn-ghost hundredp-btn-full" style="justify-content:flex-start;">
+			<a href="https://100printswith.me/docs/wordpress-plugin" target="_blank" class="hundredp-btn hundredp-btn-ghost hundredp-btn-full" style="justify-content:flex-start;">
 				<i class="ph-bold ph-question"></i> View Documentation
 			</a>
 			
-			<a href="https://github.com/100prints/wordpress-plugin/issues" target="_blank" class="hundredp-btn hundredp-btn-ghost hundredp-btn-full" style="justify-content:flex-start;">
+			<a href="https://github.com/100printswithme/wordpress-plugin/issues" target="_blank" class="hundredp-btn hundredp-btn-ghost hundredp-btn-full" style="justify-content:flex-start;">
 				<i class="ph-bold ph-warning"></i> Report an Issue
 			</a>
 			
