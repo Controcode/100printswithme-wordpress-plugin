@@ -99,10 +99,17 @@ export default function PreviewPanel( { attributes, selectedTemplate } ) {
 				</div>
 			) }
 
-			<button className={ `${ buttonClasses } wp-element-button` } disabled>
-				{ buttonIcon && buttonIcon !== 'none' && <Dashicon icon={ buttonIcon } /> }
-				<span>{ buttonLabel }</span>
-			</button>
+			<div className="hundredp-button-group">
+				{ attributes.showPreviewButton && (
+					<button className={ `${ buttonClasses } hundredp-preview-btn wp-element-button` } disabled>
+						{ __( 'Preview Document', '100prints' ) }
+					</button>
+				) }
+				<button className={ `${ buttonClasses } wp-element-button` } disabled>
+					{ buttonIcon && buttonIcon !== 'none' && <Dashicon icon={ buttonIcon } /> }
+					<span>{ buttonLabel }</span>
+				</button>
+			</div>
 
 			{ ! selectedTemplate && (
 				<p className="hundredp-help-text">

@@ -27,8 +27,9 @@ export default function Edit( { attributes, setAttributes } ) {
 		} );
 	}, [] );
 
+	const preset = attributes.appearancePreset || 'inherit';
 	const blockProps = useBlockProps( {
-		className: 'wp-block-hundredprints-document'
+		className: `wp-block-hundredprints-document hp-block-document hp-appearance--${preset}`
 	} );
 
 	const variables = selectedTemplate 
