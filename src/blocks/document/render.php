@@ -66,10 +66,14 @@ if ( class_exists( 'Hundred_Prints_Template_Service' ) ) {
 	$template_data = $template_service->get_template( $template_id );
 	if ( is_array( $template_data ) ) {
 		$template_name = isset( $template_data['name'] ) ? sanitize_text_field( $template_data['name'] ) : $template_name;
-		if ( isset( $template_data['sample_data']['headers'] ) && is_array( $template_data['sample_data']['headers'] ) ) {
-			$template_variable_count = count( $template_data['sample_data']['headers'] );
-		} elseif ( isset( $template_data['variables'] ) && is_array( $template_data['variables'] ) ) {
-			$template_variable_count = count( $template_data['variables'] );
+		
+		// Unwrap cloud templates which nest the document inside 'template_data'
+		$doc = isset( $template_data['template_data'] ) ? $template_data['template_data'] : $template_data;
+		
+		if ( isset( $doc['sample_data']['headers'] ) && is_array( $doc['sample_data']['headers'] ) ) {
+			$template_variable_count = count( $doc['sample_data']['headers'] );
+		} elseif ( isset( $doc['variables'] ) && is_array( $doc['variables'] ) ) {
+			$template_variable_count = count( $doc['variables'] );
 		}
 	}
 }
@@ -121,6 +125,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 
 $button_variant = ! empty( $attributes['buttonVariant'] ) ? sanitize_key( $attributes['buttonVariant'] ) : 'primary';
 $button_width = ! empty( $attributes['buttonWidth'] ) ? sanitize_key( $attributes['buttonWidth'] ) : 'auto';
+$button_icon = ! empty( $attributes['buttonIcon'] ) && $attributes['buttonIcon'] !== 'none' ? sanitize_key( $attributes['buttonIcon'] ) : '';
 
 // Parse button width class
 $btn_classes = [ 'hundredp-block-btn' ];
@@ -168,7 +173,10 @@ ob_start();
 			<?php endif; ?>
 			
 			<button class="hundredp-download-btn <?php echo esc_attr( implode( ' ', $btn_classes ) ); ?>" type="button">
-				<?php echo esc_html( $config['buttonLabel'] ); ?>
+				<?php if ( $button_icon ) : ?>
+					<span class="dashicons dashicons-<?php echo esc_attr( $button_icon ); ?>" aria-hidden="true"></span>
+				<?php endif; ?>
+				<span><?php echo esc_html( $config['buttonLabel'] ); ?></span>
 			</button>
 		</div>
 	</div>

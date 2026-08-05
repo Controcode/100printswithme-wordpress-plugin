@@ -62,6 +62,32 @@ Map document fields dynamically from:
 3. Navigate to **100Prints** in your WordPress admin menu to configure settings or review starter templates.
 4. Add the **100Prints Document** block to any page, post, or custom post type.
 
+== Customization (CSS Guide) ==
+
+100Prints allows deep customization of the document generator block using standard CSS. If you're using the "Unstyled (Raw HTML)" appearance preset, or if you just want to override the default styles, you can target the following CSS classes in your theme's `style.css` file:
+
+**Main Block Container:**
+`div.wp-block-hundredprints-document` - The outermost wrapper for the entire block.
+`.hundredp-document-card` - The main container holding the form and buttons.
+
+**Buttons:**
+`.hundredp-button-group` - The wrapper for the download and preview buttons.
+`.hundredp-download-btn` - The main generate/download button.
+`.hundredp-preview-btn` - The inline preview button.
+
+**Form Inputs (Manual Mapping):**
+`.hundredp-manual-inputs-form` - The form container for user inputs.
+`.hundredp-manual-field` - The wrapper for individual labels and inputs.
+`.hundredp-manual-input-field` - The actual input text fields.
+
+**CSS Variables:**
+You can quickly re-theme the block by overriding its CSS variables at the block level:
+`--hundredp-accent`: The primary color used for buttons.
+`--hundredp-accent-hover`: The hover state color for buttons.
+`--hundredp-surface`: The background color of the card.
+`--hundredp-text`: The primary text color.
+`--hundredp-muted`: The color used for meta text and borders.
+
 == Frequently Asked Questions ==
 
 = Do I need an account to use 100Prints? =

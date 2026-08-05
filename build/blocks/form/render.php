@@ -21,6 +21,7 @@ $gap       = isset( $attributes['layoutGap'] ) ? $attributes['layoutGap'] : '1re
 $direction = isset( $attributes['layoutDirection'] ) ? $attributes['layoutDirection'] : 'vertical';
 
 $classes = [
+	'hundredp-form-block',
 	'hp-block-form',
 	'hp-appearance--' . $preset,
 ];

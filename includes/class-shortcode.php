@@ -12,9 +12,10 @@ class Hundred_Prints_Shortcode {
 	 */
 	public function render_shortcode( $atts ) {
 		$args = shortcode_atts( [
-			'template'     => '',
-			'button_label' => 'Download Document',
-			'show_preview' => '0',
+			'template'      => '',
+			'button_label'  => 'Download Document',
+			'button_icon'   => '',
+			'show_preview'  => '0',
 			'require_login' => '0',
 		], $atts, '100prints' );
 
@@ -82,7 +83,10 @@ class Hundred_Prints_Shortcode {
 			<?php endif; ?>
 			
 			<button class="hundredp-download-btn" type="button">
-				<?php echo esc_html( $config['buttonLabel'] ); ?>
+				<?php if ( ! empty( $args['button_icon'] ) && $args['button_icon'] !== 'none' ) : ?>
+					<span class="dashicons dashicons-<?php echo esc_attr( sanitize_key( $args['button_icon'] ) ); ?>" aria-hidden="true"></span>
+				<?php endif; ?>
+				<span><?php echo esc_html( $config['buttonLabel'] ); ?></span>
 			</button>
 		</div>
 		<?php

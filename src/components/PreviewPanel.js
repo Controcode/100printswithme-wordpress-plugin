@@ -99,6 +99,39 @@ export default function PreviewPanel( { attributes, selectedTemplate } ) {
 				</div>
 			) }
 
+			{ (() => {
+				const manualInputs = ( variableMap || [] ).filter( m => m.source === 'manual' || m.source === 'manual_visitor_input' );
+				if ( manualInputs.length === 0 ) return null;
+
+				return (
+					<form className="hundredp-manual-inputs-form" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }} onSubmit={ (e) => e.preventDefault() }>
+						{ manualInputs.map( (mapping, index) => {
+							const options = mapping.manualOptions || {};
+							const labelText = options.label || mapping.label || mapping.key;
+							const isRequired = !!(options.required || mapping.required);
+							const type = options.validation || mapping.type || 'text';
+							
+							return (
+								<div key={index} className="hundredp-manual-field">
+									<label>
+										{ labelText }
+										{ isRequired && <span style={{ color: '#dc2626' }}> *</span> }
+									</label>
+									{ type === 'textarea' ? (
+										<textarea rows="4" className="hundredp-manual-input-field" placeholder={ options.placeholder || mapping.placeholder || '' } required={ isRequired } disabled></textarea>
+									) : (
+										<input type={type} className="hundredp-manual-input-field" placeholder={ options.placeholder || mapping.placeholder || '' } required={ isRequired } disabled />
+									) }
+									{ options.helperText && (
+										<small style={{ color: '#787774', fontSize: '12px' }}>{ options.helperText }</small>
+									) }
+								</div>
+							);
+						} ) }
+					</form>
+				);
+			})() }
+
 			<div className="hundredp-button-group">
 				{ attributes.showPreviewButton && (
 					<button className={ `${ buttonClasses } hundredp-preview-btn wp-element-button` } disabled>
