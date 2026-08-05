@@ -229,16 +229,12 @@ class Hundred_Prints_Variable_Source_Registry {
 	 */
 	private function register_builtin_sources() {
 		$this->register( new Hundred_Prints_Variable_Source_Current_User() );
-		$this->register( new Hundred_Prints_Variable_Source_User_Meta() );
 		$this->register( new Hundred_Prints_Variable_Source_Post_Data() );
-		$this->register( new Hundred_Prints_Variable_Source_Post_Meta(), [ 'custom_fields' ] );
 		$this->register( new Hundred_Prints_Variable_Source_Site_Info(), [ 'site_settings' ] );
 		$this->register( new Hundred_Prints_Variable_Source_System(), [ 'system_date', 'system_time' ] );
 		$this->register( new Hundred_Prints_Variable_Source_Query_Param() );
-		$this->register( new Hundred_Prints_Variable_Source_Cookie() );
 		$this->register( new Hundred_Prints_Variable_Source_Request_Context() );
 		$this->register( new Hundred_Prints_Variable_Source_Static() );
-		$this->register( new Hundred_Prints_Variable_Source_Manual(), [ 'manual_visitor_input' ] );
 		$this->register( new Hundred_Prints_Variable_Source_Form() );
 	}
 

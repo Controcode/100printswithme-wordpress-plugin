@@ -1,5 +1,6 @@
 .wp-block-hundredprints-document,
-.wp-block-100prints-document {
+.wp-block-100prints-document,
+.hp-block-document {
 	--hundredp-surface: #ffffff;
 	--hundredp-soft: #fbfbfa;
 	--hundredp-border: #eaeaea;
@@ -10,6 +11,36 @@
 	--hundredp-danger: #9f2f2d;
 	padding: 0;
 	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+	&.hp-appearance--solid {
+		--hundredp-surface: #111827;
+		--hundredp-soft: #374151;
+		--hundredp-border: transparent;
+		--hundredp-text: #ffffff;
+		--hundredp-muted: #9ca3af;
+	}
+
+	&.hp-appearance--soft {
+		--hundredp-surface: #f3f4f6;
+		--hundredp-soft: #e5e7eb;
+		--hundredp-border: transparent;
+	}
+
+	&.hp-appearance--outline {
+		--hundredp-surface: transparent;
+		--hundredp-soft: transparent;
+		--hundredp-border: #d1d5db;
+	}
+
+	&.hp-appearance--unstyled {
+		.hundredp-document-card,
+		.hundredp-preview-summary-card,
+		.hundredp-preview-canvas {
+			background: transparent;
+			border: none;
+			padding: 0;
+		}
+	}
 
 	.hundredp-document-card {
 		width: 100%;

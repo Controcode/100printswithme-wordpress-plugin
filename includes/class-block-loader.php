@@ -100,7 +100,7 @@ class Hundred_Prints_Block_Loader {
 	private function enqueue_runtime_assets() {
 		$this->register_sdk_assets();
 		// CSS icons (Phosphor)
-		wp_enqueue_style( 'phosphor-icons', 'https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css', [], '1.4.2' );
+		wp_enqueue_style( 'phosphor-icons', HUNDRED_PRINTS_URL . 'assets/admin/vendors/phosphor-icons/css/icons.css', [], '1.4.2' );
 		wp_enqueue_style( 'dashicons' );
 
 		wp_enqueue_script( '100prints-sdk-compat' );

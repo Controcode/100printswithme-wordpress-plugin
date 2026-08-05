@@ -102,13 +102,15 @@ class Hundred_Prints_Admin_Loader {
 		}
 
 		// Google Font (Plus Jakarta Sans)
-		wp_enqueue_style( '100prints-font', 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap', [], null );
+		wp_enqueue_style( '100prints-font', HUNDRED_PRINTS_URL . 'assets/admin/vendors/plus-jakarta-sans/all.css', [], HUNDRED_PRINTS_VERSION );
 
 		// CSS icons (Phosphor)
-		wp_enqueue_style( 'phosphor-icons', 'https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.css', [], '1.4.2' );
+		wp_enqueue_style( 'phosphor-icons', HUNDRED_PRINTS_URL . 'assets/admin/vendors/phosphor-icons/css/icons.css', [], '1.4.2' );
 
 		// Custom admin styles
-		wp_enqueue_style( '100prints-admin-css', HUNDRED_PRINTS_URL . 'assets/admin/admin.css', [], filemtime( HUNDRED_PRINTS_PATH . 'assets/admin/admin.css' ) );
+		$admin_css_path = HUNDRED_PRINTS_PATH . 'assets/admin/admin.css';
+		$admin_css_ver  = file_exists( $admin_css_path ) ? filemtime( $admin_css_path ) : HUNDRED_PRINTS_VERSION;
+		wp_enqueue_style( '100prints-admin-css', HUNDRED_PRINTS_URL . 'assets/admin/admin.css', [], $admin_css_ver );
 
 		$sdk_path    = HUNDRED_PRINTS_PATH . 'assets/js/wordpress-sdk.umd.js';
 		$compat_path = HUNDRED_PRINTS_PATH . 'assets/js/sdk-compat.js';
@@ -120,7 +122,9 @@ class Hundred_Prints_Admin_Loader {
 		wp_script_add_data( '100prints-sdk-compat', 'defer', true );
 
 		// Custom admin JS
-		wp_enqueue_script( '100prints-admin-js', HUNDRED_PRINTS_URL . 'assets/admin/admin.js', [ 'jquery', '100prints-sdk-compat' ], filemtime( HUNDRED_PRINTS_PATH . 'assets/admin/admin.js' ), true );
+		$admin_js_path = HUNDRED_PRINTS_PATH . 'assets/admin/admin.js';
+		$admin_js_ver  = file_exists( $admin_js_path ) ? filemtime( $admin_js_path ) : HUNDRED_PRINTS_VERSION;
+		wp_enqueue_script( '100prints-admin-js', HUNDRED_PRINTS_URL . 'assets/admin/admin.js', [ 'jquery', '100prints-sdk-compat' ], $admin_js_ver, true );
 
 		// Localize for AJAX calls
 		wp_localize_script( '100prints-admin-js', 'hundredPrintsAdmin', [

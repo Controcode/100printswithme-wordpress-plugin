@@ -11,15 +11,49 @@
     "fields": {
       "type": "array",
       "default": []
+    },
+    "appearancePreset": {
+      "type": "string",
+      "default": "inherit"
+    },
+    "layoutDirection": {
+      "type": "string",
+      "default": "vertical"
+    },
+    "layoutGap": {
+      "type": "string",
+      "default": "1rem"
     }
   },
   "supports": {
     "html": false,
     "align": true,
+    "customClassName": true,
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true,
+      "gradients": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "fontFamily": true,
+      "fontWeight": true,
+      "fontStyle": true
+    },
     "spacing": {
       "margin": true,
-      "padding": true
-    }
+      "padding": true,
+      "blockGap": true
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true
   },
   "textdomain": "100prints",
   "editorScript": "file:./index.js",

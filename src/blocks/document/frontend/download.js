@@ -1,36 +1,34 @@
 import { loadTemplate } from './template-loader';
 
-function logGeneration( config, payload, status = 'success' ) {
-	const restUrl = window.hundredPrintsData?.restUrl || '/wp-json/100prints/v1/';
-	const bodyPayload = {
-		templateId: config.templateId,
-		templateName: config.templateName || config.templateId,
-		format: config.outputFormat || 'pdf',
-		quality: config.renderQuality || 'high',
-		status,
-		pageId: window.hundredPrintsData?.postId || 0,
-		variables: payload
-	};
-	const body = JSON.stringify( bodyPayload );
-	const url = `${restUrl}log-generation`;
-
-	if ( navigator.sendBeacon ) {
-		const blob = new Blob( [ body ], { type: 'application/json' } );
-		if ( navigator.sendBeacon( url, blob ) ) {
-			return;
+async function logGeneration( config, payload, status = 'success' ) {
+	try {
+		const restUrl = window.hundredPrintsData?.restUrl || '/wp-json/100prints/v1/';
+		const queryArgs = new URLSearchParams();
+		if ( config.expires && config.logSignature ) {
+			queryArgs.append( 'expires', config.expires );
+			queryArgs.append( 'sig', config.logSignature );
 		}
-	}
 
-	fetch( url, {
-		method: 'POST',
-		headers: {
-			'Content-Type': 'application/json'
-		},
-		body,
-		keepalive: true
-	} ).catch( err => {
-		console.warn( '100Prints generation log failed:', err );
-	} );
+		let url = `${restUrl}log-generation`;
+		if ( queryArgs.toString() ) {
+			url += url.includes( '?' ) ? `&${queryArgs.toString()}` : `?${queryArgs.toString()}`;
+		}
+
+		await fetch( url, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-WP-Nonce': window.hundredPrintsData?.nonce || ''
+			},
+			body: JSON.stringify( {
+				templateId: config.templateId,
+				payload: payload,
+				status: status
+			} )
+		} );
+	} catch ( err ) {
+		console.warn( 'Failed to log generation:', err );
+	}
 }
 
 /**
@@ -61,7 +59,7 @@ export async function executeDownload( sdk, config, payload ) {
 	}
 
 	// Fetch full template JSON for SDK
-	const template = await loadTemplate( config.templateId );
+	const template = await loadTemplate( config.templateId, config );
 
 	await sdk.generate({
 		template: template,

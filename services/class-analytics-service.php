@@ -27,7 +27,7 @@ class Hundred_Prints_Analytics_Service {
 	private function table_exists() {
 		global $wpdb;
 		$table = $this->get_table_name();
-		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
+		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) === $table;
 	}
 
 	/**
@@ -263,7 +263,7 @@ class Hundred_Prints_Analytics_Service {
 		$table = $this->get_table_name();
 		$query = "SELECT template_id, template_name, COUNT(*) as count, MAX(created_at) as last_used 
 			FROM $table 
-			GROUP BY template_id 
+			GROUP BY template_id, template_name 
 			ORDER BY count DESC";
 
 		return $wpdb->get_results( $query );

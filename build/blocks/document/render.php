@@ -8,6 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( class_exists( 'Hundred_Prints_Block_Loader' ) ) {
+	$block_loader = new Hundred_Prints_Block_Loader();
+	$block_loader->force_enqueue_frontend_assets();
+}
+
 $template_id = isset( $attributes['templateId'] ) ? sanitize_text_field( $attributes['templateId'] ) : '';
 $settings = function_exists( 'hundred_prints_get_settings' ) ? hundred_prints_get_settings() : [];
 $debug_mode = ! empty( $settings['debug_mode'] );
@@ -48,6 +53,11 @@ $config = [
 	'outputFilename' => isset( $attributes['outputFilename'] ) && $attributes['outputFilename'] !== '' ? sanitize_text_field( $attributes['outputFilename'] ) : ( $settings['filename_pattern'] ?? '{template_name}_{date}' ),
 	'variables'      => [],
 ];
+
+$expires = time() + 3600; // 1 hour expiry
+$config['expires'] = $expires;
+$config['signature'] = hash_hmac( 'sha256', $template_id . '|' . $expires . '|fetch', wp_salt( 'auth' ) );
+$config['logSignature'] = hash_hmac( 'sha256', $template_id . '|' . $expires . '|log', wp_salt( 'auth' ) );
 
 $template_name = $template_id;
 $template_variable_count = 0;
@@ -98,8 +108,14 @@ if ( class_exists( 'Hundred_Prints_Payload_Resolver' ) ) {
 	}
 }
 
+$preset = isset( $attributes['appearancePreset'] ) ? $attributes['appearancePreset'] : 'inherit';
+$classes = [
+	'hp-block-document',
+	'hp-appearance--' . $preset,
+];
+
 $wrapper_attributes = get_block_wrapper_attributes( [
-	'class' => 'wp-block-100prints-document',
+	'class' => implode( ' ', $classes ),
 	'data-hundredp-config' => wp_json_encode( $config ),
 ] );
 

@@ -9,22 +9,39 @@
   "description": "A button that generates and downloads a document using 100Prints.",
   "supports": {
     "html": false,
+    "align": true,
+    "customClassName": true,
     "color": {
-      "text": true,
       "background": true,
-      "link": true
-    },
-    "spacing": {
-      "margin": true,
-      "padding": true
+      "text": true,
+      "link": true,
+      "gradients": true
     },
     "typography": {
       "fontSize": true,
-      "lineHeight": true
+      "lineHeight": true,
+      "fontFamily": true,
+      "fontWeight": true,
+      "fontStyle": true
     },
-    "align": true
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true
   },
   "attributes": {
+    "appearancePreset": {
+      "type": "string",
+      "default": "inherit"
+    },
     "templateId": {
       "type": "string"
     },

@@ -35,9 +35,8 @@ class Hundred_Prints_Route_Analytics {
 		$analytics_service = new Hundred_Prints_Analytics_Service();
 
 		if ( $format === 'csv' ) {
-			// Trigger CSV download stream
-			$this->stream_csv_export( $analytics_service );
-			exit;
+			$csv_data = $this->generate_csv_string( $analytics_service );
+			return rest_ensure_response( [ 'csv_data' => $csv_data ] );
 		}
 
 		$data = [
@@ -52,15 +51,11 @@ class Hundred_Prints_Route_Analytics {
 	}
 
 	/**
-	 * Stream generation logs as a CSV file.
+	 * Generate generation logs as a CSV string.
 	 */
-	private function stream_csv_export( $analytics_service ) {
+	private function generate_csv_string( $analytics_service ) {
 		$logs = $analytics_service->get_all_activity_logs();
-
-		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename=100prints-generation-log-' . date( 'Y-m-d' ) . '.csv' );
-		
-		$output = fopen( 'php://output', 'w' );
+		$output = fopen( 'php://temp', 'r+' );
 		fputcsv( $output, [ 'ID', 'Date', 'Template ID', 'Template Name', 'Page ID', 'Format', 'Status', 'User ID' ] );
 
 		if ( ! empty( $logs ) ) {
@@ -78,6 +73,10 @@ class Hundred_Prints_Route_Analytics {
 			}
 		}
 		
+		rewind( $output );
+		$csv_string = stream_get_contents( $output );
 		fclose( $output );
+		
+		return $csv_string;
 	}
 }

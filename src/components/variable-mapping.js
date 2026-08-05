@@ -11,8 +11,6 @@ export default function VariableMapping( { variables, mapping, onChange } ) {
 		{ label: __( 'Post Title', '100prints' ), value: 'post_title' },
 		{ label: __( 'Post Excerpt', '100prints' ), value: 'post_excerpt' },
 		{ label: __( 'Post Author Name', '100prints' ), value: 'post_author' },
-		{ label: __( 'Post Meta (Custom Field)', '100prints' ), value: 'post_meta' },
-		{ label: __( 'User Meta (Logged In User)', '100prints' ), value: 'user_meta' },
 	];
 
 	const updateMapping = ( key, field, value ) => {
@@ -105,16 +103,6 @@ export default function VariableMapping( { variables, mapping, onChange } ) {
 									/>
 								) }
 
-								{ ( source === 'post_meta' || source === 'user_meta' ) && (
-									<TextControl
-										label={ __( 'Meta Key', '100prints' ) }
-										value={ getMappingValue( variable, 'metaKey', '' ) }
-										onChange={ ( val ) => updateMapping( variable, 'metaKey', val ) }
-										placeholder={ __( 'e.g. company_name', '100prints' ) }
-										help={ __( 'Enter the exact custom field key', '100prints' ) }
-										__nextHasNoMarginBottom
-									/>
-								) }
 							</div>
 						</div>
 					);

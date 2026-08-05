@@ -24,6 +24,37 @@ class Hundred_Prints_Route_Log {
 	 * Permission check callback.
 	 */
 	public function permission_check( $request ) {
+		$params = $request->get_json_params();
+		if ( empty( $params ) ) {
+			$params = json_decode( $request->get_body(), true );
+		}
+		
+		$template_id = isset( $params['templateId'] ) ? $params['templateId'] : '';
+		$expires     = $request->get_param( 'expires' );
+		$signature   = $request->get_param( 'sig' );
+
+		if ( empty( $template_id ) || empty( $expires ) || empty( $signature ) ) {
+			return new WP_Error( '100prints_unauthorized', 'Missing signature or template ID.', [ 'status' => 403 ] );
+		}
+
+		if ( time() > (int) $expires ) {
+			return new WP_Error( '100prints_expired', 'Request expired.', [ 'status' => 403 ] );
+		}
+
+		$expected = hash_hmac( 'sha256', $template_id . '|' . $expires . '|log', wp_salt( 'auth' ) );
+		if ( ! hash_equals( $expected, $signature ) ) {
+			return new WP_Error( '100prints_forbidden', 'Invalid signature.', [ 'status' => 403 ] );
+		}
+
+		// Rate limiting by IP
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$transient_key = '100p_limit_log_' . md5( $ip );
+		$count = (int) get_transient( $transient_key );
+		if ( $count >= 30 ) {
+			return new WP_Error( '100prints_rate_limit', 'Too many requests.', [ 'status' => 429 ] );
+		}
+		set_transient( $transient_key, $count + 1, MINUTE_IN_SECONDS );
+
 		return true;
 	}
 
@@ -49,12 +80,7 @@ class Hundred_Prints_Route_Log {
 			return new WP_Error( '100prints_bad_request', 'Missing template ID', [ 'status' => 400 ] );
 		}
 
-		$visitor_ip = '';
-		if ( isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-			$visitor_ip = sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) );
-		} elseif ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-			$visitor_ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-		}
+		$visitor_ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
 		$args = [
 			'template_id'   => $template_id,

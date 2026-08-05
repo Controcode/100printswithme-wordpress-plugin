@@ -16,8 +16,18 @@ if ( empty( $fields ) ) {
 	return;
 }
 
+$preset    = isset( $attributes['appearancePreset'] ) ? $attributes['appearancePreset'] : 'inherit';
+$gap       = isset( $attributes['layoutGap'] ) ? $attributes['layoutGap'] : '1rem';
+$direction = isset( $attributes['layoutDirection'] ) ? $attributes['layoutDirection'] : 'vertical';
+
+$classes = [
+	'hp-block-form',
+	'hp-appearance--' . $preset,
+];
+
 $wrapper_attributes = get_block_wrapper_attributes( [
-	'class' => 'hundredp-form-block',
+	'class' => implode( ' ', $classes ),
+	'style' => sprintf( '--hp-gap: %s; --hp-direction: %s;', esc_attr( $gap ), esc_attr( $direction === 'horizontal' ? 'row' : 'column' ) ),
 ] );
 
 $allowed_types = [ 'text', 'email', 'number', 'date', 'textarea', 'tel', 'url' ];

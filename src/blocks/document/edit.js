@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl } from '@wordpress/components';
+import { PanelBody, ToggleControl, SelectControl } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import TemplatePicker from '../../components/template-picker';
 import VariableMappingPanel from '../../components/VariableMappingPanel';
@@ -56,6 +56,22 @@ export default function Edit( { attributes, setAttributes } ) {
 					attributes={ attributes } 
 					setAttributes={ setAttributes } 
 				/>
+
+				<PanelBody title={ __( 'Appearance', '100prints' ) } initialOpen={ false }>
+					<SelectControl
+						label={ __( 'Appearance Preset', '100prints' ) }
+						value={ attributes.appearancePreset }
+						options={ [
+							{ label: __( 'Inherit (Theme default)', '100prints' ), value: 'inherit' },
+							{ label: __( 'Solid', '100prints' ), value: 'solid' },
+							{ label: __( 'Soft', '100prints' ), value: 'soft' },
+							{ label: __( 'Outline', '100prints' ), value: 'outline' },
+							{ label: __( 'Unstyled (Raw HTML)', '100prints' ), value: 'unstyled' },
+						] }
+						onChange={ ( val ) => setAttributes( { appearancePreset: val } ) }
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
 
 				<PanelBody title={ __( 'Display Settings', '100prints' ) } initialOpen={ false }>
 					<ToggleControl

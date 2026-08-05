@@ -23,7 +23,7 @@ class Hundred_Prints_Route_Templates {
 			[
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_template' ],
-				'permission_callback' => '__return_true',
+				'permission_callback' => [ $this, 'verify_signature' ],
 			],
 		] );
 	}
@@ -32,7 +32,35 @@ class Hundred_Prints_Route_Templates {
 	 * Permission check callback.
 	 */
 	public function get_permissions_check( $request ) {
-		return current_user_can( 'read' );
+		return current_user_can( 'edit_posts' );
+	}
+
+	/**
+	 * Verify pre-signed request signature.
+	 */
+	public function verify_signature( $request ) {
+		$template_id = $request['id'];
+		$expires     = $request->get_param( 'expires' );
+		$signature   = $request->get_param( 'sig' );
+
+		// If no signature is provided, fallback to capability check (for editor usage).
+		if ( ! $expires || ! $signature ) {
+			if ( current_user_can( 'edit_posts' ) ) {
+				return true;
+			}
+			return new WP_Error( '100prints_unauthorized', 'Missing signature.', [ 'status' => 403 ] );
+		}
+
+		if ( time() > (int) $expires ) {
+			return new WP_Error( '100prints_expired', 'Request expired.', [ 'status' => 403 ] );
+		}
+
+		$expected = hash_hmac( 'sha256', $template_id . '|' . $expires . '|fetch', wp_salt( 'auth' ) );
+		if ( ! hash_equals( $expected, $signature ) ) {
+			return new WP_Error( '100prints_forbidden', 'Invalid signature.', [ 'status' => 403 ] );
+		}
+
+		return true;
 	}
 
 	/**

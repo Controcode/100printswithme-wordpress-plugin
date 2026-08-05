@@ -34,7 +34,7 @@ delete_option( '100p_last_sync_error' );
 $options_to_delete = $wpdb->get_col(
 	$wpdb->prepare(
 		"SELECT option_name FROM $wpdb->options WHERE option_name LIKE %s",
-		'100p_template_cache_%'
+		$wpdb->esc_like( '100p_template_cache_' ) . '%'
 	)
 );
 
@@ -48,7 +48,7 @@ if ( ! empty( $options_to_delete ) ) {
 $transients_to_delete = $wpdb->get_col(
 	$wpdb->prepare(
 		"SELECT option_name FROM $wpdb->options WHERE option_name LIKE %s",
-		'_transient_100p_template_%'
+		$wpdb->esc_like( '_transient_100p_template_' ) . '%'
 	)
 );
 

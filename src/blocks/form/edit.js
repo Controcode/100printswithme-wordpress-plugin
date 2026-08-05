@@ -142,6 +142,43 @@ export default function Edit( { attributes, setAttributes } ) {
 						{ __( '+ Add Field', '100prints' ) }
 					</Button>
 				</PanelBody>
+				<PanelBody title={ __( 'Appearance', '100prints' ) } initialOpen={ false }>
+					<SelectControl
+						label={ __( 'Appearance Preset', '100prints' ) }
+						value={ attributes.appearancePreset }
+						options={ [
+							{ label: __( 'Inherit (Theme default)', '100prints' ), value: 'inherit' },
+							{ label: __( 'Solid', '100prints' ), value: 'solid' },
+							{ label: __( 'Soft', '100prints' ), value: 'soft' },
+							{ label: __( 'Outline', '100prints' ), value: 'outline' },
+							{ label: __( 'Unstyled (Raw HTML)', '100prints' ), value: 'unstyled' },
+						] }
+						onChange={ ( val ) => setAttributes( { appearancePreset: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
+						label={ __( 'Layout Direction', '100prints' ) }
+						value={ attributes.layoutDirection }
+						options={ [
+							{ label: __( 'Vertical (Stack)', '100prints' ), value: 'vertical' },
+							{ label: __( 'Horizontal (Row)', '100prints' ), value: 'horizontal' },
+						] }
+						onChange={ ( val ) => setAttributes( { layoutDirection: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
+						label={ __( 'Spacing Gap', '100prints' ) }
+						value={ attributes.layoutGap }
+						options={ [
+							{ label: __( 'Tight (0.5rem)', '100prints' ), value: '0.5rem' },
+							{ label: __( 'Normal (1rem)', '100prints' ), value: '1rem' },
+							{ label: __( 'Loose (1.5rem)', '100prints' ), value: '1.5rem' },
+							{ label: __( 'Extra Loose (2rem)', '100prints' ), value: '2rem' },
+						] }
+						onChange={ ( val ) => setAttributes( { layoutGap: val } ) }
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
 			</InspectorControls>
 
 			{ /* Editor preview */ }

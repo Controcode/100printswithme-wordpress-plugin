@@ -76,7 +76,7 @@ export class RuntimeController {
 
 		try {
 			const payload = resolveVariables( this.config, this.formElement );
-			const template = await loadTemplate( this.config.templateId );
+			const template = await loadTemplate( this.config.templateId, this.config );
 			await this.sdk.preview( {
 				template: template.template_data || template,
 				payload,
@@ -101,7 +101,7 @@ export class RuntimeController {
 			this.renderInlinePreview();
 
 			const payload = resolveVariables( this.config, this.formElement );
-			const template = await loadTemplate( this.config.templateId );
+			const template = await loadTemplate( this.config.templateId, this.config );
 			await renderPreview( this.sdk, template, payload );
 		} catch ( err ) {
 			console.error( err );

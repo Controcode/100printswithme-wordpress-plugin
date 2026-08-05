@@ -337,7 +337,7 @@
       "organization": "text",
       "date": "text",
       "certificate_id": "text",
-      "signature": "text"
+      "signature": "image"
     },
     "rows": [
       {

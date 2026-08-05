@@ -1,15 +1,30 @@
 <?php
 /**
- * Plugin Name: 100Prints Document
+ * Plugin Name: 100Prints
  * Plugin URI:  https://100printswith.me
  * Description: Generate personalized certificates, ID cards, tickets and PDFs directly from your WordPress site.
  * Version:     1.0.1
  * Author:      100PrintsWithMe
+ * License:     GPL-2.0+
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: 100prints
  * Domain Path: /languages
  * Requires at least: 6.3
  * Requires PHP: 8.1
- 
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
 // If this file is called directly, abort.
@@ -55,11 +70,3 @@ function run_hundred_prints() {
 }
 run_hundred_prints();
 
-add_action( 'admin_init', function() {
-	global $wpdb;
-	$table = $wpdb->prefix . '100p_generation_history';
-	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
-		require_once HUNDRED_PRINTS_PATH . 'includes/class-activator.php';
-		Hundred_Prints_Activator::activate();
-	}
-} );

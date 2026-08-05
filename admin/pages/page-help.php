@@ -19,7 +19,7 @@ $sdk_path = HUNDRED_PRINTS_PATH . 'assets/js/wordpress-sdk.umd.js';
 $sdk_status = file_exists( $sdk_path ) ? '✓ Present' : '✗ Missing';
 
 // Check DB Table
-$table_name = $wpdb->prefix . '100p_generation_log';
+$table_name = $wpdb->prefix . '100p_generation_history';
 $db_status = $wpdb->get_var( "SHOW TABLES LIKE '$table_name'" ) === $table_name ? '✓ Present' : '✗ Missing';
 
 // Check OpenSSL

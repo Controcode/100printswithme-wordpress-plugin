@@ -247,6 +247,7 @@ class Hundred_Prints_Generation_History_List_Table extends WP_List_Table {
 		// Bulk delete.
 		$ids = isset( $_REQUEST['generation_id'] ) ? array_map( 'absint', (array) $_REQUEST['generation_id'] ) : [];
 		if ( ! empty( $ids ) ) {
+			check_admin_referer( 'bulk-generations' );
 			$this->service->bulk_delete( $ids );
 		}
 	}

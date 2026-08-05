@@ -5,7 +5,9 @@
 import { RuntimeController } from './frontend/runtime';
 
 document.addEventListener( 'DOMContentLoaded', () => {
-	const blocks = document.querySelectorAll( '.wp-block-100prints-document' );
+	// The block name 'hundredprints/document' generates class 'wp-block-hundredprints-document'.
+	// Also query the legacy '.wp-block-100prints-document' used by the shortcode for compatibility.
+	const blocks = document.querySelectorAll( '.wp-block-hundredprints-document, .wp-block-100prints-document' );
 
 	if ( blocks.length === 0 ) {
 		return;
