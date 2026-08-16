@@ -24,8 +24,15 @@ class Hundred_Prints_Route_Resolve {
 	 * Permission check callback.
 	 */
 	public function permission_check( $request ) {
-		// Nonce check is handled by WordPress REST framework automatically if cookie auth is used
-		return current_user_can( 'read' );
+		$params  = $request->get_json_params();
+		$post_id = isset( $params['postId'] ) ? absint( $params['postId'] ) : 0;
+
+		if ( ! $post_id ) {
+			// No specific post context — require at least edit_posts capability.
+			return current_user_can( 'edit_posts' );
+		}
+
+		return current_user_can( 'edit_post', $post_id );
 	}
 
 	/**

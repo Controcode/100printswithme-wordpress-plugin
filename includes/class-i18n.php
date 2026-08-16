@@ -9,12 +9,11 @@ class Hundred_Prints_i18n {
 
 	/**
 	 * Load the plugin textdomain for translation.
+	 *
+	 * Note: WordPress.org handles translation loading automatically for hosted plugins
+	 * since WP 4.6. Manual load_plugin_textdomain() is no longer needed.
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain(
-			'100prints',
-			false,
-			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
-		);
+		// Handled automatically by WordPress core for WordPress.org-hosted plugins.
 	}
 }

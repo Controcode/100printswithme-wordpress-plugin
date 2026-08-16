@@ -186,9 +186,12 @@ class Hundred_Prints_Template_Service {
 
 		// Clear stale/corrupted template detail cache during sync
 		foreach ( $templates as $t ) {
-			$t_id = $t['id'];
-			delete_option( "100p_template_cache_{$t_id}" );
-			delete_transient( "100p_template_{$t_id}" );
+			$t_id = isset( $t['id'] ) ? sanitize_key( $t['id'] ) : '';
+			if ( '' === $t_id ) {
+				continue;
+			}
+			delete_option( '100p_template_cache_' . $t_id );
+			delete_transient( '100p_template_' . $t_id );
 		}
 
 		return [ 'count' => count( $index ) ];

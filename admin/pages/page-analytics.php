@@ -30,17 +30,41 @@ $y_max = max( $actual_max, 10 );
 if ( $y_max > 10 ) {
     $y_max = ceil( $y_max / 10 ) * 10; 
 }
+
+// Register the downloadAnalyticsCSV function via WP enqueue system.
+$export_data_json = wp_json_encode( $export_activity );
+$analytics_inline_js = "
+function downloadAnalyticsCSV() {
+    var rawData = {$export_data_json};
+    if (!rawData || rawData.length === 0) {
+        alert('No analytics data available to export yet.');
+        return;
+    }
+    var csvString = 'Date & Time,Template Name,Template ID,Status\\n';
+    rawData.forEach(function(row) {
+        var date   = '\"' + row.created_at + '\"';
+        var name   = '\"' + (row.template_name ? row.template_name.replace(/\"/g, '\"\"') : 'Unknown') + '\"';
+        var id     = '\"' + row.template_id + '\"';
+        var status = '\"' + row.status.toUpperCase() + '\"';
+        csvString += date + ',' + name + ',' + id + ',' + status + '\\n';
+    });
+    var blob = new Blob(['\\ufeff' + csvString], { type: 'text/csv;charset=utf-8;' });
+    var url  = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    var today = new Date().toISOString().split('T')[0];
+    link.setAttribute('download', '100prints-analytics-' + today + '.csv');
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+";
+wp_add_inline_script( '100prints-admin-js', $analytics_inline_js );
 ?>
 
-<style>
-	.hundredp-chart-bar { transition: background 150ms ease, opacity 150ms ease; opacity: 0.85; }
-	.hundredp-chart-bar:hover { background: #0284C7 !important; opacity: 1; }
-	.hundredp-table-row { transition: background 150ms ease; }
-	.hundredp-table-row:hover { background: #F8FAFC; }
-    /* Tooltip styling for native title attribute isn't possible, but we ensure bars have pointer cursor */
-</style>
-
 <div class="wrap hundredp-wrap" style="background: #F8FAFC; min-height: 100vh; padding-bottom: 60px;">
+
 	<?php
 	$args = [ 'title' => 'Analytics' ];
 	require HUNDRED_PRINTS_PATH . 'admin/partials/header.php';
@@ -233,49 +257,4 @@ if ( $y_max > 10 ) {
 			</div>
 		</div>
 	</div>
-</div>
-<script>
-function downloadAnalyticsCSV() {
-    // 1. Grab the raw log data passed securely from PHP to JS
-    const rawData = <?php echo wp_json_encode( $export_activity ); ?>;
-    
-    if (!rawData || rawData.length === 0) {
-        alert("No analytics data available to export yet.");
-        return;
-    }
-
-    // 2. Build the CSV Headers
-    let csvString = "Date & Time,Template Name,Template ID,Status\n";
-
-    // 3. Loop through data and build rows securely
-    rawData.forEach(function(row) {
-        // Wrap fields in double quotes to prevent commas in names from breaking columns
-        let date     = `"${row.created_at}"`;
-        // Replace inner quotes with double-quotes to escape them in CSV
-        let name     = `"${row.template_name ? row.template_name.replace(/"/g, '""') : 'Unknown'}"`;
-        let id       = `"${row.template_id}"`;
-        let status   = `"${row.status.toUpperCase()}"`;
-        
-        csvString += `${date},${name},${id},${status}\n`;
-    });
-
-    // 4. Create a Blob with UTF-8 BOM so Excel reads it perfectly
-    const blob = new Blob(["\ufeff" + csvString], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    
-    // 5. Create a hidden link and trigger the download
-    const link = document.createElement("a");
-    link.href = url;
-    
-    // Set filename with current date (e.g. 100prints-analytics-2026-07-02.csv)
-    const today = new Date().toISOString().split('T')[0];
-    link.setAttribute("download", `100prints-analytics-${today}.csv`);
-    
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    
-    // Clean up
-    document.body.removeChild(link);
-}
-</script>
+</div>

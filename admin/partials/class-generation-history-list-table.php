@@ -246,8 +246,9 @@ class Hundred_Prints_Generation_History_List_Table extends WP_List_Table {
 
 		// Single delete.
 		if ( isset( $_REQUEST['id'] ) && isset( $_REQUEST['_wpnonce'] ) ) {
-			$id = absint( $_REQUEST['id'] );
-			if ( wp_verify_nonce( $_REQUEST['_wpnonce'], 'delete_generation_' . $id ) ) {
+			$id    = absint( $_REQUEST['id'] );
+			$nonce = sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) );
+			if ( $nonce && wp_verify_nonce( $nonce, 'delete_generation_' . $id ) ) {
 				$this->service->delete_record( $id );
 			}
 			return;

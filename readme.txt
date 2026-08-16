@@ -1,5 +1,5 @@
 === 100Prints ===
-Contributors: 100printswithme
+Contributors: controcode
 Tags: pdf, certificate, id card, document generator, gutenberg
 Requires at least: 6.3
 Tested up to: 7.0
@@ -8,96 +8,145 @@ Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Generate personalized certificates, ID cards, tickets, and PDFs directly from your WordPress site using Gutenberg.
+Generate personalized certificates, ID cards, tickets, badges, and other documents directly from your WordPress site using Gutenberg.
 
 == Description ==
 
-Generate personalized **Certificates**, **ID Cards**, **Event Badges**, **Membership Cards**, **Tickets**, and other printable documents directly from your WordPress site using a native Gutenberg block.
+100Prints lets you add personalized document generation to your WordPress website using native Gutenberg blocks.
 
-100Prints is a powerful document generation engine built specifically for WordPress. Whether you run an online learning platform, manage events, issue membership credentials, or need automated PDF certificates, 100Prints makes design and distribution seamless.
+Visitors can enter their details, preview their personalized document, and download it directly from your website.
 
-Design once. Generate thousands. Render entirely in the browser.
+Create certificates, ID cards, event badges, membership cards, tickets, and other printable documents without manually preparing each document.
+
+Design once. Generate thousands. Render documents directly in the visitor's browser.
 
 = Key Features =
-* **Native Gutenberg Block:** Seamlessly embed certificate or card generators anywhere on your site using the Block Editor.
-* **Browser-Side PDF Rendering:** All PDF and PNG generation occurs 100% in the visitor's browser using a high-performance JavaScript SDK. Your WordPress server stays fast and secure with zero CPU overhead.
-* **Smart Variable Mapping:** Automatically populate document fields dynamically from WordPress Current User, Post Data, System Values, URL Parameters, Visitor Form Inputs, or Static Values.
-* **Bundled Starter Templates:** Comes with 5 ready-to-use professional templates out of the box (Certificates, Badges, ID Cards, Membership Cards, and more).
-* **Generation History & Audit Logs:** Keep track of generated documents, timestamps, and formats for complete administrative reporting.
-* **Extensible Architecture:** Developers can easily register custom variable sources using PHP filters.
+
+* **Native Gutenberg Blocks:** Add document generation to pages, posts, and custom post types using the WordPress Block Editor.
+* **Browser-Side Rendering:** Documents are rendered directly in the visitor's browser using the bundled JavaScript rendering engine.
+* **Smart Variable Mapping:** Populate document fields dynamically from WordPress data, URL parameters, visitor form inputs, system values, or static values.
+* **Bundled Starter Templates:** Includes 5 ready-to-use starter templates for certificates, badges, ID cards, membership cards, and similar documents.
+* **Generation History & Audit Logs:** Review generation records including status, format, template, timestamps, and other generation information.
+* **Flexible Layout:** Form and document blocks can be placed independently so you can build custom document-generation pages.
+* **Extensible Architecture:** Developers can register custom variable sources using PHP filters.
 
 = 3rd-Party Service Disclosure =
 
-This plugin can optionally connect to the **100Prints Cloud Platform** to synchronize custom cloud-designed templates and manage account licenses.
+100Prints can optionally connect to the **100PrintsWithMe Platform** to access and synchronize custom templates created on the 100Prints design platform.
 
 * **Service Name:** 100Prints Cloud Platform
-* **Service Domain:** `https://api.100printswith.me` and `https://100printswith.me`
-* **Purpose:** Fetching cloud template JSON design definitions, validating connection status, and syncing updated document templates.
-* **Terms of Service:** [https://100printswith.me/terms](https://100printswith.me/terms)
-* **Privacy Policy:** [https://100printswith.me/privacy](https://100printswith.me/privacy)
+* **Service Domain:** https://api.100printswith.me and https://100printswith.me
+* **Purpose:** Fetching cloud template definitions, validating the connected account, and synchronizing custom templates.
+* **Terms of Service:** https://100printswith.me/terms
+* **Privacy Policy:** https://100printswith.me/privacy
 
-*Note: Connecting an account is completely optional. The plugin includes 5 bundled templates that function 100% offline without any external service connection.*
+Connecting an account is optional. The plugin includes 5 bundled starter templates that can be used without connecting an external account.
 
-= Bundled Starter Templates =
-1. **Professional Certificate of Achievement** (Great for online courses & training)
-2. **Volunteer Appreciation Certificate** (Ideal for non-profits & community events)
-3. **Event & Conference Badge** (Perfect for summits & workshops)
-4. **Employee / Student ID Card** (Ideal for institutions)
-5. **VIP Membership Card** (Great for clubs & exclusive memberships)
+== Bundled Starter Templates ==
 
-= Dynamic Variable Sources =
-Map document fields dynamically from:
-* Current User (Name, Email, Display Name, Registered Date)
-* Post / Page Data (Post Title, ID, Date, Author)
-* Site Information (Site Title, Tagline, URL)
-* System Values (Current Date, Current Time)
+1. **Professional Certificate of Achievement** - Great for online courses and training.
+2. **Volunteer Appreciation Certificate** - Ideal for non-profits and community events.
+3. **Event & Conference Badge** - Perfect for summits and workshops.
+4. **Employee / Student ID Card** - Ideal for institutions.
+5. **VIP Membership Card** - Great for clubs and membership programs.
+
+== Dynamic Variable Sources ==
+
+Document fields can be populated dynamically from:
+
+* Current User - Name, Email, Display Name, Registered Date
+* Post / Page Data - Post Title, ID, Date, Author
+* Site Information - Site Title, Tagline, URL
+* System Values - Current Date, Current Time
 * URL Query Parameters
-* Visitor Form Inputs (Custom input fields fillable on frontend)
+* Visitor Form Inputs - Custom fields entered by visitors on the frontend
 * Static Text Values
 
 == Installation ==
 
-1. Upload the `100prints` plugin folder to the `/wp-content/plugins/` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the 'Plugins' screen in WordPress.
-3. Navigate to **100Prints** in your WordPress admin menu to configure settings or review starter templates.
-4. Add the **100Prints Document** block to any page, post, or custom post type.
+1. Install 100Prints from the WordPress Plugins screen, or upload the `100prints` plugin folder to `/wp-content/plugins/`.
+2. Activate the plugin through the **Plugins** screen.
+3. Open **100Prints** from the WordPress admin menu.
+4. Choose a starter template or connect your 100PrintsWithMe account to access custom templates.
+5. Add the **100Prints Document** and **100Prints Form** blocks to a page, post, or custom post type.
+6. Configure your template, variables, and visitor inputs.
+7. Publish the page so visitors can generate and download personalized documents.
 
-== Customization (CSS Guide) ==
+== Customization ==
 
-100Prints allows deep customization of the document generator block using standard CSS. If you're using the "Unstyled (Raw HTML)" appearance preset, or if you just want to override the default styles, you can target the following CSS classes in your theme's `style.css` file:
+100Prints supports Gutenberg's native styling controls and custom CSS classes for advanced customization.
 
-**Main Block Container:**
-`div.wp-block-hundredprints-document` - The outermost wrapper for the entire block.
-`.hundredp-document-card` - The main container holding the form and buttons.
+Common CSS selectors include:
 
-**Buttons:**
-`.hundredp-button-group` - The wrapper for the download and preview buttons.
-`.hundredp-download-btn` - The main generate/download button.
-`.hundredp-preview-btn` - The inline preview button.
+* `.wp-block-hundredprints-document`
+* `.hundredp-document-card`
+* `.hundredp-button-group`
+* `.hundredp-download-btn`
+* `.hundredp-preview-btn`
+* `.hundredp-manual-inputs-form`
+* `.hundredp-manual-field`
+* `.hundredp-manual-input-field`
 
-**Form Inputs (Manual Mapping):**
-`.hundredp-manual-inputs-form` - The form container for user inputs.
-`.hundredp-manual-field` - The wrapper for individual labels and inputs.
-`.hundredp-manual-input-field` - The actual input text fields.
+The plugin also exposes CSS custom properties for advanced theme customization, including:
 
-**CSS Variables:**
-You can quickly re-theme the block by overriding its CSS variables at the block level:
-`--hundredp-accent`: The primary color used for buttons.
-`--hundredp-accent-hover`: The hover state color for buttons.
-`--hundredp-surface`: The background color of the card.
-`--hundredp-text`: The primary text color.
-`--hundredp-muted`: The color used for meta text and borders.
+* `--hundredp-accent`
+* `--hundredp-accent-hover`
+* `--hundredp-surface`
+* `--hundredp-text`
+* `--hundredp-muted`
+
+For complete styling examples and customization guidance:
+
+https://100printswith.me/docs/wordpress/styling
 
 == Frequently Asked Questions ==
 
 = Do I need an account to use 100Prints? =
-No account is required. You can generate documents immediately out of the box using the included offline starter templates. Connecting a free 100Prints account allows you to sync custom cloud templates created on the 100Prints design platform.
+
+No account is required for the bundled starter templates. Visitors can generate and download personalized documents without creating a WordPress account.
+
+A 100PrintsWithMe account can optionally be connected to access custom templates created on the 100Prints design platform.
+
+= Can anonymous visitors download documents? =
+
+Yes. 100Prints supports public document-generation pages where visitors can enter their information and generate or download personalized documents without logging into WordPress.
 
 = How are PDFs generated without slowing down my server? =
-Unlike traditional PDF plugins that rely on heavy PHP libraries (like TCPDF or Dompdf) which cause high CPU and memory usage, 100Prints renders PDFs entirely in the user's web browser using client-side Web APIs.
+
+100Prints renders supported documents in the visitor's browser using the bundled JavaScript rendering engine. This avoids server-side PDF rendering for the document generation workflow.
 
 = Is user data kept private? =
-Yes. Document generation happens locally in the visitor's browser. Personal data mapped into document fields is never sent to external servers for document rendering.
+
+Document rendering takes place in the visitor's browser. Personal data used to populate document fields is not sent to external servers for document rendering.
+
+Depending on the site's configuration, generation metadata such as request status, template information, or visitor IP address may be recorded for generation history and abuse prevention.
+
+= Can I use custom templates? =
+
+Yes. Create custom templates on the 100PrintsWithMe platform, then connect your account using an API key to access those templates from WordPress.
+
+== Source Code and Build Process ==
+
+The full human-readable source code and build tools for this plugin are publicly available at:
+
+https://github.com/Controcode/100printswithme-wordpress-plugin
+
+The source files for the Gutenberg blocks are also included in the plugin package under the `src/` directory.
+
+To rebuild the production assets:
+
+1. Install Node.js 18 or later and npm.
+2. Run `npm install` in the plugin directory.
+3. Run `npm run build`.
+
+The build process uses `@wordpress/scripts` to compile the source files into production assets in the `build/` directory.
+
+= Third-Party Bundled Assets =
+
+* **Konva** - MIT License - https://github.com/konvajs/konva
+* **jsPDF** - MIT License - https://github.com/parallax/jsPDF
+* **Phosphor Icons** - MIT License - https://github.com/phosphor-icons/phosphor-icons
+* **Plus Jakarta Sans** - SIL Open Font License 1.1 - https://github.com/google/fonts
 
 == Screenshots ==
 
@@ -108,12 +157,14 @@ Yes. Document generation happens locally in the visitor's browser. Personal data
 == Changelog ==
 
 = 1.0.1 =
-* Initial public release on WordPress.org.
-* Added pre-signed HMAC authentication for REST API endpoints.
-* Added 5 bundled offline starter templates.
-* Added native Gutenberg Document & Form blocks.
+* Initial release.
+* Added pre-signed HMAC authentication for protected REST API requests.
+* Added five bundled starter templates.
+* Added native Gutenberg Document and Form blocks.
+* Added browser-side document rendering and download support.
+* Added dynamic variable mapping from WordPress data and visitor inputs.
 
 == Upgrade Notice ==
 
 = 1.0.1 =
-Initial public release.
+Initial release of 100Prints for WordPress.

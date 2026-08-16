@@ -112,6 +112,31 @@ class Hundred_Prints_Admin_Loader {
 		$admin_css_ver  = file_exists( $admin_css_path ) ? filemtime( $admin_css_path ) : HUNDRED_PRINTS_VERSION;
 		wp_enqueue_style( '100prints-admin-css', HUNDRED_PRINTS_URL . 'assets/admin/admin.css', [], $admin_css_ver );
 
+		// Analytics page — inline CSS for chart bars and table rows
+		if ( stripos( $hook, '100prints-analytics' ) !== false ) {
+			$analytics_css = '
+				.hundredp-chart-bar { transition: background 150ms ease, opacity 150ms ease; opacity: 0.85; }
+				.hundredp-chart-bar:hover { background: #0284C7 !important; opacity: 1; }
+				.hundredp-table-row { transition: background 150ms ease; }
+				.hundredp-table-row:hover { background: #F8FAFC; }
+			';
+			wp_add_inline_style( '100prints-admin-css', $analytics_css );
+		}
+
+		// Settings page — inline CSS for the tab system
+		if ( stripos( $hook, '100prints-settings' ) !== false ) {
+			$settings_css = '
+				.hundredp-tabs { display: flex; flex-direction: column; }
+				.hundredp-tab-nav { display: flex; border-bottom: 1px solid var(--hundredp-border); background: var(--hundredp-surface); padding: 0 28px; gap: 16px; }
+				.hundredp-tab { padding: 16px 8px; font-size: 13px; font-weight: 500; color: var(--hundredp-muted); text-decoration: none; border-bottom: 2px solid transparent; cursor: pointer; line-height: 1; }
+				.hundredp-tab:hover { color: var(--hundredp-text); }
+				.hundredp-tab.active { color: var(--hundredp-accent); border-bottom-color: var(--hundredp-accent); font-weight: 600; }
+				.hundredp-tab-content { padding: 28px; }
+				.hundredp-tab-content section { display: none; }
+			';
+			wp_add_inline_style( '100prints-admin-css', $settings_css );
+		}
+
 		$sdk_path    = HUNDRED_PRINTS_PATH . 'assets/js/wordpress-sdk.umd.js';
 		$compat_path = HUNDRED_PRINTS_PATH . 'assets/js/sdk-compat.js';
 
