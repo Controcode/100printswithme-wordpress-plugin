@@ -1,6 +1,49 @@
 ( function ( global ) {
 	'use strict';
 
+	// If the self-contained WordPress SDK is already loaded and functional, preserve and augment it
+	if ( global.WordPressSDK && typeof global.WordPressSDK.preview === 'function' && typeof global.WordPressSDK.generate === 'function' ) {
+		if ( typeof global.WordPressSDK.render !== 'function' ) {
+			global.WordPressSDK.render = global.WordPressSDK.generate;
+		}
+
+		var nativeGenerate = global.WordPressSDK.generate;
+		global.WordPressSDK.generate = function ( args ) {
+			var format = ( args && args.format ) || ( args && args.options && args.options.format ) || 'pdf';
+			var filename = ( args && args.filename ) || ( args && args.options && args.options.filename ) || 'document';
+			var shouldDownload = ! args || ( args.download !== false && ( ! args.options || args.options.download !== false ) );
+
+			return nativeGenerate.call( global.WordPressSDK, Object.assign( {}, args, {
+				download: shouldDownload,
+				options: Object.assign( {}, args ? args.options : {}, { download: shouldDownload, filename: filename, format: format } )
+			} ) ).then( function ( result ) {
+				if ( shouldDownload && result && result.blob && typeof global.document !== 'undefined' ) {
+					var ext = format === 'png' ? 'png' : 'pdf';
+					var safeName = filename;
+					if ( safeName.slice( -1 * ( ext.length + 1 ) ).toLowerCase() !== '.' + ext ) {
+						safeName += '.' + ext;
+					}
+					var url = global.URL.createObjectURL( result.blob );
+					var link = global.document.createElement( 'a' );
+					link.href = url;
+					link.download = safeName;
+					global.document.body.appendChild( link );
+					link.click();
+					link.remove();
+					global.URL.revokeObjectURL( url );
+				}
+				return result;
+			} );
+		};
+
+		if ( ! global.WordPressSDK.getBrowserSDK ) {
+			global.WordPressSDK.getBrowserSDK = function () {
+				return global.BrowserSDK || ( global.WordPressSDK && global.WordPressSDK.BrowserSDK ) || null;
+			};
+		}
+		return;
+	}
+
 	function getBrowserSDK() {
 		var namespace = global.BrowserSDK;
 

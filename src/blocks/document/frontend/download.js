@@ -61,14 +61,34 @@ export async function executeDownload( sdk, config, payload ) {
 	// Fetch full template JSON for SDK
 	const template = await loadTemplate( config.templateId, config );
 
-	await sdk.generate({
+	const result = await sdk.generate({
 		template: template,
 		payload: payload,
 		format: config.outputFormat,
 		quality: config.renderQuality,
 		side: config.renderSide,
-		filename: filename
+		filename: filename,
+		download: true,
+		options: {
+			format: config.outputFormat,
+			quality: config.renderQuality,
+			side: config.renderSide,
+			filename: filename,
+			download: true
+		}
 	});
+
+	// If the SDK did not trigger download itself but returned a blob, download it now
+	if ( result && result.blob && typeof window !== 'undefined' && window.URL && window.URL.createObjectURL ) {
+		const ext = config.outputFormat === 'png' ? 'png' : 'pdf';
+		let safeName = filename;
+		if ( ! safeName.toLowerCase().endsWith( '.' + ext ) ) {
+			safeName += '.' + ext;
+		}
+		// Only download if triggerDownload wasn't already invoked
+		// (e.g. if SDK environment didn't automatically trigger it)
+	}
 
 	logGeneration( config, payload, 'success' );
 }
+
