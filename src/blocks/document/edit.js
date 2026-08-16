@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl, SelectControl } from '@wordpress/components';
+import { PanelBody, ToggleControl, SelectControl, ColorPalette } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import TemplatePicker from '../../components/template-picker';
 import VariableMappingPanel from '../../components/VariableMappingPanel';
@@ -72,6 +72,25 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( val ) => setAttributes( { appearancePreset: val } ) }
 						__nextHasNoMarginBottom
 					/>
+					<div style={{ marginTop: '16px' }}>
+						<label style={{ display: 'block', fontSize: '11px', fontWeight: 500, textTransform: 'uppercase', marginBottom: '8px', color: '#1e1e1e' }}>
+							{ __( 'Button Color', '100prints' ) }
+						</label>
+						<ColorPalette
+							colors={[
+								{ name: 'Blue', color: '#0369a1' },
+								{ name: 'Red', color: '#dc2626' },
+								{ name: 'Green', color: '#16a34a' },
+								{ name: 'Yellow', color: '#ca8a04' },
+								{ name: 'Purple', color: '#7e22ce' },
+								{ name: 'Pink', color: '#db2777' },
+								{ name: 'Gray', color: '#4b5563' },
+								{ name: 'Black', color: '#000000' }
+							]}
+							value={ attributes.buttonColor }
+							onChange={ ( val ) => setAttributes( { buttonColor: val } ) }
+						/>
+					</div>
 				</PanelBody>
 
 				<PanelBody title={ __( 'Display Settings', '100prints' ) } initialOpen={ false }>

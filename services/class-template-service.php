@@ -147,15 +147,7 @@ class Hundred_Prints_Template_Service {
 			'timeout' => 20,
 		] );
 
-		$debug_mode = ! empty( hundred_prints_get_settings()['debug_mode'] );
-		if ( $debug_mode ) {
-			error_log( "100Prints: Sync response = " . print_r( $response, true ) . "\n", 3, HUNDRED_PRINTS_PATH . 'debug.log' );
-		}
-
 		if ( is_wp_error( $response ) ) {
-			if ( $debug_mode ) {
-				error_log( "100Prints: Sync failed with WP_Error: " . $response->get_error_message() . "\n", 3, HUNDRED_PRINTS_PATH . 'debug.log' );
-			}
 			update_option( '100p_last_sync_error', $response->get_error_message() );
 			return [ 'error' => 'Sync failed: ' . $response->get_error_message() ];
 		}
@@ -163,9 +155,6 @@ class Hundred_Prints_Template_Service {
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( $status !== 200 ) {
 			$msg = 'Sync failed with API status ' . $status;
-			if ( $debug_mode ) {
-				error_log( "100Prints: Sync failed with status " . $status . ". Response body: " . wp_remote_retrieve_body( $response ) . "\n", 3, HUNDRED_PRINTS_PATH . 'debug.log' );
-			}
 			update_option( '100p_last_sync_error', $msg );
 			return [ 'error' => $msg ];
 		}

@@ -57,6 +57,10 @@
       "type": "string",
       "default": "Download Document"
     },
+    "buttonColor": {
+      "type": "string",
+      "default": ""
+    },
     "buttonIcon": {
       "type": "string",
       "default": "download"

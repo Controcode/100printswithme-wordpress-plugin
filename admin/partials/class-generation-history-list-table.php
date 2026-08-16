@@ -120,8 +120,8 @@ class Hundred_Prints_Generation_History_List_Table extends WP_List_Table {
 		}
 
 		global $wpdb;
-		$table = $wpdb->prefix . '100p_generation_history';
-		$templates = $wpdb->get_results( "SELECT DISTINCT template_id, template_name FROM $table ORDER BY template_name ASC" );
+		$table = esc_sql( $wpdb->prefix . '100p_generation_history' );
+		$templates = $wpdb->get_results( "SELECT DISTINCT template_id, template_name FROM {$table} ORDER BY template_name ASC", OBJECT );
 		$current_template = isset( $_REQUEST['filter_template'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['filter_template'] ) ) : '';
 		$current_status   = isset( $_REQUEST['filter_status'] ) ? sanitize_key( wp_unslash( $_REQUEST['filter_status'] ) ) : '';
 		?>
@@ -146,7 +146,7 @@ class Hundred_Prints_Generation_History_List_Table extends WP_List_Table {
 
 	public function prepare_items() {
 		global $wpdb;
-		$table = $wpdb->prefix . '100p_generation_history';
+		$table = esc_sql( $wpdb->prefix . '100p_generation_history' );
 
 		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
 			$this->items = [];
@@ -205,20 +205,29 @@ class Hundred_Prints_Generation_History_List_Table extends WP_List_Table {
 		$order = isset( $_REQUEST['order'] ) && strtoupper( $_REQUEST['order'] ) === 'ASC' ? 'ASC' : 'DESC';
 
 		// Count.
-		$count_query = "SELECT COUNT(*) FROM $table $where_sql";
 		if ( ! empty( $where_values ) ) {
-			$total_items = (int) $wpdb->get_var( $wpdb->prepare( $count_query, ...$where_values ) );
+			$total_items = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$table} {$where_sql}",
+					...$where_values
+				)
+			);
 		} else {
-			$total_items = (int) $wpdb->get_var( $count_query );
+			$total_items = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} {$where_sql}" );
 		}
 
 		// Paginate.
 		$current_page = $this->get_pagenum();
 		$offset       = ( $current_page - 1 ) * $per_page;
 
-		$data_query = "SELECT * FROM $table $where_sql ORDER BY $orderby $order LIMIT %d OFFSET %d";
 		$query_values = array_merge( $where_values, [ $per_page, $offset ] );
-		$this->items = $wpdb->get_results( $wpdb->prepare( $data_query, ...$query_values ), ARRAY_A );
+		$this->items = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$table} {$where_sql} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d",
+				...$query_values
+			),
+			ARRAY_A
+		);
 
 		$this->set_pagination_args( [
 			'total_items' => $total_items,

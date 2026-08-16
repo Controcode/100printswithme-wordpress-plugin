@@ -15,16 +15,7 @@ if ( class_exists( 'Hundred_Prints_Block_Loader' ) ) {
 
 $template_id = isset( $attributes['templateId'] ) ? sanitize_text_field( $attributes['templateId'] ) : '';
 $settings = function_exists( 'hundred_prints_get_settings' ) ? hundred_prints_get_settings() : [];
-$debug_mode = ! empty( $settings['debug_mode'] );
-
-if ( $debug_mode ) {
-	error_log( '100PRINTS RENDER EXECUTED. Template ID: ' . $template_id );
-}
-
 if ( empty( $template_id ) ) {
-	if ( $debug_mode ) {
-		error_log( '100PRINTS RENDER: Empty template id!' );
-	}
 	echo '<div style="padding:20px; border: 2px dashed red; color: red;">100Prints Block: No Template Selected. Attributes: ' . esc_html( wp_json_encode( $attributes ) ) . '</div>';
 	return;
 }
@@ -135,6 +126,15 @@ if ( ! empty( $attributes['buttonWidth'] ) && $attributes['buttonWidth'] === 'fu
 // Parse button variant class
 $btn_classes[] = 'hundredp-btn-' . $button_variant;
 
+// Check if there are manual inputs
+$has_manual_inputs = false;
+foreach ( $variable_map as $mapping ) {
+	if ( isset( $mapping['source'] ) && in_array( $mapping['source'], [ 'manual', 'manual_visitor_input' ], true ) ) {
+		$has_manual_inputs = true;
+		break;
+	}
+}
+
 ob_start();
 ?>
 <div <?php echo $wrapper_attributes; ?>>
@@ -172,7 +172,18 @@ ob_start();
 				</button>
 			<?php endif; ?>
 			
-			<button class="hundredp-download-btn <?php echo esc_attr( implode( ' ', $btn_classes ) ); ?>" type="button">
+			<?php 
+			$btn_style = '';
+			if ( ! empty( $attributes['buttonColor'] ) ) {
+				$color = sanitize_hex_color( $attributes['buttonColor'] );
+				if ( $color ) {
+					// We set both variables to the same color to ensure it overrides defaults.
+					// Alternatively, the user can use standard CSS filters on hover in the future.
+					$btn_style = sprintf( '--hundredp-accent: %1$s; --hundredp-accent-hover: %1$s;', esc_attr( $color ) );
+				}
+			}
+			?>
+			<button class="hundredp-download-btn <?php echo esc_attr( implode( ' ', $btn_classes ) ); ?>" type="button" <?php echo $btn_style ? 'style="' . $btn_style . '"' : ''; ?>>
 				<?php if ( $button_icon ) : ?>
 					<span class="dashicons dashicons-<?php echo esc_attr( $button_icon ); ?>" aria-hidden="true"></span>
 				<?php endif; ?>

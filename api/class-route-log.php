@@ -46,14 +46,43 @@ class Hundred_Prints_Route_Log {
 			return new WP_Error( '100prints_forbidden', 'Invalid signature.', [ 'status' => 403 ] );
 		}
 
-		// Rate limiting by IP
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		// Rate limiting by IP — fixed-window (60 s window, max 30 requests).
+		// Using a fixed window ensures the block always expires within one window
+		// period, even if a scanner hammers the endpoint continuously.
+		$ip            = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
 		$transient_key = '100p_limit_log_' . md5( $ip );
-		$count = (int) get_transient( $transient_key );
-		if ( $count >= 30 ) {
-			return new WP_Error( '100prints_rate_limit', 'Too many requests.', [ 'status' => 429 ] );
+		$window_size   = MINUTE_IN_SECONDS; // 60 seconds
+		$limit         = 30;
+		$now           = time();
+
+		$data = get_transient( $transient_key );
+
+		// If no data or the window has expired naturally, start a fresh window.
+		if ( ! is_array( $data ) || ( $now - $data['start'] ) >= $window_size ) {
+			$data = [
+				'start' => $now,
+				'count' => 0,
+			];
 		}
-		set_transient( $transient_key, $count + 1, MINUTE_IN_SECONDS );
+
+		if ( $data['count'] >= $limit ) {
+			// Tell the client exactly how many seconds remain in this window.
+			$retry_after = $window_size - ( $now - $data['start'] );
+			return new WP_REST_Response(
+				[
+					'code'    => '100prints_rate_limit',
+					'message' => 'Too many requests. Please wait before trying again.',
+				],
+				429,
+				[ 'Retry-After' => (string) max( 1, $retry_after ) ]
+			);
+		}
+
+		// Increment the counter and save with a TTL that expires at window end,
+		// not at "now + 60s", so repeated hits cannot extend the block.
+		$data['count']++;
+		$remaining_ttl = $window_size - ( $now - $data['start'] );
+		set_transient( $transient_key, $data, max( 1, $remaining_ttl ) );
 
 		return true;
 	}

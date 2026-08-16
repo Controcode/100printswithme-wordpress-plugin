@@ -12,9 +12,6 @@ class Hundred_Prints {
 	 */
 	public function __construct() {
 		$this->load_dependencies();
-		if ( hundred_prints_get_settings()['debug_mode'] ) {
-			ini_set( 'error_log', HUNDRED_PRINTS_PATH . 'debug.log' );
-		}
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
 	}
