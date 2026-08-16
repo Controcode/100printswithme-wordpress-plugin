@@ -18,17 +18,29 @@ Thumbs.db
 *.log
 debug.log
 
+# Source Maps (build artifacts, not for distribution)
+assets/js/*.map
+build/**/*.map
+
 # Dev Environment Scripts
 docker-compose.yml
 Dockerfile
 Makefile
 manage.ps1
+
+# Debug / Test Scripts
+debug-*.php
+test-*.php
+test-*.js
 test-resolve.php
 
-# Documentation and Temporary Specs
+# Demo / Scratch Files
+demo.gif
 all_code.txt
+
+# Documentation and Temporary Specs
 implementation_plan_check
 developer-handbook.md
 wordpress_plugin_spec.md
 VARIABLE_SOURCE_REGISTRY_CHANGES.md
-VARIABLE_SOURCE_REGISTRY_CHANGES.txt
+VARIABLE_SOURCE_REGISTRY_CHANGES.txt
