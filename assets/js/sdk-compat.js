@@ -13,9 +13,12 @@
 			var filename = ( args && args.filename ) || ( args && args.options && args.options.filename ) || 'document';
 			var shouldDownload = ! args || ( args.download !== false && ( ! args.options || args.options.download !== false ) );
 
+			// Suppress the native SDK's own auto-download (download:false) so we
+			// control the filename+extension ourselves. We then fire exactly one
+			// blob-based download below — no duplicate, correct filename every time.
 			return nativeGenerate.call( global.WordPressSDK, Object.assign( {}, args, {
-				download: shouldDownload,
-				options: Object.assign( {}, args ? args.options : {}, { download: shouldDownload, filename: filename, format: format } )
+				download: false,
+				options: Object.assign( {}, args ? args.options : {}, { download: false, filename: filename, format: format } )
 			} ) ).then( function ( result ) {
 				if ( shouldDownload && result && result.blob && typeof global.document !== 'undefined' ) {
 					var ext = format === 'png' ? 'png' : 'pdf';
